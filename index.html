@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Forecast Model</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1d1d1b; --mut:#6b6a66; --line:#dedbd3; --card:#fff; --good:#1b6e4b; --bad:#a33a2b; --acc:#2a4d8f; }
+@media (prefers-color-scheme: dark) { :root { --bg:#151514; --fg:#ebe9e3; --mut:#9d9b94; --line:#33322f; --card:#1d1d1b; --good:#6fc79d; --bad:#e58b7c; --acc:#8fb0ec; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 Georgia, "Times New Roman", serif; }
+main { max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }
+h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 26px 0 6px; }
+p { margin: 8px 0; max-width: 72ch; }
+.mut, .note { color: var(--mut); }
+.note { font-size: 14px; }
+a { color: var(--acc); }
+code, .mono { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 6px; background: var(--card); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 600; color: var(--mut); border-bottom: 2px solid var(--line); }
+.good { color: var(--good); } .bad { color: var(--bad); }
+.tag { display:inline-block; font: 12px system-ui, sans-serif; padding: 1px 7px; border: 1px solid var(--line); border-radius: 10px; color: var(--mut); margin-left: 6px; }
+.hash { word-break: break-all; white-space: normal; }
+pre { background: var(--card); border: 1px solid var(--line); padding: 10px 12px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>World Forecast Model</h1>
+<p class="mut">Forecasts of the real future, written before the outcome is known, with a proof of the time each one was written.</p>
+<p>Every week a language model reads what has been published up to a fixed decision time and writes one number for each
+contract of a prediction market. The file with those numbers is stamped at once (see <a href="#proof">the proof of time</a>)
+and added here. When the outcome is known it is added next to the forecast, and the scores below are recomputed.
+Once a market is on this page, every forecast of that market is published; none is left out or removed.</p>
+
+<h2>Score so far</h2>
+<p class="note">Squared error = (x − outcome)², averaged over contracts, where x is the model's forecast or the market's mid price
+at the decision time; <b>lower is better</b>. Profit = cents earned by one contract per forecast at the real bid and ask
+(buy at the ask if the forecast is above it, sell at the bid if below it, no trade in between), fees not included; <b>higher is better</b>.</p>
+<div id="score"></div>
+
+<h2>Open forecasts</h2>
+<p class="note">Forecasts whose outcome is not known yet. Prices in cents.</p>
+<div id="open"></div>
+
+<h2>Past forecasts</h2>
+<div id="past"></div>
+
+<h2 id="proof">The proof of time</h2>
+<p>Each forecast file is stamped with <a href="https://opentimestamps.org">OpenTimestamps</a>: the SHA-256 of the file is
+committed to the Bitcoin block chain, which shows that the file existed with exactly these bytes before that block was made.
+Anyone can check a file:</p>
+<pre class="mono">pip install opentimestamps-client
+ots verify predictions/&lt;file&gt;.json.ots</pre>
+<p>The files, their stamps and their history are in the
+<a href="https://github.com/jun-pac/World-Forecast-Model">repository</a>. A forecast file is never changed after it is added.</p>
+<p class="note" id="built"></p>
+</main>
+<script>
+const c = v => v == null ? "–" : (100 * v).toFixed(1);
+const e = v => v == null ? "–" : v.toFixed(5);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const day = s => (s || "").slice(0, 16).replace("T", " ") + " UTC";
+function table(head, rows) {
+  return '<div class="scroll"><table><tr>' + head.map(h => "<th>" + h + "</th>").join("") + "</tr>" +
+    rows.map(r => "<tr>" + r.map(x => "<td>" + x + "</td>").join("") + "</tr>").join("") + "</table></div>";
+}
+function forecast(f) {
+  const done = f.rows.some(r => r.outcome != null);
+  const head = ["Contract", "Bid", "Ask", "Forecast"].concat(done ? ["Outcome", "Model error²", "Market error²", "Profit (¢)"] : []);
+  const rows = f.rows.map(r => [esc(r.contract), c(r.market_bid), c(r.market_ask), "<b>" + c(r.forecast) + "</b>"].concat(done ? [
+    c(r.outcome), e(r.model_error), e(r.market_error),
+    r.profit == null ? "no trade" : '<span class="' + (r.profit > 0 ? "good" : r.profit < 0 ? "bad" : "") + '">' + (r.profit > 0 ? "+" : "") + c(r.profit) + "</span>"] : []));
+  return "<h3>" + esc(f.market) + ' <span class="tag">decided ' + day(f.decision_time) + "</span></h3>" +
+    '<p class="note">Target: ' + esc(f.target) + ". Model: " + esc(f.model) + '.<br>File: <a href="predictions/' + esc(f.file) + '">' + esc(f.file) +
+    '</a> · <a href="predictions/' + esc(f.file) + '.ots">stamp</a> · SHA-256 <span class="mono hash">' + esc(f.sha256) + "</span></p>" + table(head, rows);
+}
+fetch("data/index.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+  const all = d.markets.flatMap(m => m.forecasts.map(f => Object.assign({market: m.name}, f)));
+  const scored = d.markets.filter(m => m.score && m.score.contracts);
+  document.getElementById("score").innerHTML = scored.length ? table(
+    ["Market", "Weeks", "Contracts", "Model error²", "Market error²", "Trades", "Won", "Lost", "Profit (¢)"],
+    scored.map(m => [esc(m.name), m.score.weeks, m.score.contracts, e(m.score.model_error), e(m.score.market_error), m.score.trades, m.score.won, m.score.lost,
+      (m.score.profit > 0 ? "+" : "") + c(m.score.profit)])) : '<p class="mut">No forecast has an outcome yet.</p>';
+  const open = all.filter(f => !f.rows.some(r => r.outcome != null)), past = all.filter(f => f.rows.some(r => r.outcome != null));
+  const byTime = (a, b) => b.decision_time.localeCompare(a.decision_time);
+  document.getElementById("open").innerHTML = open.length ? open.sort(byTime).map(forecast).join("") : '<p class="mut">No forecast has been published yet.</p>';
+  document.getElementById("past").innerHTML = past.length ? past.sort(byTime).map(forecast).join("") : '<p class="mut">None yet.</p>';
+  if (d.built) document.getElementById("built").textContent = "Page data built " + day(d.built) + ".";
+});
+</script>
+</body>
+</html>
