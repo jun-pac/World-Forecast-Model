@@ -1,4 +1,1665 @@
 {
- "built": "2026-12-03T09:16:34Z",
- "markets": []
+ "built": "2026-12-03T17:28:30Z",
+ "markets": [
+  {
+   "task": "housing",
+   "name": "Seoul apartment prices and transactions (Korea Real Estate Board)",
+   "against": "reference",
+   "forecasts": [
+    {
+     "file": "2026-12-03_house_hankyung_astra_spans.json",
+     "sha256": "719f2bcda46cf9f1cb62fef726f62972ead875c89f79196cf436e0e81772ed6c",
+     "decision_time": "2026-12-03T15:00:00Z",
+     "target": "for Seoul and each of its 25 districts: the change in percent of the Korea Real Estate Board's weekly apartment sale index and jeonse (deposit lease) index from Monday 2026-11-30 to Monday 2026-12-07 (1 week), to Monday 2026-12-28 (4 weeks) and to Monday 2027-02-22 (12 weeks), and the Board's official number of apartment sale transactions in 2026-12. Reference: the change of the same index over the same number of weeks ending Monday 2026-11-30; for transactions, the newest month published at the decision time",
+     "model": "gpt-6.2-astra",
+     "label_monday": "2026-12-07",
+     "rows": [
+      {
+       "ticker": "S1_00",
+       "contract": "Seoul, all districts | sale, 1 week",
+       "area": "Seoul, all districts",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.01,
+       "forecast": -0.028
+      },
+      {
+       "ticker": "S1_01",
+       "contract": "Jongno-gu \uc885\ub85c\uad6c | sale, 1 week",
+       "area": "Jongno-gu \uc885\ub85c\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.08,
+       "forecast": 0.078
+      },
+      {
+       "ticker": "S1_02",
+       "contract": "Jung-gu \uc911\uad6c | sale, 1 week",
+       "area": "Jung-gu \uc911\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.02,
+       "forecast": 0.035
+      },
+      {
+       "ticker": "S1_03",
+       "contract": "Yongsan-gu \uc6a9\uc0b0\uad6c | sale, 1 week",
+       "area": "Yongsan-gu \uc6a9\uc0b0\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.02,
+       "forecast": -0.033
+      },
+      {
+       "ticker": "S1_04",
+       "contract": "Seongdong-gu \uc131\ub3d9\uad6c | sale, 1 week",
+       "area": "Seongdong-gu \uc131\ub3d9\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.05,
+       "forecast": -0.052
+      },
+      {
+       "ticker": "S1_05",
+       "contract": "Gwangjin-gu \uad11\uc9c4\uad6c | sale, 1 week",
+       "area": "Gwangjin-gu \uad11\uc9c4\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.0,
+       "forecast": -0.012
+      },
+      {
+       "ticker": "S1_06",
+       "contract": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c | sale, 1 week",
+       "area": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.17,
+       "forecast": 0.158
+      },
+      {
+       "ticker": "S1_07",
+       "contract": "Jungnang-gu \uc911\ub791\uad6c | sale, 1 week",
+       "area": "Jungnang-gu \uc911\ub791\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.2,
+       "forecast": 0.188
+      },
+      {
+       "ticker": "S1_08",
+       "contract": "Seongbuk-gu \uc131\ubd81\uad6c | sale, 1 week",
+       "area": "Seongbuk-gu \uc131\ubd81\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.2,
+       "forecast": 0.235
+      },
+      {
+       "ticker": "S1_09",
+       "contract": "Gangbuk-gu \uac15\ubd81\uad6c | sale, 1 week",
+       "area": "Gangbuk-gu \uac15\ubd81\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.12,
+       "forecast": 0.146
+      },
+      {
+       "ticker": "S1_10",
+       "contract": "Dobong-gu \ub3c4\ubd09\uad6c | sale, 1 week",
+       "area": "Dobong-gu \ub3c4\ubd09\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.14,
+       "forecast": 0.138
+      },
+      {
+       "ticker": "S1_11",
+       "contract": "Nowon-gu \ub178\uc6d0\uad6c | sale, 1 week",
+       "area": "Nowon-gu \ub178\uc6d0\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.21,
+       "forecast": 0.199
+      },
+      {
+       "ticker": "S1_12",
+       "contract": "Eunpyeong-gu \uc740\ud3c9\uad6c | sale, 1 week",
+       "area": "Eunpyeong-gu \uc740\ud3c9\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.09,
+       "forecast": 0.077
+      },
+      {
+       "ticker": "S1_13",
+       "contract": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c | sale, 1 week",
+       "area": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.16,
+       "forecast": 0.182
+      },
+      {
+       "ticker": "S1_14",
+       "contract": "Mapo-gu \ub9c8\ud3ec\uad6c | sale, 1 week",
+       "area": "Mapo-gu \ub9c8\ud3ec\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.01,
+       "forecast": -0.026
+      },
+      {
+       "ticker": "S1_15",
+       "contract": "Yangcheon-gu \uc591\ucc9c\uad6c | sale, 1 week",
+       "area": "Yangcheon-gu \uc591\ucc9c\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.03,
+       "forecast": 0.011
+      },
+      {
+       "ticker": "S1_16",
+       "contract": "Gangseo-gu \uac15\uc11c\uad6c | sale, 1 week",
+       "area": "Gangseo-gu \uac15\uc11c\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.14,
+       "forecast": 0.137
+      },
+      {
+       "ticker": "S1_17",
+       "contract": "Guro-gu \uad6c\ub85c\uad6c | sale, 1 week",
+       "area": "Guro-gu \uad6c\ub85c\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.14,
+       "forecast": 0.132
+      },
+      {
+       "ticker": "S1_18",
+       "contract": "Geumcheon-gu \uae08\ucc9c\uad6c | sale, 1 week",
+       "area": "Geumcheon-gu \uae08\ucc9c\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.19,
+       "forecast": 0.185
+      },
+      {
+       "ticker": "S1_19",
+       "contract": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c | sale, 1 week",
+       "area": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.0,
+       "forecast": -0.011
+      },
+      {
+       "ticker": "S1_20",
+       "contract": "Dongjak-gu \ub3d9\uc791\uad6c | sale, 1 week",
+       "area": "Dongjak-gu \ub3d9\uc791\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.04,
+       "forecast": -0.037
+      },
+      {
+       "ticker": "S1_21",
+       "contract": "Gwanak-gu \uad00\uc545\uad6c | sale, 1 week",
+       "area": "Gwanak-gu \uad00\uc545\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.1,
+       "forecast": 0.108
+      },
+      {
+       "ticker": "S1_22",
+       "contract": "Seocho-gu \uc11c\ucd08\uad6c | sale, 1 week",
+       "area": "Seocho-gu \uc11c\ucd08\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.28,
+       "forecast": -0.295
+      },
+      {
+       "ticker": "S1_23",
+       "contract": "Gangnam-gu \uac15\ub0a8\uad6c | sale, 1 week",
+       "area": "Gangnam-gu \uac15\ub0a8\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.35,
+       "forecast": -0.348
+      },
+      {
+       "ticker": "S1_24",
+       "contract": "Songpa-gu \uc1a1\ud30c\uad6c | sale, 1 week",
+       "area": "Songpa-gu \uc1a1\ud30c\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.57,
+       "forecast": -0.555
+      },
+      {
+       "ticker": "S1_25",
+       "contract": "Gangdong-gu \uac15\ub3d9\uad6c | sale, 1 week",
+       "area": "Gangdong-gu \uac15\ub3d9\uad6c",
+       "kind": "sale",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.05,
+       "forecast": -0.055
+      },
+      {
+       "ticker": "J1_00",
+       "contract": "Seoul, all districts | jeonse, 1 week",
+       "area": "Seoul, all districts",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.09,
+       "forecast": 0.099
+      },
+      {
+       "ticker": "J1_01",
+       "contract": "Jongno-gu \uc885\ub85c\uad6c | jeonse, 1 week",
+       "area": "Jongno-gu \uc885\ub85c\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.08,
+       "forecast": 0.082
+      },
+      {
+       "ticker": "J1_02",
+       "contract": "Jung-gu \uc911\uad6c | jeonse, 1 week",
+       "area": "Jung-gu \uc911\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.08,
+       "forecast": 0.078
+      },
+      {
+       "ticker": "J1_03",
+       "contract": "Yongsan-gu \uc6a9\uc0b0\uad6c | jeonse, 1 week",
+       "area": "Yongsan-gu \uc6a9\uc0b0\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.04,
+       "forecast": -0.018
+      },
+      {
+       "ticker": "J1_04",
+       "contract": "Seongdong-gu \uc131\ub3d9\uad6c | jeonse, 1 week",
+       "area": "Seongdong-gu \uc131\ub3d9\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.1,
+       "forecast": -0.039
+      },
+      {
+       "ticker": "J1_05",
+       "contract": "Gwangjin-gu \uad11\uc9c4\uad6c | jeonse, 1 week",
+       "area": "Gwangjin-gu \uad11\uc9c4\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.08,
+       "forecast": 0.081
+      },
+      {
+       "ticker": "J1_06",
+       "contract": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c | jeonse, 1 week",
+       "area": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.11,
+       "forecast": 0.112
+      },
+      {
+       "ticker": "J1_07",
+       "contract": "Jungnang-gu \uc911\ub791\uad6c | jeonse, 1 week",
+       "area": "Jungnang-gu \uc911\ub791\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.11,
+       "forecast": 0.119
+      },
+      {
+       "ticker": "J1_08",
+       "contract": "Seongbuk-gu \uc131\ubd81\uad6c | jeonse, 1 week",
+       "area": "Seongbuk-gu \uc131\ubd81\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.24,
+       "forecast": 0.251
+      },
+      {
+       "ticker": "J1_09",
+       "contract": "Gangbuk-gu \uac15\ubd81\uad6c | jeonse, 1 week",
+       "area": "Gangbuk-gu \uac15\ubd81\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.19,
+       "forecast": 0.172
+      },
+      {
+       "ticker": "J1_10",
+       "contract": "Dobong-gu \ub3c4\ubd09\uad6c | jeonse, 1 week",
+       "area": "Dobong-gu \ub3c4\ubd09\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.23,
+       "forecast": 0.217
+      },
+      {
+       "ticker": "J1_11",
+       "contract": "Nowon-gu \ub178\uc6d0\uad6c | jeonse, 1 week",
+       "area": "Nowon-gu \ub178\uc6d0\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.13,
+       "forecast": 0.213
+      },
+      {
+       "ticker": "J1_12",
+       "contract": "Eunpyeong-gu \uc740\ud3c9\uad6c | jeonse, 1 week",
+       "area": "Eunpyeong-gu \uc740\ud3c9\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.04,
+       "forecast": 0.066
+      },
+      {
+       "ticker": "J1_13",
+       "contract": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c | jeonse, 1 week",
+       "area": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.12,
+       "forecast": 0.127
+      },
+      {
+       "ticker": "J1_14",
+       "contract": "Mapo-gu \ub9c8\ud3ec\uad6c | jeonse, 1 week",
+       "area": "Mapo-gu \ub9c8\ud3ec\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.15,
+       "forecast": 0.146
+      },
+      {
+       "ticker": "J1_15",
+       "contract": "Yangcheon-gu \uc591\ucc9c\uad6c | jeonse, 1 week",
+       "area": "Yangcheon-gu \uc591\ucc9c\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.1,
+       "forecast": 0.102
+      },
+      {
+       "ticker": "J1_16",
+       "contract": "Gangseo-gu \uac15\uc11c\uad6c | jeonse, 1 week",
+       "area": "Gangseo-gu \uac15\uc11c\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.1,
+       "forecast": 0.117
+      },
+      {
+       "ticker": "J1_17",
+       "contract": "Guro-gu \uad6c\ub85c\uad6c | jeonse, 1 week",
+       "area": "Guro-gu \uad6c\ub85c\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.07,
+       "forecast": 0.074
+      },
+      {
+       "ticker": "J1_18",
+       "contract": "Geumcheon-gu \uae08\ucc9c\uad6c | jeonse, 1 week",
+       "area": "Geumcheon-gu \uae08\ucc9c\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.21,
+       "forecast": 0.237
+      },
+      {
+       "ticker": "J1_19",
+       "contract": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c | jeonse, 1 week",
+       "area": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.03,
+       "forecast": 0.037
+      },
+      {
+       "ticker": "J1_20",
+       "contract": "Dongjak-gu \ub3d9\uc791\uad6c | jeonse, 1 week",
+       "area": "Dongjak-gu \ub3d9\uc791\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": -0.04,
+       "forecast": -0.035
+      },
+      {
+       "ticker": "J1_21",
+       "contract": "Gwanak-gu \uad00\uc545\uad6c | jeonse, 1 week",
+       "area": "Gwanak-gu \uad00\uc545\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.12,
+       "forecast": 0.095
+      },
+      {
+       "ticker": "J1_22",
+       "contract": "Seocho-gu \uc11c\ucd08\uad6c | jeonse, 1 week",
+       "area": "Seocho-gu \uc11c\ucd08\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.0,
+       "forecast": 0.003
+      },
+      {
+       "ticker": "J1_23",
+       "contract": "Gangnam-gu \uac15\ub0a8\uad6c | jeonse, 1 week",
+       "area": "Gangnam-gu \uac15\ub0a8\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.14,
+       "forecast": 0.146
+      },
+      {
+       "ticker": "J1_24",
+       "contract": "Songpa-gu \uc1a1\ud30c\uad6c | jeonse, 1 week",
+       "area": "Songpa-gu \uc1a1\ud30c\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.03,
+       "forecast": 0.051
+      },
+      {
+       "ticker": "J1_25",
+       "contract": "Gangdong-gu \uac15\ub3d9\uad6c | jeonse, 1 week",
+       "area": "Gangdong-gu \uac15\ub3d9\uad6c",
+       "kind": "jeonse",
+       "result_public": "2026-12-10T05:00:00Z",
+       "reference": 0.05,
+       "forecast": 0.063
+      },
+      {
+       "ticker": "S4_00",
+       "contract": "Seoul, all districts | sale, 4 weeks",
+       "area": "Seoul, all districts",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.1,
+       "forecast": -0.18
+      },
+      {
+       "ticker": "S4_01",
+       "contract": "Jongno-gu \uc885\ub85c\uad6c | sale, 4 weeks",
+       "area": "Jongno-gu \uc885\ub85c\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.56,
+       "forecast": 0.24
+      },
+      {
+       "ticker": "S4_02",
+       "contract": "Jung-gu \uc911\uad6c | sale, 4 weeks",
+       "area": "Jung-gu \uc911\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.36,
+       "forecast": 0.09
+      },
+      {
+       "ticker": "S4_03",
+       "contract": "Yongsan-gu \uc6a9\uc0b0\uad6c | sale, 4 weeks",
+       "area": "Yongsan-gu \uc6a9\uc0b0\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": -0.05,
+       "forecast": -0.18
+      },
+      {
+       "ticker": "S4_04",
+       "contract": "Seongdong-gu \uc131\ub3d9\uad6c | sale, 4 weeks",
+       "area": "Seongdong-gu \uc131\ub3d9\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": -0.12,
+       "forecast": -0.26
+      },
+      {
+       "ticker": "S4_05",
+       "contract": "Gwangjin-gu \uad11\uc9c4\uad6c | sale, 4 weeks",
+       "area": "Gwangjin-gu \uad11\uc9c4\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.1,
+       "forecast": -0.09
+      },
+      {
+       "ticker": "S4_06",
+       "contract": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c | sale, 4 weeks",
+       "area": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.8,
+       "forecast": 0.56
+      },
+      {
+       "ticker": "S4_07",
+       "contract": "Jungnang-gu \uc911\ub791\uad6c | sale, 4 weeks",
+       "area": "Jungnang-gu \uc911\ub791\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.97,
+       "forecast": 0.65
+      },
+      {
+       "ticker": "S4_08",
+       "contract": "Seongbuk-gu \uc131\ubd81\uad6c | sale, 4 weeks",
+       "area": "Seongbuk-gu \uc131\ubd81\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 1.26,
+       "forecast": 0.84
+      },
+      {
+       "ticker": "S4_09",
+       "contract": "Gangbuk-gu \uac15\ubd81\uad6c | sale, 4 weeks",
+       "area": "Gangbuk-gu \uac15\ubd81\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.81,
+       "forecast": 0.49
+      },
+      {
+       "ticker": "S4_10",
+       "contract": "Dobong-gu \ub3c4\ubd09\uad6c | sale, 4 weeks",
+       "area": "Dobong-gu \ub3c4\ubd09\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.73,
+       "forecast": 0.48
+      },
+      {
+       "ticker": "S4_11",
+       "contract": "Nowon-gu \ub178\uc6d0\uad6c | sale, 4 weeks",
+       "area": "Nowon-gu \ub178\uc6d0\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.81,
+       "forecast": 0.69
+      },
+      {
+       "ticker": "S4_12",
+       "contract": "Eunpyeong-gu \uc740\ud3c9\uad6c | sale, 4 weeks",
+       "area": "Eunpyeong-gu \uc740\ud3c9\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.43,
+       "forecast": 0.23
+      },
+      {
+       "ticker": "S4_13",
+       "contract": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c | sale, 4 weeks",
+       "area": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.95,
+       "forecast": 0.62
+      },
+      {
+       "ticker": "S4_14",
+       "contract": "Mapo-gu \ub9c8\ud3ec\uad6c | sale, 4 weeks",
+       "area": "Mapo-gu \ub9c8\ud3ec\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.16,
+       "forecast": -0.17
+      },
+      {
+       "ticker": "S4_15",
+       "contract": "Yangcheon-gu \uc591\ucc9c\uad6c | sale, 4 weeks",
+       "area": "Yangcheon-gu \uc591\ucc9c\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.08,
+       "forecast": -0.02
+      },
+      {
+       "ticker": "S4_16",
+       "contract": "Gangseo-gu \uac15\uc11c\uad6c | sale, 4 weeks",
+       "area": "Gangseo-gu \uac15\uc11c\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.64,
+       "forecast": 0.47
+      },
+      {
+       "ticker": "S4_17",
+       "contract": "Guro-gu \uad6c\ub85c\uad6c | sale, 4 weeks",
+       "area": "Guro-gu \uad6c\ub85c\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.7,
+       "forecast": 0.44
+      },
+      {
+       "ticker": "S4_18",
+       "contract": "Geumcheon-gu \uae08\ucc9c\uad6c | sale, 4 weeks",
+       "area": "Geumcheon-gu \uae08\ucc9c\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.92,
+       "forecast": 0.64
+      },
+      {
+       "ticker": "S4_19",
+       "contract": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c | sale, 4 weeks",
+       "area": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.1,
+       "forecast": -0.1
+      },
+      {
+       "ticker": "S4_20",
+       "contract": "Dongjak-gu \ub3d9\uc791\uad6c | sale, 4 weeks",
+       "area": "Dongjak-gu \ub3d9\uc791\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": -0.05,
+       "forecast": -0.2
+      },
+      {
+       "ticker": "S4_21",
+       "contract": "Gwanak-gu \uad00\uc545\uad6c | sale, 4 weeks",
+       "area": "Gwanak-gu \uad00\uc545\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.6,
+       "forecast": 0.35
+      },
+      {
+       "ticker": "S4_22",
+       "contract": "Seocho-gu \uc11c\ucd08\uad6c | sale, 4 weeks",
+       "area": "Seocho-gu \uc11c\ucd08\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": -1.15,
+       "forecast": -1.19
+      },
+      {
+       "ticker": "S4_23",
+       "contract": "Gangnam-gu \uac15\ub0a8\uad6c | sale, 4 weeks",
+       "area": "Gangnam-gu \uac15\ub0a8\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": -1.24,
+       "forecast": -1.37
+      },
+      {
+       "ticker": "S4_24",
+       "contract": "Songpa-gu \uc1a1\ud30c\uad6c | sale, 4 weeks",
+       "area": "Songpa-gu \uc1a1\ud30c\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": -1.82,
+       "forecast": -2.12
+      },
+      {
+       "ticker": "S4_25",
+       "contract": "Gangdong-gu \uac15\ub3d9\uad6c | sale, 4 weeks",
+       "area": "Gangdong-gu \uac15\ub3d9\uad6c",
+       "kind": "sale4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": -0.1,
+       "forecast": -0.29
+      },
+      {
+       "ticker": "J4_00",
+       "contract": "Seoul, all districts | jeonse, 4 weeks",
+       "area": "Seoul, all districts",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.53,
+       "forecast": 0.36
+      },
+      {
+       "ticker": "J4_01",
+       "contract": "Jongno-gu \uc885\ub85c\uad6c | jeonse, 4 weeks",
+       "area": "Jongno-gu \uc885\ub85c\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.46,
+       "forecast": 0.29
+      },
+      {
+       "ticker": "J4_02",
+       "contract": "Jung-gu \uc911\uad6c | jeonse, 4 weeks",
+       "area": "Jung-gu \uc911\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.28,
+       "forecast": 0.27
+      },
+      {
+       "ticker": "J4_03",
+       "contract": "Yongsan-gu \uc6a9\uc0b0\uad6c | jeonse, 4 weeks",
+       "area": "Yongsan-gu \uc6a9\uc0b0\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": -0.0,
+       "forecast": -0.07
+      },
+      {
+       "ticker": "J4_04",
+       "contract": "Seongdong-gu \uc131\ub3d9\uad6c | jeonse, 4 weeks",
+       "area": "Seongdong-gu \uc131\ub3d9\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.06,
+       "forecast": -0.15
+      },
+      {
+       "ticker": "J4_05",
+       "contract": "Gwangjin-gu \uad11\uc9c4\uad6c | jeonse, 4 weeks",
+       "area": "Gwangjin-gu \uad11\uc9c4\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.32,
+       "forecast": 0.3
+      },
+      {
+       "ticker": "J4_06",
+       "contract": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c | jeonse, 4 weeks",
+       "area": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.65,
+       "forecast": 0.39
+      },
+      {
+       "ticker": "J4_07",
+       "contract": "Jungnang-gu \uc911\ub791\uad6c | jeonse, 4 weeks",
+       "area": "Jungnang-gu \uc911\ub791\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.66,
+       "forecast": 0.43
+      },
+      {
+       "ticker": "J4_08",
+       "contract": "Seongbuk-gu \uc131\ubd81\uad6c | jeonse, 4 weeks",
+       "area": "Seongbuk-gu \uc131\ubd81\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 1.25,
+       "forecast": 0.89
+      },
+      {
+       "ticker": "J4_09",
+       "contract": "Gangbuk-gu \uac15\ubd81\uad6c | jeonse, 4 weeks",
+       "area": "Gangbuk-gu \uac15\ubd81\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.88,
+       "forecast": 0.63
+      },
+      {
+       "ticker": "J4_10",
+       "contract": "Dobong-gu \ub3c4\ubd09\uad6c | jeonse, 4 weeks",
+       "area": "Dobong-gu \ub3c4\ubd09\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 1.03,
+       "forecast": 0.79
+      },
+      {
+       "ticker": "J4_11",
+       "contract": "Nowon-gu \ub178\uc6d0\uad6c | jeonse, 4 weeks",
+       "area": "Nowon-gu \ub178\uc6d0\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.97,
+       "forecast": 0.82
+      },
+      {
+       "ticker": "J4_12",
+       "contract": "Eunpyeong-gu \uc740\ud3c9\uad6c | jeonse, 4 weeks",
+       "area": "Eunpyeong-gu \uc740\ud3c9\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.25,
+       "forecast": 0.27
+      },
+      {
+       "ticker": "J4_13",
+       "contract": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c | jeonse, 4 weeks",
+       "area": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.6,
+       "forecast": 0.48
+      },
+      {
+       "ticker": "J4_14",
+       "contract": "Mapo-gu \ub9c8\ud3ec\uad6c | jeonse, 4 weeks",
+       "area": "Mapo-gu \ub9c8\ud3ec\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.71,
+       "forecast": 0.53
+      },
+      {
+       "ticker": "J4_15",
+       "contract": "Yangcheon-gu \uc591\ucc9c\uad6c | jeonse, 4 weeks",
+       "area": "Yangcheon-gu \uc591\ucc9c\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.44,
+       "forecast": 0.39
+      },
+      {
+       "ticker": "J4_16",
+       "contract": "Gangseo-gu \uac15\uc11c\uad6c | jeonse, 4 weeks",
+       "area": "Gangseo-gu \uac15\uc11c\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.52,
+       "forecast": 0.42
+      },
+      {
+       "ticker": "J4_17",
+       "contract": "Guro-gu \uad6c\ub85c\uad6c | jeonse, 4 weeks",
+       "area": "Guro-gu \uad6c\ub85c\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.5,
+       "forecast": 0.2
+      },
+      {
+       "ticker": "J4_18",
+       "contract": "Geumcheon-gu \uae08\ucc9c\uad6c | jeonse, 4 weeks",
+       "area": "Geumcheon-gu \uae08\ucc9c\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 1.1,
+       "forecast": 0.87
+      },
+      {
+       "ticker": "J4_19",
+       "contract": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c | jeonse, 4 weeks",
+       "area": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.33,
+       "forecast": 0.11
+      },
+      {
+       "ticker": "J4_20",
+       "contract": "Dongjak-gu \ub3d9\uc791\uad6c | jeonse, 4 weeks",
+       "area": "Dongjak-gu \ub3d9\uc791\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.01,
+       "forecast": -0.18
+      },
+      {
+       "ticker": "J4_21",
+       "contract": "Gwanak-gu \uad00\uc545\uad6c | jeonse, 4 weeks",
+       "area": "Gwanak-gu \uad00\uc545\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.44,
+       "forecast": 0.35
+      },
+      {
+       "ticker": "J4_22",
+       "contract": "Seocho-gu \uc11c\ucd08\uad6c | jeonse, 4 weeks",
+       "area": "Seocho-gu \uc11c\ucd08\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.04,
+       "forecast": 0.06
+      },
+      {
+       "ticker": "J4_23",
+       "contract": "Gangnam-gu \uac15\ub0a8\uad6c | jeonse, 4 weeks",
+       "area": "Gangnam-gu \uac15\ub0a8\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.77,
+       "forecast": 0.55
+      },
+      {
+       "ticker": "J4_24",
+       "contract": "Songpa-gu \uc1a1\ud30c\uad6c | jeonse, 4 weeks",
+       "area": "Songpa-gu \uc1a1\ud30c\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.23,
+       "forecast": 0.18
+      },
+      {
+       "ticker": "J4_25",
+       "contract": "Gangdong-gu \uac15\ub3d9\uad6c | jeonse, 4 weeks",
+       "area": "Gangdong-gu \uac15\ub3d9\uad6c",
+       "kind": "jeonse4",
+       "result_public": "2026-12-31T05:00:00Z",
+       "reference": 0.34,
+       "forecast": 0.22
+      },
+      {
+       "ticker": "S12_00",
+       "contract": "Seoul, all districts | sale, 12 weeks",
+       "area": "Seoul, all districts",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.05,
+       "forecast": -0.63
+      },
+      {
+       "ticker": "S12_01",
+       "contract": "Jongno-gu \uc885\ub85c\uad6c | sale, 12 weeks",
+       "area": "Jongno-gu \uc885\ub85c\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.43,
+       "forecast": 0.54
+      },
+      {
+       "ticker": "S12_02",
+       "contract": "Jung-gu \uc911\uad6c | sale, 12 weeks",
+       "area": "Jung-gu \uc911\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.91,
+       "forecast": 0.18
+      },
+      {
+       "ticker": "S12_03",
+       "contract": "Yongsan-gu \uc6a9\uc0b0\uad6c | sale, 12 weeks",
+       "area": "Yongsan-gu \uc6a9\uc0b0\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 0.18,
+       "forecast": -0.73
+      },
+      {
+       "ticker": "S12_04",
+       "contract": "Seongdong-gu \uc131\ub3d9\uad6c | sale, 12 weeks",
+       "area": "Seongdong-gu \uc131\ub3d9\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 0.68,
+       "forecast": -0.91
+      },
+      {
+       "ticker": "S12_05",
+       "contract": "Gwangjin-gu \uad11\uc9c4\uad6c | sale, 12 weeks",
+       "area": "Gwangjin-gu \uad11\uc9c4\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.15,
+       "forecast": -0.36
+      },
+      {
+       "ticker": "S12_06",
+       "contract": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c | sale, 12 weeks",
+       "area": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 3.41,
+       "forecast": 1.39
+      },
+      {
+       "ticker": "S12_07",
+       "contract": "Jungnang-gu \uc911\ub791\uad6c | sale, 12 weeks",
+       "area": "Jungnang-gu \uc911\ub791\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 3.66,
+       "forecast": 1.6
+      },
+      {
+       "ticker": "S12_08",
+       "contract": "Seongbuk-gu \uc131\ubd81\uad6c | sale, 12 weeks",
+       "area": "Seongbuk-gu \uc131\ubd81\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 4.28,
+       "forecast": 1.96
+      },
+      {
+       "ticker": "S12_09",
+       "contract": "Gangbuk-gu \uac15\ubd81\uad6c | sale, 12 weeks",
+       "area": "Gangbuk-gu \uac15\ubd81\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 3.27,
+       "forecast": 1.22
+      },
+      {
+       "ticker": "S12_10",
+       "contract": "Dobong-gu \ub3c4\ubd09\uad6c | sale, 12 weeks",
+       "area": "Dobong-gu \ub3c4\ubd09\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 3.39,
+       "forecast": 1.18
+      },
+      {
+       "ticker": "S12_11",
+       "contract": "Nowon-gu \ub178\uc6d0\uad6c | sale, 12 weeks",
+       "area": "Nowon-gu \ub178\uc6d0\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 3.08,
+       "forecast": 1.65
+      },
+      {
+       "ticker": "S12_12",
+       "contract": "Eunpyeong-gu \uc740\ud3c9\uad6c | sale, 12 weeks",
+       "area": "Eunpyeong-gu \uc740\ud3c9\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.66,
+       "forecast": 0.53
+      },
+      {
+       "ticker": "S12_13",
+       "contract": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c | sale, 12 weeks",
+       "area": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 4.13,
+       "forecast": 1.49
+      },
+      {
+       "ticker": "S12_14",
+       "contract": "Mapo-gu \ub9c8\ud3ec\uad6c | sale, 12 weeks",
+       "area": "Mapo-gu \ub9c8\ud3ec\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.72,
+       "forecast": -0.66
+      },
+      {
+       "ticker": "S12_15",
+       "contract": "Yangcheon-gu \uc591\ucc9c\uad6c | sale, 12 weeks",
+       "area": "Yangcheon-gu \uc591\ucc9c\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 0.92,
+       "forecast": -0.21
+      },
+      {
+       "ticker": "S12_16",
+       "contract": "Gangseo-gu \uac15\uc11c\uad6c | sale, 12 weeks",
+       "area": "Gangseo-gu \uac15\uc11c\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.74,
+       "forecast": 1.1
+      },
+      {
+       "ticker": "S12_17",
+       "contract": "Guro-gu \uad6c\ub85c\uad6c | sale, 12 weeks",
+       "area": "Guro-gu \uad6c\ub85c\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.75,
+       "forecast": 1.02
+      },
+      {
+       "ticker": "S12_18",
+       "contract": "Geumcheon-gu \uae08\ucc9c\uad6c | sale, 12 weeks",
+       "area": "Geumcheon-gu \uae08\ucc9c\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 3.31,
+       "forecast": 1.52
+      },
+      {
+       "ticker": "S12_19",
+       "contract": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c | sale, 12 weeks",
+       "area": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.32,
+       "forecast": -0.43
+      },
+      {
+       "ticker": "S12_20",
+       "contract": "Dongjak-gu \ub3d9\uc791\uad6c | sale, 12 weeks",
+       "area": "Dongjak-gu \ub3d9\uc791\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 0.47,
+       "forecast": -0.69
+      },
+      {
+       "ticker": "S12_21",
+       "contract": "Gwanak-gu \uad00\uc545\uad6c | sale, 12 weeks",
+       "area": "Gwanak-gu \uad00\uc545\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.87,
+       "forecast": 0.84
+      },
+      {
+       "ticker": "S12_22",
+       "contract": "Seocho-gu \uc11c\ucd08\uad6c | sale, 12 weeks",
+       "area": "Seocho-gu \uc11c\ucd08\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": -3.63,
+       "forecast": -3.02
+      },
+      {
+       "ticker": "S12_23",
+       "contract": "Gangnam-gu \uac15\ub0a8\uad6c | sale, 12 weeks",
+       "area": "Gangnam-gu \uac15\ub0a8\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": -4.27,
+       "forecast": -3.55
+      },
+      {
+       "ticker": "S12_24",
+       "contract": "Songpa-gu \uc1a1\ud30c\uad6c | sale, 12 weeks",
+       "area": "Songpa-gu \uc1a1\ud30c\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": -3.14,
+       "forecast": -4.98
+      },
+      {
+       "ticker": "S12_25",
+       "contract": "Gangdong-gu \uac15\ub3d9\uad6c | sale, 12 weeks",
+       "area": "Gangdong-gu \uac15\ub3d9\uad6c",
+       "kind": "sale12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 0.78,
+       "forecast": -1.05
+      },
+      {
+       "ticker": "J12_00",
+       "contract": "Seoul, all districts | jeonse, 12 weeks",
+       "area": "Seoul, all districts",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.92,
+       "forecast": 1.03
+      },
+      {
+       "ticker": "J12_01",
+       "contract": "Jongno-gu \uc885\ub85c\uad6c | jeonse, 12 weeks",
+       "area": "Jongno-gu \uc885\ub85c\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.83,
+       "forecast": 0.83
+      },
+      {
+       "ticker": "J12_02",
+       "contract": "Jung-gu \uc911\uad6c | jeonse, 12 weeks",
+       "area": "Jung-gu \uc911\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.23,
+       "forecast": 0.77
+      },
+      {
+       "ticker": "J12_03",
+       "contract": "Yongsan-gu \uc6a9\uc0b0\uad6c | jeonse, 12 weeks",
+       "area": "Yongsan-gu \uc6a9\uc0b0\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 0.42,
+       "forecast": -0.24
+      },
+      {
+       "ticker": "J12_04",
+       "contract": "Seongdong-gu \uc131\ub3d9\uad6c | jeonse, 12 weeks",
+       "area": "Seongdong-gu \uc131\ub3d9\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.73,
+       "forecast": -0.71
+      },
+      {
+       "ticker": "J12_05",
+       "contract": "Gwangjin-gu \uad11\uc9c4\uad6c | jeonse, 12 weeks",
+       "area": "Gwangjin-gu \uad11\uc9c4\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.4,
+       "forecast": 0.83
+      },
+      {
+       "ticker": "J12_06",
+       "contract": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c | jeonse, 12 weeks",
+       "area": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.75,
+       "forecast": 1.1
+      },
+      {
+       "ticker": "J12_07",
+       "contract": "Jungnang-gu \uc911\ub791\uad6c | jeonse, 12 weeks",
+       "area": "Jungnang-gu \uc911\ub791\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.88,
+       "forecast": 1.2
+      },
+      {
+       "ticker": "J12_08",
+       "contract": "Seongbuk-gu \uc131\ubd81\uad6c | jeonse, 12 weeks",
+       "area": "Seongbuk-gu \uc131\ubd81\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 4.12,
+       "forecast": 2.12
+      },
+      {
+       "ticker": "J12_09",
+       "contract": "Gangbuk-gu \uac15\ubd81\uad6c | jeonse, 12 weeks",
+       "area": "Gangbuk-gu \uac15\ubd81\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.82,
+       "forecast": 1.72
+      },
+      {
+       "ticker": "J12_10",
+       "contract": "Dobong-gu \ub3c4\ubd09\uad6c | jeonse, 12 weeks",
+       "area": "Dobong-gu \ub3c4\ubd09\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 3.17,
+       "forecast": 2.12
+      },
+      {
+       "ticker": "J12_11",
+       "contract": "Nowon-gu \ub178\uc6d0\uad6c | jeonse, 12 weeks",
+       "area": "Nowon-gu \ub178\uc6d0\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 3.96,
+       "forecast": 2.22
+      },
+      {
+       "ticker": "J12_12",
+       "contract": "Eunpyeong-gu \uc740\ud3c9\uad6c | jeonse, 12 weeks",
+       "area": "Eunpyeong-gu \uc740\ud3c9\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.09,
+       "forecast": 0.87
+      },
+      {
+       "ticker": "J12_13",
+       "contract": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c | jeonse, 12 weeks",
+       "area": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.64,
+       "forecast": 1.42
+      },
+      {
+       "ticker": "J12_14",
+       "contract": "Mapo-gu \ub9c8\ud3ec\uad6c | jeonse, 12 weeks",
+       "area": "Mapo-gu \ub9c8\ud3ec\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.99,
+       "forecast": 1.25
+      },
+      {
+       "ticker": "J12_15",
+       "contract": "Yangcheon-gu \uc591\ucc9c\uad6c | jeonse, 12 weeks",
+       "area": "Yangcheon-gu \uc591\ucc9c\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.64,
+       "forecast": 1.17
+      },
+      {
+       "ticker": "J12_16",
+       "contract": "Gangseo-gu \uac15\uc11c\uad6c | jeonse, 12 weeks",
+       "area": "Gangseo-gu \uac15\uc11c\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.15,
+       "forecast": 1.18
+      },
+      {
+       "ticker": "J12_17",
+       "contract": "Guro-gu \uad6c\ub85c\uad6c | jeonse, 12 weeks",
+       "area": "Guro-gu \uad6c\ub85c\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.17,
+       "forecast": 0.59
+      },
+      {
+       "ticker": "J12_18",
+       "contract": "Geumcheon-gu \uae08\ucc9c\uad6c | jeonse, 12 weeks",
+       "area": "Geumcheon-gu \uae08\ucc9c\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 3.45,
+       "forecast": 2.23
+      },
+      {
+       "ticker": "J12_19",
+       "contract": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c | jeonse, 12 weeks",
+       "area": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 2.02,
+       "forecast": 0.46
+      },
+      {
+       "ticker": "J12_20",
+       "contract": "Dongjak-gu \ub3d9\uc791\uad6c | jeonse, 12 weeks",
+       "area": "Dongjak-gu \ub3d9\uc791\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 0.71,
+       "forecast": -0.36
+      },
+      {
+       "ticker": "J12_21",
+       "contract": "Gwanak-gu \uad00\uc545\uad6c | jeonse, 12 weeks",
+       "area": "Gwanak-gu \uad00\uc545\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.91,
+       "forecast": 1.01
+      },
+      {
+       "ticker": "J12_22",
+       "contract": "Seocho-gu \uc11c\ucd08\uad6c | jeonse, 12 weeks",
+       "area": "Seocho-gu \uc11c\ucd08\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": -1.25,
+       "forecast": 0.44
+      },
+      {
+       "ticker": "J12_23",
+       "contract": "Gangnam-gu \uac15\ub0a8\uad6c | jeonse, 12 weeks",
+       "area": "Gangnam-gu \uac15\ub0a8\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 0.59,
+       "forecast": 1.48
+      },
+      {
+       "ticker": "J12_24",
+       "contract": "Songpa-gu \uc1a1\ud30c\uad6c | jeonse, 12 weeks",
+       "area": "Songpa-gu \uc1a1\ud30c\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.17,
+       "forecast": 0.62
+      },
+      {
+       "ticker": "J12_25",
+       "contract": "Gangdong-gu \uac15\ub3d9\uad6c | jeonse, 12 weeks",
+       "area": "Gangdong-gu \uac15\ub3d9\uad6c",
+       "kind": "jeonse12",
+       "result_public": "2027-02-25T05:00:00Z",
+       "reference": 1.84,
+       "forecast": 0.72
+      },
+      {
+       "ticker": "V_00",
+       "contract": "Seoul, all districts | sale transactions of the month",
+       "area": "Seoul, all districts",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 4231,
+       "forecast": 4380.0
+      },
+      {
+       "ticker": "V_01",
+       "contract": "Jongno-gu \uc885\ub85c\uad6c | sale transactions of the month",
+       "area": "Jongno-gu \uc885\ub85c\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 39,
+       "forecast": 34.0
+      },
+      {
+       "ticker": "V_02",
+       "contract": "Jung-gu \uc911\uad6c | sale transactions of the month",
+       "area": "Jung-gu \uc911\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 85,
+       "forecast": 54.0
+      },
+      {
+       "ticker": "V_03",
+       "contract": "Yongsan-gu \uc6a9\uc0b0\uad6c | sale transactions of the month",
+       "area": "Yongsan-gu \uc6a9\uc0b0\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 56,
+       "forecast": 60.0
+      },
+      {
+       "ticker": "V_04",
+       "contract": "Seongdong-gu \uc131\ub3d9\uad6c | sale transactions of the month",
+       "area": "Seongdong-gu \uc131\ub3d9\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 73,
+       "forecast": 86.0
+      },
+      {
+       "ticker": "V_05",
+       "contract": "Gwangjin-gu \uad11\uc9c4\uad6c | sale transactions of the month",
+       "area": "Gwangjin-gu \uad11\uc9c4\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 58,
+       "forecast": 60.0
+      },
+      {
+       "ticker": "V_06",
+       "contract": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c | sale transactions of the month",
+       "area": "Dongdaemun-gu \ub3d9\ub300\ubb38\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 462,
+       "forecast": 172.0
+      },
+      {
+       "ticker": "V_07",
+       "contract": "Jungnang-gu \uc911\ub791\uad6c | sale transactions of the month",
+       "area": "Jungnang-gu \uc911\ub791\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 156,
+       "forecast": 165.0
+      },
+      {
+       "ticker": "V_08",
+       "contract": "Seongbuk-gu \uc131\ubd81\uad6c | sale transactions of the month",
+       "area": "Seongbuk-gu \uc131\ubd81\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 169,
+       "forecast": 194.0
+      },
+      {
+       "ticker": "V_09",
+       "contract": "Gangbuk-gu \uac15\ubd81\uad6c | sale transactions of the month",
+       "area": "Gangbuk-gu \uac15\ubd81\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 99,
+       "forecast": 116.0
+      },
+      {
+       "ticker": "V_10",
+       "contract": "Dobong-gu \ub3c4\ubd09\uad6c | sale transactions of the month",
+       "area": "Dobong-gu \ub3c4\ubd09\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 249,
+       "forecast": 239.0
+      },
+      {
+       "ticker": "V_11",
+       "contract": "Nowon-gu \ub178\uc6d0\uad6c | sale transactions of the month",
+       "area": "Nowon-gu \ub178\uc6d0\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 481,
+       "forecast": 542.0
+      },
+      {
+       "ticker": "V_12",
+       "contract": "Eunpyeong-gu \uc740\ud3c9\uad6c | sale transactions of the month",
+       "area": "Eunpyeong-gu \uc740\ud3c9\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 207,
+       "forecast": 231.0
+      },
+      {
+       "ticker": "V_13",
+       "contract": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c | sale transactions of the month",
+       "area": "Seodaemun-gu \uc11c\ub300\ubb38\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 150,
+       "forecast": 165.0
+      },
+      {
+       "ticker": "V_14",
+       "contract": "Mapo-gu \ub9c8\ud3ec\uad6c | sale transactions of the month",
+       "area": "Mapo-gu \ub9c8\ud3ec\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 117,
+       "forecast": 143.0
+      },
+      {
+       "ticker": "V_15",
+       "contract": "Yangcheon-gu \uc591\ucc9c\uad6c | sale transactions of the month",
+       "area": "Yangcheon-gu \uc591\ucc9c\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 125,
+       "forecast": 161.0
+      },
+      {
+       "ticker": "V_16",
+       "contract": "Gangseo-gu \uac15\uc11c\uad6c | sale transactions of the month",
+       "area": "Gangseo-gu \uac15\uc11c\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 258,
+       "forecast": 290.0
+      },
+      {
+       "ticker": "V_17",
+       "contract": "Guro-gu \uad6c\ub85c\uad6c | sale transactions of the month",
+       "area": "Guro-gu \uad6c\ub85c\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 241,
+       "forecast": 266.0
+      },
+      {
+       "ticker": "V_18",
+       "contract": "Geumcheon-gu \uae08\ucc9c\uad6c | sale transactions of the month",
+       "area": "Geumcheon-gu \uae08\ucc9c\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 82,
+       "forecast": 117.0
+      },
+      {
+       "ticker": "V_19",
+       "contract": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c | sale transactions of the month",
+       "area": "Yeongdeungpo-gu \uc601\ub4f1\ud3ec\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 162,
+       "forecast": 168.0
+      },
+      {
+       "ticker": "V_20",
+       "contract": "Dongjak-gu \ub3d9\uc791\uad6c | sale transactions of the month",
+       "area": "Dongjak-gu \ub3d9\uc791\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 118,
+       "forecast": 125.0
+      },
+      {
+       "ticker": "V_21",
+       "contract": "Gwanak-gu \uad00\uc545\uad6c | sale transactions of the month",
+       "area": "Gwanak-gu \uad00\uc545\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 152,
+       "forecast": 173.0
+      },
+      {
+       "ticker": "V_22",
+       "contract": "Seocho-gu \uc11c\ucd08\uad6c | sale transactions of the month",
+       "area": "Seocho-gu \uc11c\ucd08\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 130,
+       "forecast": 149.0
+      },
+      {
+       "ticker": "V_23",
+       "contract": "Gangnam-gu \uac15\ub0a8\uad6c | sale transactions of the month",
+       "area": "Gangnam-gu \uac15\ub0a8\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 163,
+       "forecast": 183.0
+      },
+      {
+       "ticker": "V_24",
+       "contract": "Songpa-gu \uc1a1\ud30c\uad6c | sale transactions of the month",
+       "area": "Songpa-gu \uc1a1\ud30c\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 200,
+       "forecast": 280.0
+      },
+      {
+       "ticker": "V_25",
+       "contract": "Gangdong-gu \uac15\ub3d9\uad6c | sale transactions of the month",
+       "area": "Gangdong-gu \uac15\ub3d9\uad6c",
+       "kind": "count",
+       "result_public": "2027-02-01T00:00:00Z",
+       "reference": 199,
+       "forecast": 231.0
+      }
+     ]
+    }
+   ],
+   "score": {
+    "weeks": 0,
+    "contracts": 0,
+    "by_kind": []
+   }
+  }
+ ]
 }

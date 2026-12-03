@@ -8,8 +8,8 @@ Site: https://jun-pac.github.io/World-Forecast-Model/
 
 | Folder | Content | Rule |
 |---|---|---|
-| `predictions/` | One JSON file per market and decision time: the market's bid and ask at the decision time and the model's forecast for every contract. Next to it a `.ots` file. | A file is never changed after it is added. |
-| `outcomes/` | One JSON file per prediction file, added after the outcome is known. | Added only; never changed. |
+| `predictions/` | One JSON file per market and decision time: the market's bid and ask at the decision time and the model's forecast for every contract. Next to it a `.ots` file. For a target without a market (Seoul housing) the file holds a fixed reference forecast in place of bid and ask. | A file is never changed after it is added. |
+| `outcomes/` | One JSON file per prediction file, added after the outcome is known. Where the outcomes of one prediction file become known at different times (Seoul housing: after 1 week, 4 weeks, 12 weeks, and when the month's transactions are published), one file per part: `<prediction file>__<part>.json`. | Added only; never changed. |
 | `data/index.json` | The two folders merged, with scores. Rebuilt by a script; the page reads it. | Derived; can be rebuilt from the two folders. |
 | `index.html` | The page. | |
 
@@ -35,3 +35,15 @@ SHA-256 of the previous prediction file of the same market, so the files of a ma
 - Profit = what one contract per forecast would have earned at the real bid and ask, in cents; higher is better. If the
   forecast is above the ask, buy at the ask; if it is below the bid, sell at the bid; otherwise no trade. The position is
   closed at the outcome (settled contract) or at the opposite side of the book at the target time. Fees are not included.
+
+## Seoul housing (no market price)
+
+Every Thursday 15:00 UTC, for Seoul and each of its 25 districts: the change in percent of the Korea Real Estate Board's
+weekly apartment sale index and jeonse (deposit lease) index over the next 1, 4 and 12 weeks, counted from the survey
+published that day, and the Board's official number of apartment sale transactions of the month. 182 numbers a week.
+
+- Error = (x − outcome)², in percentage points squared; for transactions (log10(x + 1) − log10(outcome + 1))². Lower is better.
+  x is the model's forecast or the reference.
+- Reference = the change of the same index and area over the same number of weeks ending at the survey published on the
+  decision day; for transactions, the newest month published at the decision time. It is a simple rule fixed before the
+  first run, not a market price.

@@ -34,7 +34,8 @@ pre { background: var(--card); border: 1px solid var(--line); padding: 10px 12px
 <h1>World Forecast Model</h1>
 <p class="mut">Forecasts of the real future, written before the outcome is known, with a proof of the time each one was written.</p>
 <p>Every week a language model reads what has been published up to a fixed decision time and writes one number for each
-contract of a prediction market. The file with those numbers is stamped at once (see <a href="#proof">the proof of time</a>)
+target: each contract of a prediction market, or each figure of an official statistic that is not published yet.
+The file with those numbers is stamped at once (see <a href="#proof">the proof of time</a>)
 and added here. When the outcome is known it is added next to the forecast, and the scores below are recomputed.
 Once a market is on this page, every forecast of that market is published; none is left out or removed.</p>
 
@@ -43,9 +44,10 @@ Once a market is on this page, every forecast of that market is published; none 
 at the decision time; <b>lower is better</b>. Profit = cents earned by one contract per forecast at the real bid and ask
 (buy at the ask if the forecast is above it, sell at the bid if below it, no trade in between), fees not included; <b>higher is better</b>.</p>
 <div id="score"></div>
+<div id="score2"></div>
 
 <h2>Open forecasts</h2>
-<p class="note">Forecasts whose outcome is not known yet. Prices in cents.</p>
+<p class="note">Forecasts with at least one outcome not known yet. Market prices in cents.</p>
 <div id="open"></div>
 
 <h2>Past forecasts</h2>
@@ -70,7 +72,22 @@ function table(head, rows) {
   return '<div class="scroll"><table><tr>' + head.map(h => "<th>" + h + "</th>").join("") + "</tr>" +
     rows.map(r => "<tr>" + r.map(x => "<td>" + x + "</td>").join("") + "</tr>").join("") + "</table></div>";
 }
+const KIND = {sale: "Sale, 1 week", jeonse: "Jeonse, 1 week", sale4: "Sale, 4 weeks", jeonse4: "Jeonse, 4 weeks",
+  sale12: "Sale, 12 weeks", jeonse12: "Jeonse, 12 weeks", count: "Sale transactions, month"};
+const num = (v, kind) => v == null ? "–" : kind === "count" ? Math.round(v).toLocaleString("en-US") : (v > 0 ? "+" : "") + v.toFixed(2);
+function refForecast(f) {            // a task scored against a fixed reference forecast: one row per area, one column per target
+  const kinds = [...new Set(f.rows.map(r => r.kind))], areas = [...new Set(f.rows.map(r => r.area))];
+  const at = {}; f.rows.forEach(r => at[r.area + "|" + r.kind] = r);
+  const rows = areas.map(a => [esc(a)].concat(kinds.map(k => { const r = at[a + "|" + k]; if (!r) return "–";
+    return "<b>" + num(r.forecast, k) + '</b> <span class="mut">(' + num(r.reference, k) + ")</span>" + (r.outcome != null ? " → " + num(r.outcome, k) : ""); })));
+  return "<h3>" + esc(f.market) + ' <span class="tag">decided ' + day(f.decision_time) + "</span></h3>" +
+    '<p class="note">Target: ' + esc(f.target) + ". Model: " + esc(f.model) + '.<br>Each cell: <b>forecast</b> (reference) → outcome, once it is published. ' +
+    'Index changes in percent; transactions in units.<br>File: <a href="predictions/' + esc(f.file) + '">' + esc(f.file) +
+    '</a> · <a href="predictions/' + esc(f.file) + '.ots">stamp</a> · SHA-256 <span class="mono hash">' + esc(f.sha256) + "</span></p>" +
+    table(["Area"].concat(kinds.map(k => KIND[k] || k)), rows);
+}
 function forecast(f) {
+  if (f.against === "reference") return refForecast(f);
   const done = f.rows.some(r => r.outcome != null);
   const head = ["Contract", "Bid", "Ask", "Forecast"].concat(done ? ["Outcome", "Model error²", "Market error²", "Profit (¢)"] : []);
   const rows = f.rows.map(r => [esc(r.contract), c(r.market_bid), c(r.market_ask), "<b>" + c(r.forecast) + "</b>"].concat(done ? [
@@ -81,13 +98,18 @@ function forecast(f) {
     '</a> · <a href="predictions/' + esc(f.file) + '.ots">stamp</a> · SHA-256 <span class="mono hash">' + esc(f.sha256) + "</span></p>" + table(head, rows);
 }
 fetch("data/index.json", {cache: "no-store"}).then(r => r.json()).then(d => {
-  const all = d.markets.flatMap(m => m.forecasts.map(f => Object.assign({market: m.name}, f)));
+  const all = d.markets.flatMap(m => m.forecasts.map(f => Object.assign({market: m.name, against: m.against}, f)));
   const scored = d.markets.filter(m => m.score && m.score.contracts);
+  const refs = d.markets.filter(m => m.against === "reference" && m.score.by_kind.length);
+  document.getElementById("score2").innerHTML = refs.map(m => "<h3>" + esc(m.name) + "</h3>" +
+    '<p class="note">No market price exists for these figures. Error = (x − outcome)², in percentage points squared, where x is the model\'s forecast or the reference ' +
+    "(the change of the same index over the same number of weeks just before the decision; for transactions the newest published month, and the error is taken on log10(count + 1)); <b>lower is better</b>.</p>" +
+    table(["Target", "Weeks", "Forecasts", "Model error²", "Reference error²"], m.score.by_kind.map(k => [KIND[k.kind] || k.kind, k.weeks, k.forecasts, e(k.model_error), e(k.reference_error)]))).join("");
   document.getElementById("score").innerHTML = scored.length ? table(
     ["Market", "Weeks", "Contracts", "Model error²", "Market error²", "Trades", "Won", "Lost", "Profit (¢)"],
     scored.map(m => [esc(m.name), m.score.weeks, m.score.contracts, e(m.score.model_error), e(m.score.market_error), m.score.trades, m.score.won, m.score.lost,
       (m.score.profit > 0 ? "+" : "") + c(m.score.profit)])) : '<p class="mut">No forecast has an outcome yet.</p>';
-  const open = all.filter(f => !f.rows.some(r => r.outcome != null)), past = all.filter(f => f.rows.some(r => r.outcome != null));
+  const open = all.filter(f => f.rows.some(r => r.outcome == null)), past = all.filter(f => !f.rows.some(r => r.outcome == null));
   const byTime = (a, b) => b.decision_time.localeCompare(a.decision_time);
   document.getElementById("open").innerHTML = open.length ? open.sort(byTime).map(forecast).join("") : '<p class="mut">No forecast has been published yet.</p>';
   document.getElementById("past").innerHTML = past.length ? past.sort(byTime).map(forecast).join("") : '<p class="mut">None yet.</p>';
