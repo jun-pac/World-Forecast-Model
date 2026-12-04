@@ -75,16 +75,26 @@ function table(head, rows) {
 const KIND = {sale: "Sale, 1 week", jeonse: "Jeonse, 1 week", sale4: "Sale, 4 weeks", jeonse4: "Jeonse, 4 weeks",
   sale12: "Sale, 12 weeks", jeonse12: "Jeonse, 12 weeks", count: "Sale transactions, month"};
 const num = (v, kind) => v == null ? "–" : kind === "count" ? Math.round(v).toLocaleString("en-US") : (v > 0 ? "+" : "") + v.toFixed(2);
+const WEEKS = {sale: 1, jeonse: 1, sale4: 4, jeonse4: 4, sale12: 12, jeonse12: 12};
+const addDays = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 function refForecast(f) {            // a task scored against a fixed reference forecast: one row per area, one column per target
   const kinds = [...new Set(f.rows.map(r => r.kind))], areas = [...new Set(f.rows.map(r => r.area))];
   const at = {}; f.rows.forEach(r => at[r.area + "|" + r.kind] = r);
+  const base = f.label_monday ? addDays(f.label_monday, -7) : null, pub = {}; f.rows.forEach(r => pub[r.kind] = r.result_public);
+  // a column is named by the date it forecasts, not by its distance from the decision
+  const head = k => { const out = pub[k] ? '<br><span class="mut">result ' + pub[k].slice(0, 10) + "</span>" : "";
+    if (!base) return (KIND[k] || k) + out;
+    if (k === "count") return "Sale transactions in<br>" + MONTH[+f.label_monday.slice(5, 7) - 1] + " " + f.label_monday.slice(0, 4) + out;
+    return (k.startsWith("sale") ? "Sale" : "Jeonse") + " index on<br>" + addDays(base, 7 * WEEKS[k]) + '<br><span class="mut">' + WEEKS[k] + (WEEKS[k] > 1 ? " weeks" : " week") + " ahead</span>" + out; };
   const rows = areas.map(a => [esc(a)].concat(kinds.map(k => { const r = at[a + "|" + k]; if (!r) return "–";
     return "<b>" + num(r.forecast, k) + '</b> <span class="mut">(' + num(r.reference, k) + ")</span>" + (r.outcome != null ? " → " + num(r.outcome, k) : ""); })));
   return "<h3>" + esc(f.market) + ' <span class="tag">decided ' + day(f.decision_time) + "</span></h3>" +
-    '<p class="note">Target: ' + esc(f.target) + ". Model: " + esc(f.model) + '.<br>Each cell: <b>forecast</b> (reference) → outcome, once it is published. ' +
-    'Index changes in percent; transactions in units.<br>File: <a href="predictions/' + esc(f.file) + '">' + esc(f.file) +
+    '<p class="note">Target: ' + esc(f.target) + ". Model: " + esc(f.model) + '.<br>' +
+    (base ? "Each index column is named by the Monday it forecasts: the cell is the change in percent of the index from Monday " + base + " (the newest survey at the decision) to that Monday. " : "") +
+    'Each cell: <b>forecast</b> (reference) → outcome, once it is published. “result” = the day the outcome is published. Transactions in units.<br>File: <a href="predictions/' + esc(f.file) + '">' + esc(f.file) +
     '</a> · <a href="predictions/' + esc(f.file) + '.ots">stamp</a> · SHA-256 <span class="mono hash">' + esc(f.sha256) + "</span></p>" +
-    table(["Area"].concat(kinds.map(k => KIND[k] || k)), rows);
+    table(["Area"].concat(kinds.map(head)), rows);
 }
 function forecast(f) {
   if (f.against === "reference") return refForecast(f);
