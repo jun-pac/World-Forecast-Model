@@ -33,7 +33,7 @@ pre { background: var(--card); border: 1px solid var(--line); padding: 10px 12px
 <main>
 <h1>World Forecast Model</h1>
 <p class="mut">Forecasts of the real future, written before the outcome is known, with a proof of the time each one was written.</p>
-<p>Every week a language model reads what has been published up to a fixed decision time and writes one number for each
+<p>Every week, at a fixed decision time, one number is written for each
 target: each contract of a prediction market, or each figure of an official statistic that is not published yet.
 The file with those numbers is stamped at once (see <a href="#proof">the proof of time</a>)
 and added here. When the outcome is known it is added next to the forecast, and the scores below are recomputed.
@@ -90,7 +90,7 @@ function refForecast(f) {            // a task scored against a fixed reference 
   const rows = areas.map(a => [esc(a)].concat(kinds.map(k => { const r = at[a + "|" + k]; if (!r) return "–";
     return "<b>" + num(r.forecast, k) + '</b> <span class="mut">(' + num(r.reference, k) + ")</span>" + (r.outcome != null ? " → " + num(r.outcome, k) : ""); })));
   return "<h3>" + esc(f.market) + ' <span class="tag">decided ' + day(f.decision_time) + "</span></h3>" +
-    '<p class="note">Target: ' + esc(f.target) + ". Model: " + esc(f.model) + '.<br>' +
+    '<p class="note">Target: ' + esc(f.target) + '.<br>' +
     (base ? "Each index column is named by the Monday it forecasts: the cell is the change in percent of the index from Monday " + base + " (the newest survey at the decision) to that Monday. " : "") +
     'Each cell: <b>forecast</b> (reference) → outcome, once it is published. “result” = the day the outcome is published. Transactions in units.<br>File: <a href="predictions/' + esc(f.file) + '">' + esc(f.file) +
     '</a> · <a href="predictions/' + esc(f.file) + '.ots">stamp</a> · SHA-256 <span class="mono hash">' + esc(f.sha256) + "</span></p>" +
@@ -104,7 +104,7 @@ function forecast(f) {
     c(r.outcome), e(r.model_error), e(r.market_error),
     r.profit == null ? "no trade" : '<span class="' + (r.profit > 0 ? "good" : r.profit < 0 ? "bad" : "") + '">' + (r.profit > 0 ? "+" : "") + c(r.profit) + "</span>"] : []));
   return "<h3>" + esc(f.market) + ' <span class="tag">decided ' + day(f.decision_time) + "</span></h3>" +
-    '<p class="note">Target: ' + esc(f.target) + ". Model: " + esc(f.model) + '.<br>File: <a href="predictions/' + esc(f.file) + '">' + esc(f.file) +
+    '<p class="note">Target: ' + esc(f.target) + '.<br>File: <a href="predictions/' + esc(f.file) + '">' + esc(f.file) +
     '</a> · <a href="predictions/' + esc(f.file) + '.ots">stamp</a> · SHA-256 <span class="mono hash">' + esc(f.sha256) + "</span></p>" + table(head, rows);
 }
 fetch("data/index.json", {cache: "no-store"}).then(r => r.json()).then(d => {
