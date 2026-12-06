@@ -26,105 +26,122 @@ th { font-weight: 600; color: var(--mut); border-bottom: 2px solid var(--line); 
 .good { color: var(--good); } .bad { color: var(--bad); }
 .tag { display:inline-block; font: 12px system-ui, sans-serif; padding: 1px 7px; border: 1px solid var(--line); border-radius: 10px; color: var(--mut); margin-left: 6px; }
 .hash { word-break: break-all; white-space: normal; }
+nav { display:flex; flex-wrap:wrap; gap:4px; margin:22px 0 0; border-bottom:1px solid var(--line); font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; }
+nav a { padding:8px 14px; text-decoration:none; color:var(--mut); border-bottom:3px solid transparent; margin-bottom:-1px; }
+nav a[aria-current] { color:var(--fg); border-bottom-color:var(--acc); font-weight:600; }
+dl.facts { display:grid; grid-template-columns:max-content 1fr; gap:6px 18px; margin:22px 0 8px; max-width:80ch; }
+dl.facts dt { color:var(--mut); font: 14px/1.9 system-ui, sans-serif; } dl.facts dd { margin:0; }
+.pick { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 4px; font: 14px system-ui, sans-serif; }
+.pick button { font:inherit; padding:5px 11px; border:1px solid var(--line); border-radius:16px; background:var(--card); color:var(--fg); cursor:pointer; }
+.pick button[aria-pressed="true"] { background:var(--acc); border-color:var(--acc); color:#fff; }
+details { margin:10px 0; } summary { cursor:pointer; color:var(--acc); font: 14px system-ui, sans-serif; }
+td.f { font-weight:700; }
 pre { background: var(--card); border: 1px solid var(--line); padding: 10px 12px; overflow-x: auto; }
 </style>
 </head>
 <body>
 <main>
 <h1>World Forecast Model</h1>
-<p class="mut">Forecasts of the real future, written before the outcome is known, with a proof of the time each one was written.</p>
-<p>Every week, at a fixed decision time, one number is written for each
-target: each contract of a prediction market, or each figure of an official statistic that is not published yet.
-The file with those numbers is stamped at once (see <a href="#proof">the proof of time</a>)
-and added here. When the outcome is known it is added next to the forecast, and the scores below are recomputed.
-Once a market is on this page, every forecast of that market is published; none is left out or removed.</p>
-
-<h2>Score so far</h2>
-<p class="note">Squared error = (x − outcome)², averaged over contracts, where x is the model's forecast or the market's mid price
-at the decision time; <b>lower is better</b>. Profit = cents earned by one contract per forecast at the real bid and ask
-(buy at the ask if the forecast is above it, sell at the bid if below it, no trade in between), fees not included; <b>higher is better</b>.</p>
-<div id="score"></div>
-<div id="score2"></div>
-
-<h2>Open forecasts</h2>
-<p class="note">Forecasts with at least one outcome not known yet. Market prices in cents.</p>
-<div id="open"></div>
-
-<h2>Past forecasts</h2>
-<div id="past"></div>
-
-<h2 id="proof">The proof of time</h2>
-<p>Each forecast file is stamped with <a href="https://opentimestamps.org">OpenTimestamps</a>: the SHA-256 of the file is
-committed to the Bitcoin block chain, which shows that the file existed with exactly these bytes before that block was made.
-Anyone can check a file:</p>
-<pre class="mono">pip install opentimestamps-client
-ots verify predictions/&lt;file&gt;.json.ots</pre>
-<p>The files, their stamps and their history are in the
-<a href="https://github.com/jun-pac/World-Forecast-Model">repository</a>. A forecast file is never changed after it is added.</p>
+<p class="mut">Forecasts of the real future, published before the outcome is known, each with a proof of the time it was written.</p>
+<nav id="nav"></nav>
+<div id="page"></div>
 <p class="note" id="built"></p>
 </main>
 <script>
+const TABS = [
+ {key: "housing", tab: "Seoul housing", title: "Seoul apartment prices and transactions",
+  what: "For Seoul and each of its 25 districts: how much the Korea Real Estate Board's apartment sale price index and jeonse (deposit lease) price index will change, and how many apartments will be sold in the month.",
+  when: "Every Thursday at 15:00 UTC (midnight in Korea)."},
+ {key: "claims", tab: "Jobless claims", title: "US weekly jobless claims",
+  what: "The number of initial jobless claims the US Department of Labor publishes each Thursday: the probability of every contract “at least X” of the Kalshi market on that number.",
+  when: "Every Monday at 04:00 UTC, three days before the number is published.", first: "2026-12-07"},
+ {key: "gas", tab: "Gasoline price", title: "US gasoline price",
+  what: "The AAA national average price of regular gasoline on the coming Monday: the probability of every contract “above X” of the Kalshi market on that price.",
+  when: "Every Tuesday at 04:00 UTC, six days before that Monday.", first: "2026-12-08"},
+ {key: "iran", tab: "US–Iran agreement", title: "US–Iran agreement",
+  what: "The price, seven days later, of every contract of the Kalshi market on whether the US and Iran reach an agreement by a given date.",
+  when: "Every Thursday at 04:00 UTC.", first: "2026-12-10"},
+ {key: "proof", tab: "Proof of time", title: "The proof of time"}];
 const c = v => v == null ? "–" : (100 * v).toFixed(1);
 const e = v => v == null ? "–" : v.toFixed(5);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 const day = s => (s || "").slice(0, 16).replace("T", " ") + " UTC";
 function table(head, rows) {
   return '<div class="scroll"><table><tr>' + head.map(h => "<th>" + h + "</th>").join("") + "</tr>" +
-    rows.map(r => "<tr>" + r.map(x => "<td>" + x + "</td>").join("") + "</tr>").join("") + "</table></div>";
+    rows.map(r => "<tr>" + r.map((x, i) => "<td" + (x && x.f ? ' class="f"' : "") + ">" + (x && x.f ? x.f : x) + "</td>").join("") + "</tr>").join("") + "</table></div>";
 }
-const KIND = {sale: "Sale, 1 week", jeonse: "Jeonse, 1 week", sale4: "Sale, 4 weeks", jeonse4: "Jeonse, 4 weeks",
-  sale12: "Sale, 12 weeks", jeonse12: "Jeonse, 12 weeks", count: "Sale transactions, month"};
-const num = (v, kind) => v == null ? "–" : kind === "count" ? Math.round(v).toLocaleString("en-US") : (v > 0 ? "+" : "") + v.toFixed(2);
-const WEEKS = {sale: 1, jeonse: 1, sale4: 4, jeonse4: 4, sale12: 12, jeonse12: 12};
+const KIND = {sale: "Sale price, 1 week", jeonse: "Jeonse price, 1 week", sale4: "Sale price, 4 weeks", jeonse4: "Jeonse price, 4 weeks",
+  sale12: "Sale price, 12 weeks", jeonse12: "Jeonse price, 12 weeks", sale26: "Sale price, 26 weeks", jeonse26: "Jeonse price, 26 weeks", count: "Sales in the month"};
+const WEEKS = {sale: 1, jeonse: 1, sale4: 4, jeonse4: 4, sale12: 12, jeonse12: 12, sale26: 26, jeonse26: 26};
 const addDays = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-function refForecast(f) {            // a task scored against a fixed reference forecast: one row per area, one column per target
-  const kinds = [...new Set(f.rows.map(r => r.kind))], areas = [...new Set(f.rows.map(r => r.area))];
-  const at = {}; f.rows.forEach(r => at[r.area + "|" + r.kind] = r);
-  const base = f.label_monday ? addDays(f.label_monday, -7) : null, pub = {}; f.rows.forEach(r => pub[r.kind] = r.result_public);
-  // a column is named by the date it forecasts, not by its distance from the decision
-  const head = k => { const out = pub[k] ? '<br><span class="mut">result ' + pub[k].slice(0, 10) + "</span>" : "";
-    if (!base) return (KIND[k] || k) + out;
-    if (k === "count") return "Sale transactions in<br>" + MONTH[+f.label_monday.slice(5, 7) - 1] + " " + f.label_monday.slice(0, 4) + out;
-    return (k.startsWith("sale") ? "Sale" : "Jeonse") + " index on<br>" + addDays(base, 7 * WEEKS[k]) + '<br><span class="mut">' + WEEKS[k] + (WEEKS[k] > 1 ? " weeks" : " week") + " ahead</span>" + out; };
-  const rows = areas.map(a => [esc(a)].concat(kinds.map(k => { const r = at[a + "|" + k]; if (!r) return "–";
-    return "<b>" + num(r.forecast, k) + '</b> <span class="mut">(' + num(r.reference, k) + ")</span>" + (r.outcome != null ? " → " + num(r.outcome, k) : ""); })));
-  return "<h3>" + esc(f.market) + ' <span class="tag">decided ' + day(f.decision_time) + "</span></h3>" +
-    '<p class="note">Target: ' + esc(f.target) + '.<br>' +
-    (base ? "Each index column is named by the Monday it forecasts: the cell is the change in percent of the index from Monday " + base + " (the newest survey at the decision) to that Monday. " : "") +
-    'Each cell: <b>forecast</b> (reference) → outcome, once it is published. “result” = the day the outcome is published. Transactions in units.<br>File: <a href="predictions/' + esc(f.file) + '">' + esc(f.file) +
-    '</a> · <a href="predictions/' + esc(f.file) + '.ots">stamp</a> · SHA-256 <span class="mono hash">' + esc(f.sha256) + "</span></p>" +
-    table(["Area"].concat(kinds.map(head)), rows);
+// percent with the digits given: the forecast is written to 0.001, the Board publishes its figures to 0.01
+const pct = (v, n) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(n) + "%";
+const cnt = v => v == null ? "–" : Math.round(v).toLocaleString("en-US");
+let D = null, kindShown = "sale";
+const files = f => '<details><summary>Exact definition of the target, file and time stamp</summary><p class="note">' + esc(f.target) + '.</p><p class="note">File: <a href="predictions/' + esc(f.file) + '">' +
+  esc(f.file) + '</a> · <a href="predictions/' + esc(f.file) + '.ots">stamp</a> · SHA-256 <span class="mono hash">' + esc(f.sha256) + "</span></p></details>";
+function housingTable(f) {
+  const kinds = [...new Set(f.rows.map(r => r.kind))], k = kinds.includes(kindShown) ? kindShown : kinds[0];
+  const rows = f.rows.filter(r => r.kind === k), base = addDays(f.label_monday, -7), n = WEEKS[k], pub = (rows[0].result_public || "").slice(0, 10);
+  const month = MONTH[+f.label_monday.slice(5, 7) - 1] + " " + f.label_monday.slice(0, 4);
+  const done = rows.some(r => r.outcome != null);
+  const say = k === "count" ? "Number of apartment sales in <b>" + month + "</b>. Real number published " + pub + "."
+    : "Change of the " + (k.startsWith("sale") ? "sale" : "jeonse") + " price index from Monday " + base + " to Monday <b>" + addDays(base, 7 * n) + "</b>. Real change published " + pub + ".";
+  const head = ["Area", k === "count" ? "Newest published month<br>(real)" : "Previous " + (n > 1 ? n + " weeks" : "week") + ", up to " + base + "<br>(real)",
+    "Forecast"].concat(done ? ["Real", "Forecast error²", "“Same as previous” error²"] : []);
+  const body = rows.map(r => [esc(r.area), k === "count" ? cnt(r.reference) : pct(r.reference, 2), {f: k === "count" ? cnt(r.forecast) : pct(r.forecast, 3)}].concat(
+    done ? [k === "count" ? cnt(r.outcome) : pct(r.outcome, 2), e(r.model_error), e(r.reference_error)] : []));
+  return '<div class="pick">' + kinds.map(x => '<button data-kind="' + x + '" aria-pressed="' + (x === k) + '">' + KIND[x] + "</button>").join("") + "</div>" +
+    '<p class="note">' + say + "</p>" + table(head, body);
 }
-function forecast(f) {
-  if (f.against === "reference") return refForecast(f);
+function marketTable(f) {
   const done = f.rows.some(r => r.outcome != null);
-  const head = ["Contract", "Bid", "Ask", "Forecast"].concat(done ? ["Outcome", "Model error²", "Market error²", "Profit (¢)"] : []);
-  const rows = f.rows.map(r => [esc(r.contract), c(r.market_bid), c(r.market_ask), "<b>" + c(r.forecast) + "</b>"].concat(done ? [
+  const head = ["Contract", "Market bid (¢)", "Market ask (¢)", "Forecast (¢)"].concat(done ? ["Real (¢)", "Forecast error²", "Market error²", "Profit (¢)"] : []);
+  return table(head, f.rows.map(r => [esc(r.contract), c(r.market_bid), c(r.market_ask), {f: c(r.forecast)}].concat(done ? [
     c(r.outcome), e(r.model_error), e(r.market_error),
-    r.profit == null ? "no trade" : '<span class="' + (r.profit > 0 ? "good" : r.profit < 0 ? "bad" : "") + '">' + (r.profit > 0 ? "+" : "") + c(r.profit) + "</span>"] : []));
-  return "<h3>" + esc(f.market) + ' <span class="tag">decided ' + day(f.decision_time) + "</span></h3>" +
-    '<p class="note">Target: ' + esc(f.target) + '.<br>File: <a href="predictions/' + esc(f.file) + '">' + esc(f.file) +
-    '</a> · <a href="predictions/' + esc(f.file) + '.ots">stamp</a> · SHA-256 <span class="mono hash">' + esc(f.sha256) + "</span></p>" + table(head, rows);
+    r.profit == null ? "no trade" : '<span class="' + (r.profit > 0 ? "good" : r.profit < 0 ? "bad" : "") + '">' + (r.profit > 0 ? "+" : "") + c(r.profit) + "</span>"] : [])));
 }
-fetch("data/index.json", {cache: "no-store"}).then(r => r.json()).then(d => {
-  const all = d.markets.flatMap(m => m.forecasts.map(f => Object.assign({market: m.name, against: m.against}, f)));
-  const scored = d.markets.filter(m => m.score && m.score.contracts);
-  const refs = d.markets.filter(m => m.against === "reference" && m.score.by_kind.length);
-  document.getElementById("score2").innerHTML = refs.map(m => "<h3>" + esc(m.name) + "</h3>" +
-    '<p class="note">No market price exists for these figures. Error = (x − outcome)², in percentage points squared, where x is the model\'s forecast or the reference ' +
-    "(the change of the same index over the same number of weeks just before the decision; for transactions the newest published month, and the error is taken on log10(count + 1)); <b>lower is better</b>.</p>" +
-    table(["Target", "Weeks", "Forecasts", "Model error²", "Reference error²"], m.score.by_kind.map(k => [KIND[k.kind] || k.kind, k.weeks, k.forecasts, e(k.model_error), e(k.reference_error)]))).join("");
-  document.getElementById("score").innerHTML = scored.length ? table(
-    ["Market", "Weeks", "Contracts", "Model error²", "Market error²", "Trades", "Won", "Lost", "Profit (¢)"],
-    scored.map(m => [esc(m.name), m.score.weeks, m.score.contracts, e(m.score.model_error), e(m.score.market_error), m.score.trades, m.score.won, m.score.lost,
-      (m.score.profit > 0 ? "+" : "") + c(m.score.profit)])) : '<p class="mut">No forecast has an outcome yet.</p>';
-  const open = all.filter(f => f.rows.some(r => r.outcome == null)), past = all.filter(f => !f.rows.some(r => r.outcome == null));
-  const byTime = (a, b) => b.decision_time.localeCompare(a.decision_time);
-  document.getElementById("open").innerHTML = open.length ? open.sort(byTime).map(forecast).join("") : '<p class="mut">No forecast has been published yet.</p>';
-  document.getElementById("past").innerHTML = past.length ? past.sort(byTime).map(forecast).join("") : '<p class="mut">None yet.</p>';
-  if (d.built) document.getElementById("built").textContent = "Page data built " + day(d.built) + ".";
-});
+const one = (m, f) => (m.against === "reference" ? housingTable(f) : marketTable(f)) + files(f);
+function score(m) {
+  if (m.against === "reference") {
+    if (!m.score.by_kind.length) return "";
+    return "<h2>Error so far</h2><p class=\"note\"><b>Lower is better.</b> “Same as previous” = forecasting that the previous period repeats.</p>" +
+      table(["Target", "Weeks", "Forecasts", "Forecast error²", "“Same as previous” error²"], m.score.by_kind.map(k => [KIND[k.kind] || k.kind, k.weeks, k.forecasts, e(k.model_error), e(k.reference_error)])) +
+      '<details><summary>How the error is computed</summary><p class="note">Error² = (x − real)², averaged over forecasts, with the changes in percentage points; for the number of sales it is taken on log10(number + 1).</p></details>';
+  }
+  if (!m.score || !m.score.contracts) return "";
+  return "<h2>Error so far</h2><p class=\"note\"><b>Error: lower is better. Profit: higher is better.</b></p>" +
+    table(["Weeks", "Contracts", "Forecast error²", "Market error²", "Trades", "Won", "Lost", "Profit (¢)"],
+      [[m.score.weeks, m.score.contracts, e(m.score.model_error), e(m.score.market_error), m.score.trades, m.score.won, m.score.lost, (m.score.profit > 0 ? "+" : "") + c(m.score.profit)]]) +
+    '<details><summary>How error and profit are computed</summary><p class="note">Error² = (x − real)², averaged over contracts, where x is the forecast or the market\'s mid price at the decision time and real is 1 for Yes and 0 for No (for a price forecast, the later price). ' +
+    "Profit = cents earned by one contract per forecast at the real bid and ask: bought at the ask if the forecast is above it, sold at the bid if below it, no trade in between; fees not included.</p></details>";
+}
+function proof() {
+  return "<h2>The proof of time</h2><p>Each forecast file is stamped with <a href=\"https://opentimestamps.org\">OpenTimestamps</a>: the SHA-256 of the file is " +
+    "committed to the Bitcoin block chain, which shows that the file existed with exactly these bytes before that block was made. Anyone can check a file:</p>" +
+    '<pre class="mono">pip install opentimestamps-client\nots verify predictions/&lt;file&gt;.json.ots</pre>' +
+    '<p>The files, their stamps and their history are in the <a href="https://github.com/jun-pac/World-Forecast-Model">repository</a>. ' +
+    "A forecast file is never changed after it is added, and every forecast of a market on this site is published; none is left out or removed.</p>";
+}
+function show() {
+  const key = (location.hash || "#housing").slice(1), t = TABS.find(x => x.key === key) || TABS[0];
+  document.getElementById("nav").innerHTML = TABS.map(x => '<a href="#' + x.key + '"' + (x === t ? ' aria-current="page"' : "") + ">" + x.tab + "</a>").join("");
+  const page = document.getElementById("page");
+  if (t.key === "proof") { page.innerHTML = proof(); return; }
+  const m = D.markets.find(x => x.task === t.key), fs = m ? m.forecasts.slice().sort((a, b) => b.decision_time.localeCompare(a.decision_time) || b.file.localeCompare(a.file)) : [];
+  let h = "<h2>" + t.title + '</h2><dl class="facts"><dt>What is forecast</dt><dd>' + t.what + "</dd><dt>When</dt><dd>" + t.when + "</dd>" +
+    "<dt>Newest forecast</dt><dd>" + (fs.length ? "made at <b>" + day(fs[0].decision_time) + "</b>" : "none yet; the first one is made on <b>" + t.first + "</b>") + "</dd></dl>";
+  if (fs.length) {
+    h += one(m, fs[0]) + score(m);
+    if (fs.length > 1) h += "<h2>Earlier forecasts</h2>" + fs.slice(1).map(f => "<details><summary>Forecast made at " + day(f.decision_time) + " (" + esc(f.file) + ")</summary>" + one(m, f) + "</details>").join("");
+  }
+  page.innerHTML = h;
+}
+document.addEventListener("click", ev => { const b = ev.target.closest("button[data-kind]"); if (b) { kindShown = b.dataset.kind; show(); } });
+addEventListener("hashchange", show);
+fetch("data/index.json", {cache: "no-store"}).then(r => r.json()).then(d => { D = d; show();
+  if (d.built) document.getElementById("built").textContent = "Page data built " + day(d.built) + "."; });
 </script>
 </body>
 </html>
