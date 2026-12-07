@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T04:44:46Z",
+ "built": "2026-12-07T09:10:01Z",
  "markets": [
   {
    "task": "housing",
@@ -3316,6 +3316,10 @@
      "sha256": "ebd512d0d4bad4d6fd07852ccd27ea624309da9255cc20dc2ec8ca1996b3af51",
      "decision_time": "2026-12-07T04:00:00Z",
      "target": "For each listed contract of Kalshi (kalshi.com), series KXJOBLESSCLAIMS: the probability that it resolves Yes under the rules quoted in its row. The result of a contract is 1 if Kalshi settles it Yes and 0 if No. market_bid and market_ask are the best bid and best ask for Yes at the decision time; market_mid is their average. Error of a number x against the result y: (x - y)^2",
+     "about": {
+      "subject": "Seasonally adjusted initial jobless claims in the US for the week ending Dec 5, 2026",
+      "result": "published by the US Department of Labor on Thursday 2026-12-10 13:30 UTC"
+     },
      "rows": [
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC10-170000",

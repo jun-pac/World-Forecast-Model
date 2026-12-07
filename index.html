@@ -36,6 +36,12 @@ dl.facts dt { color:var(--mut); font: 14px/1.9 system-ui, sans-serif; } dl.facts
 .pick button[aria-pressed="true"] { background:var(--acc); border-color:var(--acc); color:#fff; }
 details { margin:10px 0; } summary { cursor:pointer; color:var(--acc); font: 14px system-ui, sans-serif; }
 td.f { font-weight:700; }
+.about { margin:18px 0 4px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--acc); max-width:none; }
+.about b { font-size:18px; }
+svg.chart { display:block; width:100%; max-width:820px; height:auto; margin:14px 0 2px; background:var(--card); border:1px solid var(--line); font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 18px; font: 13px system-ui, sans-serif; color:var(--mut); margin:4px 0 10px; }
+.legend i { display:inline-block; width:22px; height:0; border-top:3px solid var(--acc); vertical-align:middle; margin-right:6px; }
+.legend i.mk { border-top:2px dashed var(--mut); } .legend i.band { height:10px; border:0; background:var(--mut); opacity:.25; } .legend i.real { border-top:0; height:10px; background:var(--good); opacity:.35; }
 pre { background: var(--card); border: 1px solid var(--line); padding: 10px 12px; overflow-x: auto; }
 </style>
 </head>
@@ -95,6 +101,51 @@ function housingTable(f) {
   return '<div class="pick">' + kinds.map(x => '<button data-kind="' + x + '" aria-pressed="' + (x === k) + '">' + KIND[x] + "</button>").join("") + "</div>" +
     '<p class="note">' + say + "</p>" + table(head, body);
 }
+// what one market forecast is about: which number, of which period, and when the result is known
+const aboutBlock = f => !f.about || !f.about.subject ? "" : '<p class="about">This forecast is about<br><b>' + esc(f.about.subject) + "</b>" +
+  (f.about.result ? "<br>Result: " + esc(f.about.result) + "." : "") + "<br>Forecast made at " + day(f.decision_time) + ".</p>";
+// contracts "at least X" / "above X" of one number: the level X of each row, or null if the rows are not levels of one number
+function levels(f) {
+  const rows = f.rows.map(r => { const m = /(?:at least|above|over|more than)\s*\$?([\d,]*\.?\d+)/i.exec(r.contract || ""); return m ? Object.assign({x: +m[1].replace(/,/g, ""), label: m[1]}, r) : null; });
+  return rows.length >= 3 && rows.every(Boolean) ? rows.sort((a, b) => a.x - b.x) : null;
+}
+// the level at which a falling probability curve crosses 50% (straight line between the two neighbouring levels)
+function middle(rows, key) {
+  for (let i = 0; i + 1 < rows.length; i++) { const a = rows[i][key], b = rows[i + 1][key];
+    if (a >= 0.5 && b < 0.5) return rows[i].x + (a - 0.5) / (a - b) * (rows[i + 1].x - rows[i].x); }
+  return null;
+}
+function levelChart(f) {
+  const rows = levels(f);
+  if (!rows) return "";
+  const W = 820, H = 330, L = 56, R = 44, T = 16, B = 46, x0 = rows[0].x, x1 = rows[rows.length - 1].x;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = p => T + (1 - p) * (H - T - B);
+  const path = key => rows.map((r, i) => (i ? "L" : "M") + X(r.x).toFixed(1) + " " + Y(r[key]).toFixed(1)).join(" ");
+  const dec = (rows[0].label.split(".")[1] || "").length, num = v => v.toLocaleString("en-US", {minimumFractionDigits: dec, maximumFractionDigits: dec});
+  let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Probability that the number is at least each level: forecast and market">';
+  for (const p of [0, 0.25, 0.5, 0.75, 1]) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(p) + '" y2="' + Y(p) + '" stroke="var(--line)"' + (p === 0.5 ? ' stroke-width="2"' : "") + '/>' +
+    '<text x="' + (L - 8) + '" y="' + (Y(p) + 4) + '" text-anchor="end" fill="var(--mut)">' + 100 * p + "%</text>";
+  const step = Math.ceil(rows.length / 8);
+  rows.forEach((r, i) => { if (i % step === 0 || i === rows.length - 1 && (rows.length - 1) % step > step / 2) s += '<text x="' + X(r.x) + '" y="' + (H - B + 18) + '" text-anchor="middle" fill="var(--mut)">' + esc(r.label) + "</text>"; });
+  s += '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--mut)">level X of the number being forecast</text>';
+  const done = rows.filter(r => r.outcome === 1 || r.outcome === 0);
+  if (done.length === rows.length) {                      // the real number lies between the highest level that came true and the next one
+    const yes = rows.filter(r => r.outcome === 1), a = yes.length ? yes[yes.length - 1].x : x0, nx = rows.find(r => r.x > a && r.outcome === 0), b = nx ? nx.x : x1;
+    s += '<rect x="' + X(yes.length ? a : x0) + '" y="' + T + '" width="' + Math.max(3, X(b) - X(yes.length ? a : x0)) + '" height="' + (H - T - B) + '" fill="var(--good)" opacity=".3"/>';
+  }
+  s += '<path d="' + rows.map((r, i) => (i ? "L" : "M") + X(r.x).toFixed(1) + " " + Y(r.market_ask).toFixed(1)).join(" ") + " " +
+       rows.slice().reverse().map(r => "L" + X(r.x).toFixed(1) + " " + Y(r.market_bid).toFixed(1)).join(" ") + ' Z" fill="var(--mut)" opacity=".22"/>';
+  s += '<path d="' + path("market_mid") + '" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 4"/>';
+  s += '<path d="' + path("forecast") + '" fill="none" stroke="var(--acc)" stroke-width="3"/>';
+  rows.forEach(r => { s += '<circle cx="' + X(r.x) + '" cy="' + Y(r.forecast) + '" r="4" fill="var(--acc)"><title>At least ' + esc(r.label) + ": forecast " + c(r.forecast) + "%, market " + c(r.market_bid) + "–" + c(r.market_ask) + "%</title></circle>"; });
+  s += "</svg>";
+  const mf = middle(rows, "forecast"), mm = middle(rows, "market_mid");
+  return '<p class="note" style="margin-top:16px">Probability that the number is <b>at least X</b>, for every level X.</p>' + s +
+    '<div class="legend"><span><i></i>forecast</span><span><i class="mk"></i>market (middle of bid and ask)</span><span><i class="band"></i>market bid to ask</span>' +
+    (done.length === rows.length ? '<span><i class="real"></i>where the real number fell</span>' : "") + "</div>" +
+    (mf != null || mm != null ? "<p>As one number (the level where the probability crosses 50%): forecast <b>" + (mf == null ? "outside the levels shown" : num(mf)) +
+      "</b>, market <b>" + (mm == null ? "outside the levels shown" : num(mm)) + "</b>.</p>" : "");
+}
 function marketTable(f) {
   const done = f.rows.some(r => r.outcome != null);
   const head = ["Contract", "Market bid (¢)", "Market ask (¢)", "Forecast (¢)"].concat(done ? ["Real (¢)", "Forecast error²", "Market error²", "Profit (¢)"] : []);
@@ -102,7 +153,7 @@ function marketTable(f) {
     c(r.outcome), e(r.model_error), e(r.market_error),
     r.profit == null ? "no trade" : '<span class="' + (r.profit > 0 ? "good" : r.profit < 0 ? "bad" : "") + '">' + (r.profit > 0 ? "+" : "") + c(r.profit) + "</span>"] : [])));
 }
-const one = (m, f) => (m.against === "reference" ? housingTable(f) : marketTable(f)) + files(f);
+const one = (m, f) => (m.against === "reference" ? housingTable(f) : aboutBlock(f) + levelChart(f) + marketTable(f)) + files(f);
 function score(m) {
   if (m.against === "reference") {
     if (!m.score.by_kind.length) return "";
