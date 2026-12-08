@@ -1,0 +1,226 @@
+{
+ "task": "gas",
+ "series": [
+  "KXAAAGASW"
+ ],
+ "decision_time": "2026-12-08T04:00:00Z",
+ "decision_time_meaning": "nothing published after this moment was available when the forecast was made",
+ "forecast_written": "2026-12-08T04:58:22Z",
+ "file_written": "2026-12-08T04:58:26Z",
+ "target": "For each listed contract of Kalshi (kalshi.com), series KXAAAGASW: the probability that it resolves Yes under the rules quoted in its row. The result of a contract is 1 if Kalshi settles it Yes and 0 if No. market_bid and market_ask are the best bid and best ask for Yes at the decision time; market_mid is their average. Error of a number x against the result y: (x - y)^2",
+ "forecasts": [
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.2200",
+   "contract": "Above 3.2200",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.2200 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.99,
+   "market_ask": 1.0,
+   "market_mid": 0.995,
+   "forecast": 0.9998
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.2400",
+   "contract": "Above 3.2400",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.2400 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.98,
+   "market_ask": 1.0,
+   "market_mid": 0.99,
+   "forecast": 0.9995999999999999
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.2600",
+   "contract": "Above 3.2600",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.2600 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.98,
+   "market_ask": 1.0,
+   "market_mid": 0.99,
+   "forecast": 0.9993000000000001
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.2800",
+   "contract": "Above 3.2800",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.2800 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.98,
+   "market_ask": 1.0,
+   "market_mid": 0.99,
+   "forecast": 0.9987999999999999
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.3000",
+   "contract": "Above 3.3000",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.3000 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.98,
+   "market_ask": 1.0,
+   "market_mid": 0.99,
+   "forecast": 0.9976
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.3200",
+   "contract": "Above 3.3200",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.3200 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.99,
+   "market_ask": 1.0,
+   "market_mid": 0.995,
+   "forecast": 0.9945
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.3400",
+   "contract": "Above 3.3400",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.3400 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.96,
+   "market_ask": 0.97,
+   "market_mid": 0.965,
+   "forecast": 0.9840000000000001
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.3600",
+   "contract": "Above 3.3600",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.3600 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.8,
+   "market_ask": 0.82,
+   "market_mid": 0.81,
+   "forecast": 0.938
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.3800",
+   "contract": "Above 3.3800",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.3800 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.55,
+   "market_ask": 0.57,
+   "market_mid": 0.56,
+   "forecast": 0.79
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.4000",
+   "contract": "Above 3.4000",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.4000 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.3,
+   "market_ask": 0.32,
+   "market_mid": 0.31,
+   "forecast": 0.54
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.4200",
+   "contract": "Above 3.4200",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.4200 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.1,
+   "market_ask": 0.11,
+   "market_mid": 0.105,
+   "forecast": 0.29
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.4400",
+   "contract": "Above 3.4400",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.4400 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.04,
+   "market_ask": 0.05,
+   "market_mid": 0.045,
+   "forecast": 0.125
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.4600",
+   "contract": "Above 3.4600",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.4600 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.01,
+   "market_ask": 0.02,
+   "market_mid": 0.015,
+   "forecast": 0.054000000000000006
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.4800",
+   "contract": "Above 3.4800",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.4800 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.0,
+   "market_ask": 0.02,
+   "market_mid": 0.01,
+   "forecast": 0.025
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.5000",
+   "contract": "Above 3.5000",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.5000 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.0,
+   "market_ask": 0.02,
+   "market_mid": 0.01,
+   "forecast": 0.013500000000000002
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.5200",
+   "contract": "Above 3.5200",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.5200 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.0,
+   "market_ask": 0.02,
+   "market_mid": 0.01,
+   "forecast": 0.0084
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.5400",
+   "contract": "Above 3.5400",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.5400 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.0,
+   "market_ask": 0.02,
+   "market_mid": 0.01,
+   "forecast": 0.0055000000000000005
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.5600",
+   "contract": "Above 3.5600",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.5600 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.0,
+   "market_ask": 0.02,
+   "market_mid": 0.01,
+   "forecast": 0.0038
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.5800",
+   "contract": "Above 3.5800",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.5800 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.0,
+   "market_ask": 0.02,
+   "market_mid": 0.01,
+   "forecast": 0.0027
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.6000",
+   "contract": "Above 3.6000",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.6000 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.0,
+   "market_ask": 0.02,
+   "market_mid": 0.01,
+   "forecast": 0.002
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC14-3.6200",
+   "contract": "Above 3.6200",
+   "rules": "If average regular gas prices for United States are strictly greater than $3.6200 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
+   "closes": "2026-12-14T04:59:00Z",
+   "market_bid": 0.0,
+   "market_ask": 0.02,
+   "market_mid": 0.01,
+   "forecast": 0.0015
+  }
+ ],
+ "contracts": 21,
+ "contracts_filled_with_the_market_mid": 0,
+ "previous": null
+}
