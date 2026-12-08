@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T04:58:35Z",
+ "built": "2026-12-08T10:03:42Z",
  "markets": [
   {
    "task": "housing",
@@ -3433,8 +3433,8 @@
      "decision_time": "2026-12-08T04:00:00Z",
      "target": "For each listed contract of Kalshi (kalshi.com), series KXAAAGASW: the probability that it resolves Yes under the rules quoted in its row. The result of a contract is 1 if Kalshi settles it Yes and 0 if No. market_bid and market_ask are the best bid and best ask for Yes at the decision time; market_mid is their average. Error of a number x against the result y: (x - y)^2",
      "about": {
-      "subject": "If average regular gas prices for United States are strictly greater than $3.2200 on Dec 14, 2026 according to AAA, then the market resolves to Yes.",
-      "result": "each contract closes at Monday 2026-12-14 04:59 UTC"
+      "subject": "AAA's national average price of regular gasoline in the US on Dec 14, 2026, in dollars per gallon",
+      "result": "AAA publishes the price on that day; the contracts stop trading at Monday 2026-12-14 04:59 UTC"
      },
      "rows": [
       {
