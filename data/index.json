@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T10:03:42Z",
+ "built": "2026-12-09T13:03:20Z",
  "markets": [
   {
    "task": "housing",
@@ -10,6 +10,7 @@
      "file": "2026-12-03_house_hankyung_astra_spans.json",
      "sha256": "719f2bcda46cf9f1cb62fef726f62972ead875c89f79196cf436e0e81772ed6c",
      "decision_time": "2026-12-03T15:00:00Z",
+     "written": "2026-12-03T17:28:14Z",
      "target": "for Seoul and each of its 25 districts: the change in percent of the Korea Real Estate Board's weekly apartment sale index and jeonse (deposit lease) index from Monday 2026-11-30 to Monday 2026-12-07 (1 week), to Monday 2026-12-28 (4 weeks) and to Monday 2027-02-22 (12 weeks), and the Board's official number of apartment sale transactions in 2026-12. Reference: the change of the same index over the same number of weeks ending Monday 2026-11-30; for transactions, the newest month published at the decision time",
      "label_monday": "2026-12-07",
      "rows": [
@@ -1657,6 +1658,7 @@
      "file": "2026-12-03_seoul-housing.json",
      "sha256": "244cb6518da107bc40692f8626a4507dd131414d4780650a6ce075ecda422eeb",
      "decision_time": "2026-12-03T15:00:00Z",
+     "written": "2026-12-05T00:27:26Z",
      "target": "For Seoul as a whole and each of its 25 districts (26 areas), seven numbers per area. (1) to (6): the change in percent, rounded to 0.01, of the Korea Real Estate Board's weekly apartment price index of the area, = (index of the ending Monday / index of Monday 2026-11-30 - 1) x 100, for the sale index (\ub9e4\ub9e4\uac00\uaca9\uc9c0\uc218) and for the jeonse (deposit lease) index (\uc804\uc138\uac00\uaca9\uc9c0\uc218) of the Board's weekly apartment price survey (\uc8fc\uac04\uc544\ud30c\ud2b8\uac00\uaca9\ub3d9\ud5a5), each with the ending Mondays 2026-12-07 (1 week), 2026-12-28 (4 weeks) and 2027-02-22 (12 weeks). The index of a Monday is the one the Board publishes on the Thursday of that week; the index of Monday 2026-11-30 was published before the decision time. (7): the number of apartment sale transactions of the area in the calendar month 2026-12 in the Board's monthly table of apartment sale transactions (\uc544\ud30c\ud2b8\ub9e4\ub9e4 \uac70\ub798\ud604\ud669, by month and district). Each row of \"forecasts\" gives the area, the index, the two Mondays or the month, the forecast, and the reference. Reference (a fixed simple rule, shown for comparison): for an index change, the change of the same index and area over the same number of weeks ending Monday 2026-11-30; for transactions, the newest month of the same table that was published at the decision time. Error of a number x against the published result y: (x - y)^2 for index changes, (log10(x + 1) - log10(y + 1))^2 for transactions",
      "label_monday": "2026-12-07",
      "rows": [
@@ -3315,6 +3317,7 @@
      "file": "2026-12-07_us-jobless-claims.json",
      "sha256": "ebd512d0d4bad4d6fd07852ccd27ea624309da9255cc20dc2ec8ca1996b3af51",
      "decision_time": "2026-12-07T04:00:00Z",
+     "written": "2026-12-07T04:44:44Z",
      "target": "For each listed contract of Kalshi (kalshi.com), series KXJOBLESSCLAIMS: the probability that it resolves Yes under the rules quoted in its row. The result of a contract is 1 if Kalshi settles it Yes and 0 if No. market_bid and market_ask are the best bid and best ask for Yes at the decision time; market_mid is their average. Error of a number x against the result y: (x - y)^2",
      "about": {
       "subject": "Seasonally adjusted initial jobless claims in the US for the week ending Dec 5, 2026",
@@ -3431,6 +3434,7 @@
      "file": "2026-12-08_us-gasoline-price.json",
      "sha256": "eded2287d8b62faa938048cf1c7d44e304eecb539bc4a547922f86a5ecfc0b08",
      "decision_time": "2026-12-08T04:00:00Z",
+     "written": "2026-12-08T04:58:26Z",
      "target": "For each listed contract of Kalshi (kalshi.com), series KXAAAGASW: the probability that it resolves Yes under the rules quoted in its row. The result of a contract is 1 if Kalshi settles it Yes and 0 if No. market_bid and market_ask are the best bid and best ask for Yes at the decision time; market_mid is their average. Error of a number x against the result y: (x - y)^2",
      "about": {
       "subject": "AAA's national average price of regular gasoline in the US on Dec 14, 2026, in dollars per gallon",

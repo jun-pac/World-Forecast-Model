@@ -189,12 +189,19 @@ function show() {
   document.getElementById("nav").innerHTML = TABS.map(x => '<a href="#' + x.key + '"' + (x === t ? ' aria-current="page"' : "") + ">" + x.tab + "</a>").join("");
   const page = document.getElementById("page");
   if (t.key === "proof") { page.innerHTML = proof(); return; }
-  const m = D.markets.find(x => x.task === t.key), fs = m ? m.forecasts.slice().sort((a, b) => b.decision_time.localeCompare(a.decision_time) || b.file.localeCompare(a.file)) : [];
+  const m = D.markets.find(x => x.task === t.key), fs = m ? m.forecasts.slice().sort((a, b) => b.decision_time.localeCompare(a.decision_time) || (b.written || "").localeCompare(a.written || "") || b.file.localeCompare(a.file)) : [];
+  // two times per forecast: the last moment whose information it uses, and when the file was written
+  const times = f => "uses information up to <b>" + day(f.decision_time) + "</b>" + (f.written ? ", written at <b>" + day(f.written) + "</b>" : "");
   let h = "<h2>" + t.title + '</h2><dl class="facts"><dt>What is forecast</dt><dd>' + t.what + "</dd><dt>When</dt><dd>" + t.when + "</dd>" +
-    "<dt>Newest forecast</dt><dd>" + (fs.length ? "made at <b>" + day(fs[0].decision_time) + "</b>" : "none yet; the first one is made on <b>" + t.first + "</b>") + "</dd></dl>";
+    "<dt>Newest forecast</dt><dd>" + (fs.length ? times(fs[0]) : "none yet; the first one is made on <b>" + t.first + "</b>") + "</dd></dl>";
   if (fs.length) {
     h += one(m, fs[0]) + score(m);
-    if (fs.length > 1) h += "<h2>Earlier forecasts</h2>" + fs.slice(1).map(f => "<details><summary>Forecast made at " + day(f.decision_time) + " (" + esc(f.file) + ")</summary>" + one(m, f) + "</details>").join("");
+    if (fs.length > 1) {
+      const same = fs.slice(1).filter(f => f.decision_time === fs[0].decision_time), old = fs.slice(1).filter(f => f.decision_time !== fs[0].decision_time);
+      const fold = f => "<details><summary>Forecast that " + times(f).replace(/<\/?b>/g, "") + " (" + esc(f.file) + ")</summary>" + one(m, f) + "</details>";
+      if (same.length) h += "<h2>Other forecasts of the same target</h2><p class=\"note\">Made from the same information time as the one above and written earlier. Every forecast stays published.</p>" + same.map(fold).join("");
+      if (old.length) h += "<h2>Earlier forecasts</h2>" + old.map(fold).join("");
+    }
   }
   page.innerHTML = h;
 }
