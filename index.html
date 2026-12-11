@@ -86,6 +86,12 @@ const TABS = [
  {key: "iran", tab: "US–Iran agreement", title: "US–Iran agreement",
   what: "The price, seven days later, of every contract of the Kalshi market on whether the US and Iran reach an agreement by a given date.",
   when: "Every Thursday at 04:00 UTC.", first: "2026-12-17"},
+ {key: "movies", tab: "Box office", title: "US weekend box office",
+  what: "The gross of each film in US and Canadian theaters over the coming weekend (Friday to Sunday), as published on Box Office Mojo: last weekend’s 20 highest-grossing films and the films scheduled to open. Each forecast is five numbers (5%, 25%, 50%, 75%, 95% levels).",
+  when: "Every Thursday at 04:00 UTC, the day before the weekend starts.", first: "2026-12-17"},
+ {key: "tv", tab: "Netflix views", title: "Netflix weekly views",
+  what: "The number of views of each title in Netflix’s global weekly top-ten lists (films and TV, English and non-English) in the week that is running: the 40 titles on last week’s lists. Each forecast is five numbers (5%, 25%, 50%, 75%, 95% levels).",
+  when: "Every Wednesday at 04:00 UTC, in the week being forecast (Monday to Sunday).", first: "2026-12-16"},
  {key: "calendar", tab: "Calendar", title: "Calendar"},
  {key: "proof", tab: "Proof of time", title: "The proof of time"}];
 const c = v => v == null ? "–" : (100 * v).toFixed(1);
@@ -173,10 +179,28 @@ function marketTable(f) {
     c(r.outcome), e(r.model_error), e(r.market_error),
     r.profit == null ? "no trade" : '<span class="' + (r.profit > 0 ? "good" : r.profit < 0 ? "bad" : "") + '">' + (r.profit > 0 ? "+" : "") + c(r.profit) + "</span>"] : [])));
 }
-const one = (m, f) => (m.against === "reference" ? housingTable(f) : aboutBlock(f) + levelChart(f) + marketTable(f)) + files(f);
+const big = (v, money) => v == null ? "–" : (money ? "$" : "") + (v >= 1e6 ? (v / 1e6).toFixed(v >= 1e8 ? 0 : v >= 1e7 ? 1 : 2) + "M" : v >= 1e3 ? (v / 1e3).toFixed(0) + "K" : String(Math.round(v)));
+const LISTKIND = {playing: "Films already playing", opening: "Films opening"};
+function listTable(m, f) {
+  const money = m.task === "movies", kinds = [...new Set(f.rows.map(r => r.kind))], k = kinds.includes(kindShown) ? kindShown : kinds[0];
+  const rows = f.rows.filter(r => r.kind === k).sort((a, b) => b.forecast[2] - a.forecast[2]), done = f.results_known;
+  const say = (money ? "Gross in US and Canadian theaters over the weekend <b>" + f.period.from + " to " + f.period.to + "</b>." : "Views in the week <b>" + f.period.from + " to " + f.period.to + "</b>.") +
+    " Real numbers published " + (rows[0].result_public || "") + "." + (money && k === "opening" ? " Scored: the opening films that reach the weekend’s top 20." : "") +
+    (!money ? " A title that leaves its list counts as the 10th-place views of that list." : "");
+  const head = [money ? "Film" : "Title", money ? "Last weekend<br>(real)" : "Last week<br>(real)", "Forecast<br>(middle)", "Forecast<br>5% to 95%", "Simple rule<br>(middle)"].concat(
+    done ? ["Real", "Forecast error", "Simple-rule error"] : []);
+  const body = rows.map(r => [esc(r.contract), big(r.last, money), {f: big(r.forecast[2], money)}, big(r.forecast[0], money) + " – " + big(r.forecast[4], money), big(r.reference[2], money)].concat(
+    done ? [r.outcome == null ? "not scored" : big(r.outcome, money) + (r.on_list === false ? " (left the list)" : ""), e(r.model_error), e(r.reference_error)] : []));
+  return '<div class="pick">' + kinds.map(x => '<button data-kind="' + esc(x) + '" aria-pressed="' + (x === k) + '">' + (LISTKIND[x] || esc(x)) + "</button>").join("") + "</div>" +
+    '<p class="note">' + say + "</p>" + table(head, body);
+}
+const one = (m, f) => (m.list ? listTable(m, f) : m.against === "reference" ? housingTable(f) : aboutBlock(f) + levelChart(f) + marketTable(f)) + files(f);
 function score(m) {
   if (m.against === "reference") {
     if (!m.score.by_kind.length) return "";
+    if (m.list) return "<h2>Error so far</h2><p class=\"note\"><b>Lower is better.</b> Simple rule = last period’s number times the usual week-to-week change of past periods.</p>" +
+      table(["Group", "Weeks", "Forecasts", "Forecast error", "Simple-rule error"], m.score.by_kind.map(k => [LISTKIND[k.kind] || esc(k.kind), k.weeks, k.forecasts, e(k.model_error), e(k.reference_error)])) +
+      '<details><summary>How the error is computed</summary><p class="note">Each forecast is five numbers q, one per level p = 5%, 25%, 50%, 75%, 95%. Against the real number y, on log10 of both: the mean over the five levels of (y − q) × p if y ≥ q, else (q − y) × (1 − p).</p></details>';
     return "<h2>Error so far</h2><p class=\"note\"><b>Lower is better.</b> “Same as previous” = forecasting that the previous period repeats.</p>" +
       table(["Target", "Weeks", "Forecasts", "Forecast error²", "“Same as previous” error²"], m.score.by_kind.map(k => [KIND[k.kind] || k.kind, k.weeks, k.forecasts, e(k.model_error), e(k.reference_error)])) +
       '<details><summary>How the error is computed</summary><p class="note">Error² = (x − real)², averaged over forecasts, with the changes in percentage points; for the number of sales it is taken on log10(number + 1).</p></details>';
@@ -197,7 +221,7 @@ function proof() {
 }
 // ---------- calendar: when each forecast is published, what it is about, when its result is known ----------
 const DAYMS = 86400000, RECORD = Date.UTC(2026, 11, 10, 15);          // forecasts are counted from this moment
-const COL = {housing: "#2f7bff", claims: "#ffb020", gas: "#ff4fa3", iran: "#22d3ee"};
+const COL = {housing: "#2f7bff", claims: "#ffb020", gas: "#ff4fa3", iran: "#22d3ee", movies: "#a78bfa", tv: "#f87171"};
 const at = (d, h, m) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h || 0, m || 0));
 const plus = (d, n) => new Date(d.getTime() + n * DAYMS);
 const dstr = d => d.toLocaleDateString("en-US", {timeZone: "UTC", weekday: "short", year: "numeric", month: "short", day: "numeric"});
@@ -208,13 +232,18 @@ function usSummer(d) {          // US daylight saving time: second Sunday of Mar
   return d.getTime() >= sun(2, 2) && d.getTime() < sun(10, 1);
 }
 function eventsOf(d) {          // the forecasts made on UTC day d, each with the results it leads to
-  const w = d.getUTCDay(), out = [], F = (task, t, name, what, results) => { if (t.getTime() >= RECORD) out.push({task, t, name, what, results}); };
+  const START = {tv: Date.UTC(2026, 11, 16), movies: Date.UTC(2026, 11, 17)};
+  const w = d.getUTCDay(), out = [], F = (task, t, name, what, results) => { if (t.getTime() >= (START[task] || RECORD)) out.push({task, t, name, what, results}); };
   if (w === 1) { const rel = plus(d, 3), r = at(rel, usSummer(rel) ? 12 : 13, 30);
     F("claims", at(d, 4), "Jobless claims", "Seasonally adjusted initial jobless claims in the US for the week ending <b>" + dstr(plus(d, -2)) + "</b>: the probability of every level “at least X” listed on the Kalshi market for that number.",
       [{t: r, label: "The US Department of Labor publishes the number (8:30 a.m. US Eastern; a US holiday can move the release by a day)."}]); }
   if (w === 2) F("gas", at(d, 4), "Gasoline price", "AAA’s national average price of regular gasoline in the US on <b>" + dstr(plus(d, 6)) + "</b>, in dollars per gallon: the probability of every level “above X” listed on the Kalshi market for that price.",
       [{t: at(plus(d, 6), 14), label: "AAA publishes that day’s price (during the US morning)."}]);
+  if (w === 3) F("tv", at(d, 4), "Netflix views", "The number of views of each of the 40 titles on last week’s Netflix global top-ten lists (films and TV, English and non-English) in the week <b>" + dstr(plus(d, -2)) + "</b> to <b>" + dstr(plus(d, 4)) + "</b>.",
+      [{t: plus(d, 6), label: "Netflix publishes the week’s lists (Tuesday).", day: true}]);
   if (w === 4) {
+    F("movies", at(d, 4), "Box office", "The gross of each film in US and Canadian theaters over the weekend <b>" + dstr(plus(d, 1)) + "</b> to <b>" + dstr(plus(d, 3)) + "</b>: last weekend’s 20 highest-grossing films and the films scheduled to open.",
+      [{t: plus(d, 4), label: "Box Office Mojo shows Sunday’s grosses, which complete the weekend (Monday).", day: true}]);
     F("iran", at(d, 4), "US–Iran agreement", "The price, seven days later, of every contract of the Kalshi market on whether the US and Iran reach an agreement by a given date.",
       [{t: at(plus(d, 7), 4), label: "The contract prices at this moment are the result."}]);
     const b = plus(d, -3), end = n => plus(b, 7 * n), pub = n => at(plus(b, 7 * n + 3), 5), mo = d.toLocaleDateString("en-US", {timeZone: "UTC", month: "long", year: "numeric"});
