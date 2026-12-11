@@ -52,6 +52,16 @@ svg.chart { display:block; width:100%; max-width:980px; height:auto; margin:26px
 pre { background: var(--card); border: 1px solid var(--line); padding: 16px 18px; overflow-x: auto; }
 #built { margin-top: 90px; }
 @media (max-width: 640px) { main { padding: 44px 18px 90px; } dl.facts { grid-template-columns: 1fr; gap: 2px; } dl.facts dd { margin-bottom: 14px; } nav a { padding:11px 16px; font-size:13px; } }
+.calhead { display:flex; align-items:center; gap:18px; margin:34px 0 14px; font-size:20px; }
+.calhead button { background:none; border:1px solid var(--line); color:var(--fg); border-radius:999px; width:40px; height:40px; font-size:18px; cursor:pointer; }
+.cal { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
+.cal > div { background:var(--bg); min-height:112px; padding:8px; }
+.cal .calday { min-height:0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); }
+.calcell .num { display:block; font-size:13px; color:var(--mut); margin-bottom:6px; } .calcell.today .num { color:var(--fg); font-weight:800; }
+.calev { display:block; width:100%; text-align:left; margin:0 0 4px; padding:4px 7px; border-radius:6px; font:inherit; font-size:12px; line-height:1.3; cursor:pointer;
+  background:none; color:var(--c, var(--mut)); border:1px solid var(--c, var(--mut)); overflow-wrap:anywhere; }
+.calev.f { background:var(--c, var(--mut)); color:#000; font-weight:700; } .calev.on { outline:2px solid var(--fg); outline-offset:1px; }
+@media (max-width:720px) { .cal > div { min-height:74px; padding:4px; } .calev { font-size:10px; padding:2px 4px; } }
 </style>
 </head>
 <body>
@@ -66,16 +76,17 @@ pre { background: var(--card); border: 1px solid var(--line); padding: 16px 18px
 const TABS = [
  {key: "housing", tab: "Seoul housing", title: "Seoul apartment prices and transactions",
   what: "For Seoul and each of its 25 districts: how much the Korea Real Estate Board's apartment sale price index and jeonse (deposit lease) price index will change, and how many apartments will be sold in the month.",
-  when: "Every Thursday at 15:00 UTC (midnight in Korea)."},
+  when: "Every Thursday at 15:00 UTC (midnight in Korea).", first: "2026-12-10"},
  {key: "claims", tab: "Jobless claims", title: "US weekly jobless claims",
   what: "The number of initial jobless claims the US Department of Labor publishes each Thursday: the probability of every contract “at least X” of the Kalshi market on that number.",
-  when: "Every Monday at 04:00 UTC, three days before the number is published.", first: "2026-12-07"},
+  when: "Every Monday at 04:00 UTC, three days before the number is published.", first: "2026-12-14"},
  {key: "gas", tab: "Gasoline price", title: "US gasoline price",
   what: "The AAA national average price of regular gasoline on the coming Monday: the probability of every contract “above X” of the Kalshi market on that price.",
-  when: "Every Tuesday at 04:00 UTC, six days before that Monday.", first: "2026-12-08"},
+  when: "Every Tuesday at 04:00 UTC, six days before that Monday.", first: "2026-12-15"},
  {key: "iran", tab: "US–Iran agreement", title: "US–Iran agreement",
   what: "The price, seven days later, of every contract of the Kalshi market on whether the US and Iran reach an agreement by a given date.",
-  when: "Every Thursday at 04:00 UTC.", first: "2026-12-10"},
+  when: "Every Thursday at 04:00 UTC.", first: "2026-12-17"},
+ {key: "calendar", tab: "Calendar", title: "Calendar"},
  {key: "proof", tab: "Proof of time", title: "The proof of time"}];
 const c = v => v == null ? "–" : (100 * v).toFixed(1);
 const e = v => v == null ? "–" : v.toFixed(5);
@@ -182,13 +193,69 @@ function proof() {
     "committed to the Bitcoin block chain, which shows that the file existed with exactly these bytes before that block was made. Anyone can check a file:</p>" +
     '<pre class="mono">pip install opentimestamps-client\nots verify predictions/&lt;file&gt;.json.ots</pre>' +
     '<p>The files, their stamps and their history are in the <a href="https://github.com/jun-pac/World-Forecast-Model">repository</a>. ' +
-    "A forecast file is never changed after it is added, and every forecast of a market on this site is published; none is left out or removed.</p>";
+    "The record starts on 2026-12-10: forecasts made before that day were trials and are not counted. From that day a forecast file is never changed after it is added, and every forecast of a market on this site is published; none is left out or removed.</p>";
+}
+// ---------- calendar: when each forecast is published, what it is about, when its result is known ----------
+const DAYMS = 86400000, RECORD = Date.UTC(2026, 11, 10, 15);          // forecasts are counted from this moment
+const COL = {housing: "#2f7bff", claims: "#ffb020", gas: "#ff4fa3", iran: "#22d3ee"};
+const at = (d, h, m) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h || 0, m || 0));
+const plus = (d, n) => new Date(d.getTime() + n * DAYMS);
+const dstr = d => d.toLocaleDateString("en-US", {timeZone: "UTC", weekday: "short", year: "numeric", month: "short", day: "numeric"});
+const tstr = d => dstr(d) + ", " + String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0") + " UTC" +
+  " (" + d.toLocaleString([], {weekday: "short", hour: "2-digit", minute: "2-digit"}) + " your time)";
+function usSummer(d) {          // US daylight saving time: second Sunday of March to first Sunday of November
+  const y = d.getUTCFullYear(), sun = (m, k) => { const f = new Date(Date.UTC(y, m, 1)); return Date.UTC(y, m, 1 + (7 - f.getUTCDay()) % 7 + 7 * (k - 1)); };
+  return d.getTime() >= sun(2, 2) && d.getTime() < sun(10, 1);
+}
+function eventsOf(d) {          // the forecasts made on UTC day d, each with the results it leads to
+  const w = d.getUTCDay(), out = [], F = (task, t, name, what, results) => { if (t.getTime() >= RECORD) out.push({task, t, name, what, results}); };
+  if (w === 1) { const rel = plus(d, 3), r = at(rel, usSummer(rel) ? 12 : 13, 30);
+    F("claims", at(d, 4), "Jobless claims", "Seasonally adjusted initial jobless claims in the US for the week ending <b>" + dstr(plus(d, -2)) + "</b>: the probability of every level “at least X” listed on the Kalshi market for that number.",
+      [{t: r, label: "The US Department of Labor publishes the number (8:30 a.m. US Eastern; a US holiday can move the release by a day)."}]); }
+  if (w === 2) F("gas", at(d, 4), "Gasoline price", "AAA’s national average price of regular gasoline in the US on <b>" + dstr(plus(d, 6)) + "</b>, in dollars per gallon: the probability of every level “above X” listed on the Kalshi market for that price.",
+      [{t: at(plus(d, 6), 14), label: "AAA publishes that day’s price (during the US morning)."}]);
+  if (w === 4) {
+    F("iran", at(d, 4), "US–Iran agreement", "The price, seven days later, of every contract of the Kalshi market on whether the US and Iran reach an agreement by a given date.",
+      [{t: at(plus(d, 7), 4), label: "The contract prices at this moment are the result."}]);
+    const b = plus(d, -3), end = n => plus(b, 7 * n), pub = n => at(plus(b, 7 * n + 3), 5), mo = d.toLocaleDateString("en-US", {timeZone: "UTC", month: "long", year: "numeric"});
+    F("housing", at(d, 15), "Seoul housing", "For Seoul as a whole and each of its 25 districts: the change in percent of the Korea Real Estate Board’s weekly apartment <b>sale</b> price index and <b>jeonse</b> (deposit lease) price index from Monday <b>" + dstr(b) +
+      "</b> to the Mondays 1, 4, 12 and 26 weeks later (" + [1, 4, 12, 26].map(n => dstr(end(n)).replace(/^\w+, /, "")).join("; ") + "), and the number of apartment sale transactions in <b>" + mo + "</b>. The index of Monday " + dstr(b).replace(/^\w+, /, "") + " is published at " + tstr(at(d, 5)).split(" (")[0] + ", before the forecast is made.",
+      [1, 4, 12, 26].map(n => ({t: pub(n), label: "Change over " + n + (n > 1 ? " weeks" : " week") + " (to Monday " + dstr(end(n)).replace(/^\w+, /, "") + "): the Board publishes that Monday’s index."}))
+        .concat([{t: new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 2, 1)), label: "Transactions in " + mo + ": in the Board’s monthly table by about this day.", day: true}])); }
+  return out;
+}
+let calMonth = null, calPick = null;
+function calendar() {
+  const now = new Date();
+  if (!calMonth) calMonth = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1);
+  const m0 = new Date(calMonth), y = m0.getUTCFullYear(), mo = m0.getUTCMonth(), first = Date.UTC(y, mo, 1), n = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+  const cells = {}, put = (t, e) => { if (t.getUTCFullYear() === y && t.getUTCMonth() === mo) (cells[t.getUTCDate()] = cells[t.getUTCDate()] || []).push(e); }, all = {};
+  for (let ms = first - 200 * DAYMS; ms < first + 32 * DAYMS; ms += DAYMS) for (const f of eventsOf(new Date(ms))) {
+    const id = f.task + f.t.getTime(); all[id] = f;
+    put(f.t, {id, t: f.t, task: f.task, text: f.name, kind: "f"});
+    f.results.forEach(r => put(r.t, {id, t: r.t, task: f.task, text: f.name + " result", kind: "r"}));
+  }
+  const lead = (new Date(first).getUTCDay() + 6) % 7, today = now.getUTCFullYear() === y && now.getUTCMonth() === mo ? now.getUTCDate() : 0;
+  let h = "<h2>Calendar</h2><p class=\"mut\">When each forecast is published and when its result becomes known. Days are UTC days. Select an entry to see exactly what is forecast.</p>" +
+    '<div class="calhead"><button data-cal="-1">←</button><b>' + m0.toLocaleDateString("en-US", {timeZone: "UTC", month: "long", year: "numeric"}) + '</b><button data-cal="1">→</button>' +
+    '<span class="legend" style="margin:0 0 0 auto">' + TABS.filter(x => COL[x.key]).map(x => '<span><i style="border-top-color:' + COL[x.key] + '"></i>' + x.tab + "</span>").join("") + "<span><b class=\"calev f\" style=\"display:inline;padding:2px 8px\">forecast</b> <b class=\"calev\" style=\"display:inline;padding:2px 8px\">result</b></span></span></div>" +
+    '<div class="cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => '<div class="calday">' + x + "</div>").join("") + "<div></div>".repeat(lead);
+  for (let dd = 1; dd <= n; dd++) h += '<div class="calcell' + (dd === today ? " today" : "") + '"><span class="num">' + dd + "</span>" +
+    (cells[dd] || []).sort((a, b) => a.t - b.t).map(e => '<button class="calev ' + e.kind + (calPick === e.id ? " on" : "") + '" data-ev="' + e.id + '" style="--c:' + COL[e.task] + '">' + e.text + "</button>").join("") + "</div>";
+  h += "</div>";
+  const f = calPick && all[calPick];
+  if (f) h += '<div class="about" style="border-left-color:' + COL[f.task] + '"><b style="color:var(--fg);font-size:18px">' + f.name + ": forecast of " + dstr(f.t) + "</b><br>" +
+    "<b>What is forecast.</b> " + f.what + "<br><b>Information used.</b> Nothing published after " + tstr(f.t) + ". The forecast is published shortly after that moment, with a proof of the time.<br>" +
+    "<b>When the result is known.</b><br>" + f.results.map(r => "· " + (r.day ? dstr(r.t) : tstr(r.t)) + ": " + r.label).join("<br>") +
+    '<br><a href="#' + f.task + '">Forecasts and results of ' + f.name + " →</a></div>";
+  return h;
 }
 function show() {
   const key = (location.hash || "#housing").slice(1), t = TABS.find(x => x.key === key) || TABS[0];
   document.getElementById("nav").innerHTML = TABS.map(x => '<a href="#' + x.key + '"' + (x === t ? ' aria-current="page"' : "") + ">" + x.tab + "</a>").join("");
   const page = document.getElementById("page");
   if (t.key === "proof") { page.innerHTML = proof(); return; }
+  if (t.key === "calendar") { page.innerHTML = calendar(); return; }
   const m = D.markets.find(x => x.task === t.key), fs = m ? m.forecasts.slice().sort((a, b) => b.decision_time.localeCompare(a.decision_time) || (b.written || "").localeCompare(a.written || "") || b.file.localeCompare(a.file)) : [];
   // two times per forecast: the last moment whose information it uses, and when the file was written
   const times = f => "uses information up to <b>" + day(f.decision_time) + "</b>" + (f.written ? ", written at <b>" + day(f.written) + "</b>" : "");
@@ -205,7 +272,9 @@ function show() {
   }
   page.innerHTML = h;
 }
-document.addEventListener("click", ev => { const b = ev.target.closest("button[data-kind]"); if (b) { kindShown = b.dataset.kind; show(); } });
+document.addEventListener("click", ev => { const b = ev.target.closest("button[data-kind]"); if (b) { kindShown = b.dataset.kind; show(); }
+  const c = ev.target.closest("button[data-cal]"); if (c) { const m = new Date(calMonth); calMonth = Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + +c.dataset.cal, 1); show(); }
+  const e = ev.target.closest("button[data-ev]"); if (e) { calPick = e.dataset.ev; show(); } });
 addEventListener("hashchange", show);
 fetch("data/index.json", {cache: "no-store"}).then(r => r.json()).then(d => { D = d; show();
   if (d.built) document.getElementById("built").textContent = "Page data built " + day(d.built) + "."; });
