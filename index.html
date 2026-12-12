@@ -80,7 +80,7 @@ pre { background: var(--card); border: 1px solid var(--line); padding: 16px 18px
 const TABS = [
  {key: "overview", tab: "Overview", title: "Overview"},
  {key: "housing", tab: "Seoul housing", title: "Seoul apartment prices and transactions",
-  what: "For Seoul and each of its 25 districts: how much the Korea Real Estate Board's apartment sale price index and jeonse (deposit lease) price index will change, and how many apartments will be sold in the month.",
+  what: "For Seoul and each of its 25 districts: how much the Korea Real Estate Board's apartment sale price index and jeonse (deposit lease) price index will change, and how many apartments will be sold in the month. From 2026-12-17 also the 13-week change of KB Kookmin Bank’s apartment sale price index for Seoul and its northern and southern halves.",
   when: "Every Thursday at 15:00 UTC (midnight in Korea).", first: "2026-12-10"},
  {key: "claims", tab: "Jobless claims", title: "US weekly jobless claims",
   what: "The number of initial jobless claims the US Department of Labor publishes each Thursday: the probability of every contract “at least X” of the Kalshi market on that number.",
@@ -108,8 +108,8 @@ function table(head, rows) {
     rows.map(r => "<tr>" + r.map((x, i) => "<td" + (x && x.f ? ' class="f"' : "") + ">" + (x && x.f ? x.f : x) + "</td>").join("") + "</tr>").join("") + "</table></div>";
 }
 const KIND = {sale: "Sale price, 1 week", jeonse: "Jeonse price, 1 week", sale4: "Sale price, 4 weeks", jeonse4: "Jeonse price, 4 weeks",
-  sale12: "Sale price, 12 weeks", jeonse12: "Jeonse price, 12 weeks", sale26: "Sale price, 26 weeks", jeonse26: "Jeonse price, 26 weeks", count: "Sales in the month"};
-const WEEKS = {sale: 1, jeonse: 1, sale4: 4, jeonse4: 4, sale12: 12, jeonse12: 12, sale26: 26, jeonse26: 26};
+  sale12: "Sale price, 12 weeks", jeonse12: "Jeonse price, 12 weeks", sale26: "Sale price, 26 weeks", jeonse26: "Jeonse price, 26 weeks", kbsale13: "KB sale price index, 13 weeks", count: "Sales in the month"};
+const WEEKS = {sale: 1, jeonse: 1, sale4: 4, jeonse4: 4, sale12: 12, jeonse12: 12, sale26: 26, jeonse26: 26, kbsale13: 13};
 const addDays = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 // percent with the digits given: the forecast is written to 0.001, the Board publishes its figures to 0.01
@@ -124,7 +124,7 @@ function housingTable(f) {
   const month = MONTH[+f.label_monday.slice(5, 7) - 1] + " " + f.label_monday.slice(0, 4);
   const done = rows.some(r => r.outcome != null);
   const say = k === "count" ? "Number of apartment sales in <b>" + month + "</b>. Real number published " + pub + "."
-    : "Change of the " + (k.startsWith("sale") ? "sale" : "jeonse") + " price index from Monday " + base + " to Monday <b>" + addDays(base, 7 * n) + "</b>. Real change published " + pub + ".";
+    : "Change of " + (k === "kbsale13" ? "KB Kookmin Bank’s weekly apartment sale" : "the " + (k.startsWith("sale") ? "sale" : "jeonse")) + " price index from Monday " + base + " to Monday <b>" + addDays(base, 7 * n) + "</b>. Real change published " + pub + ".";
   const head = ["Area", k === "count" ? "Newest published month<br>(real)" : "Previous " + (n > 1 ? n + " weeks" : "week") + ", up to " + base + "<br>(real)",
     "Forecast"].concat(done ? ["Real", "Forecast error²", "“Same as previous” error²"] : []);
   const body = rows.map(r => [esc(r.area), k === "count" ? cnt(r.reference) : pct(r.reference, 2), {f: k === "count" ? cnt(r.forecast) : pct(r.forecast, 3)}].concat(
