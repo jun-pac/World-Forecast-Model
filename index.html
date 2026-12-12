@@ -17,7 +17,7 @@ h3 { font-size: 19px; margin: 40px 0 10px; }
 p { margin: 14px 0; max-width: 68ch; }
 .mut, .note { color: var(--mut); }
 .note { font-size: 15px; }
-main > .mut { font-size: 20px; max-width: 46ch; }
+main > .mut { font-size: 20px; max-width: none; }
 a { color: var(--acc); }
 code, .mono { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .scroll { overflow-x: auto; margin: 26px 0 10px; }
@@ -52,6 +52,10 @@ svg.chart { display:block; width:100%; max-width:980px; height:auto; margin:26px
 pre { background: var(--card); border: 1px solid var(--line); padding: 16px 18px; overflow-x: auto; }
 #built { margin-top: 90px; }
 @media (max-width: 640px) { main { padding: 44px 18px 90px; } dl.facts { grid-template-columns: 1fr; gap: 2px; } dl.facts dd { margin-bottom: 14px; } nav a { padding:11px 16px; font-size:13px; } }
+.card { margin:56px 0 0; padding:0 0 0 22px; border-left:4px solid var(--c, var(--acc)); }
+.card h3 { font-size:clamp(22px, 3vw, 30px); line-height:1.2; margin:0 0 10px; font-weight:800; }
+.card p { max-width:86ch; } .card .say { font-size:19px; } .card .say b { color:var(--acc); }
+.card .more { font-weight:700; text-decoration:none; } .card .more:hover { text-decoration:underline; }
 .calhead { display:flex; align-items:center; gap:18px; margin:34px 0 14px; font-size:20px; }
 .calhead button { background:none; border:1px solid var(--line); color:var(--fg); border-radius:999px; width:40px; height:40px; font-size:18px; cursor:pointer; }
 .cal { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
@@ -74,6 +78,7 @@ pre { background: var(--card); border: 1px solid var(--line); padding: 16px 18px
 </main>
 <script>
 const TABS = [
+ {key: "overview", tab: "Overview", title: "Overview"},
  {key: "housing", tab: "Seoul housing", title: "Seoul apartment prices and transactions",
   what: "For Seoul and each of its 25 districts: how much the Korea Real Estate Board's apartment sale price index and jeonse (deposit lease) price index will change, and how many apartments will be sold in the month.",
   when: "Every Thursday at 15:00 UTC (midnight in Korea).", first: "2026-12-10"},
@@ -212,6 +217,67 @@ function score(m) {
     '<details><summary>How error and profit are computed</summary><p class="note">Error² = (x − real)², averaged over contracts, where x is the forecast or the market\'s mid price at the decision time and real is 1 for Yes and 0 for No (for a price forecast, the later price). ' +
     "Profit = cents earned by one contract per forecast at the real bid and ask: bought at the ask if the forecast is above it, sold at the bid if below it, no trade in between; fees not included.</p></details>";
 }
+// ---------- overview: every target on one page, with its newest forecasts in a few rows ----------
+const newest = m => m ? m.forecasts.slice().sort((a, b) => b.decision_time.localeCompare(a.decision_time) || (b.written || "").localeCompare(a.written || "")) : [];
+const made = f => f.decision_time.slice(0, 10);
+function overHousing(m, fs) {
+  const AREAS = ["Seoul, all districts", "Gangnam-gu", "Seocho-gu", "Songpa-gu"], f = fs[0], base = addDays(f.label_monday, -7);
+  const get = (g, area, kind) => g.rows.find(r => r.area === area && r.kind === kind) || {};
+  const s4 = get(f, AREAS[0], "sale4"), s12 = get(f, AREAS[0], "sale12"), n = get(f, AREAS[0], "count"), month = MONTH[+f.label_monday.slice(5, 7) - 1] + " " + f.label_monday.slice(0, 4);
+  const cell = (r, count) => r.forecast == null ? "–" : {f: count ? cnt(r.forecast) : pct(r.forecast, 2)}, real = (r, count) => r.outcome == null ? "not yet known" : count ? cnt(r.outcome) : pct(r.outcome, 2);
+  let h = '<p class="say">The newest forecast, made on ' + made(f) + ", says that apartment sale prices in Seoul will change by <b>" + pct(s4.forecast, 2) + "</b> over the 4 weeks to Monday " + addDays(base, 28) +
+    " and by <b>" + pct(s12.forecast, 2) + "</b> over the 12 weeks to Monday " + addDays(base, 84) + ", and that <b>" + cnt(n.forecast) + "</b> apartments will be sold in Seoul in " + month + ".</p>";
+  h += '<p class="note">Newest forecast, change of the sale price index from Monday ' + base + ":</p>" + table(["Area", "Previous 4 weeks<br>(real)", "Next 4 weeks<br>(forecast)", "Next 4 weeks<br>(real)", "Next 12 weeks<br>(forecast)", "Next 12 weeks<br>(real)"],
+    AREAS.map(a => { const x = get(f, a, "sale4"), y = get(f, a, "sale12"); return [esc(a), pct(x.reference, 2), cell(x), real(x), cell(y), real(y)]; }));
+  if (fs.length > 1) h += '<p class="note">Seoul as a whole, the latest forecasts:</p>' + table(["Forecast made", "4 weeks<br>(forecast)", "4 weeks<br>(real)", "12 weeks<br>(forecast)", "12 weeks<br>(real)", "Sales in the month<br>(forecast)", "Sales in the month<br>(real)"],
+    fs.slice(0, 5).map(g => { const x = get(g, AREAS[0], "sale4"), y = get(g, AREAS[0], "sale12"), z = get(g, AREAS[0], "count"); return [made(g), cell(x), real(x), cell(y), real(y), cell(z, 1), real(z, 1)]; }));
+  return h;
+}
+function overMarket(m, fs) {
+  const f = fs[0], rows = levels(f);
+  if (rows) {                         // one number with levels "at least X": the level where the probability crosses 50%
+    const dec = (rows[0].label.split(".")[1] || "").length, num = v => v == null ? "outside the levels listed" : v.toLocaleString("en-US", {minimumFractionDigits: dec, maximumFractionDigits: dec});
+    const realOf = g => { const r = levels(g); if (!r || !r.every(x => x.outcome === 0 || x.outcome === 1)) return "not yet known";
+      const yes = r.filter(x => x.outcome === 1), no = r.find(x => x.outcome === 0 && (!yes.length || x.x > yes[yes.length - 1].x));
+      return yes.length ? (no ? yes[yes.length - 1].label + " to " + no.label : "at least " + yes[yes.length - 1].label) : "below " + r[0].label; };
+    return '<p class="say">' + esc((f.about && f.about.subject) || "") + ": the newest forecast, made on " + made(f) + ", puts the number at <b>" + num(middle(rows, "forecast")) +
+      "</b>; the market puts it at " + num(middle(rows, "market_mid")) + ".</p>" +
+      '<p class="note">The level at which the probability of “at least that level” crosses 50%, for the latest forecasts:</p>' +
+      table(["Forecast made", "Forecast", "Market", "Real"], fs.slice(0, 5).map(g => { const r = levels(g) || []; return [made(g), {f: num(middle(r, "forecast"))}, num(middle(r, "market_mid")), realOf(g)]; }));
+  }
+  const top = f.rows.slice().sort((a, b) => Math.abs(b.forecast - b.market_mid) - Math.abs(a.forecast - a.market_mid)).slice(0, 4);
+  return '<p class="say">The newest forecast was made on ' + made(f) + ". The contracts where it differs most from the market:</p>" +
+    table(["Contract", "Market bid (¢)", "Market ask (¢)", "Forecast (¢)", "Real (¢)"], top.map(r => [esc(r.contract), c(r.market_bid), c(r.market_ask), {f: c(r.forecast)}, r.outcome == null ? "not yet known" : c(r.outcome)]));
+}
+function overList(m, fs) {
+  const f = fs[0], money = m.task === "movies", rows = f.rows.slice().sort((a, b) => b.forecast[2] - a.forecast[2]).slice(0, 5), r0 = rows[0];
+  return '<p class="say">The newest forecast, made on ' + made(f) + ", covers " + f.rows.length + (money ? " films over the weekend " : " titles in the week ") + f.period.from + " to " + f.period.to +
+    ". The highest: <b>" + esc(r0.contract) + "</b> at <b>" + big(r0.forecast[2], money) + "</b>" + (money ? "" : " views") + " (5% to 95%: " + big(r0.forecast[0], money) + " – " + big(r0.forecast[4], money) + ").</p>" +
+    '<p class="note">The five highest forecasts:</p>' +
+    table([money ? "Film" : "Title", money ? "Last weekend<br>(real)" : "Last week<br>(real)", "Forecast<br>(middle)", "Forecast<br>5% to 95%", "Real"],
+      rows.map(r => [esc(r.contract), big(r.last, money), {f: big(r.forecast[2], money)}, big(r.forecast[0], money) + " – " + big(r.forecast[4], money), r.outcome == null ? "not yet known" : big(r.outcome, money)]));
+}
+function overScore(m) {
+  if (!m || !m.score) return "";
+  if (m.against === "reference") { const k = m.score.by_kind || []; if (!k.length) return "";
+    const pick = k.filter(x => m.list || ["sale4", "sale12", "count"].includes(x.kind));
+    return '<p class="note">Error so far (lower is better): ' + pick.map(x => (LISTKIND[x.kind] || KIND[x.kind] || esc(x.kind)) + " — forecast " + e(x.model_error) + ", " + (m.list ? "simple rule " : "“same as previous” ") + e(x.reference_error) +
+      " (" + x.forecasts + " forecasts)").join("; ") + ".</p>"; }
+  if (!m.score.contracts) return "";
+  return '<p class="note">Error so far (lower is better): forecast ' + e(m.score.model_error) + ", market " + e(m.score.market_error) + " over " + m.score.contracts + " contracts. Profit at the real bid and ask: " +
+    (m.score.profit > 0 ? "+" : "") + c(m.score.profit) + "¢ in " + m.score.trades + " trades.</p>";
+}
+function overview() {
+  let h = '<h2>Overview</h2><p>Each target below is forecast on a fixed schedule. A forecast is published once, before its result exists, and is then compared with the real number when that number is published.</p>';
+  for (const t of TABS.filter(x => x.what)) {
+    const m = D.markets.find(x => x.task === t.key), fs = newest(m);
+    h += '<section class="card" style="--c:' + COL[t.key] + '"><h3>' + t.title + "</h3><p>" + t.what + " " + t.when + "</p>";
+    h += !fs.length ? '<p class="say">No forecast yet. The first one is made on <b>' + t.first + "</b>.</p>"
+      : (m.list ? overList(m, fs) : m.against === "reference" ? overHousing(m, fs) : overMarket(m, fs)) + overScore(m);
+    h += '<p><a class="more" href="#' + t.key + '">See more: every number of this forecast, earlier forecasts and scores →</a></p></section>';
+  }
+  return h + '<p class="note" style="margin-top:56px">When each forecast and each result comes: <a href="#calendar">calendar</a>. How the time of a forecast can be checked: <a href="#proof">proof of time</a>.</p>';
+}
 function proof() {
   return "<h2>The proof of time</h2><p>Each forecast file is stamped with <a href=\"https://opentimestamps.org\">OpenTimestamps</a>: the SHA-256 of the file is " +
     "committed to the Bitcoin block chain, which shows that the file existed with exactly these bytes before that block was made. Anyone can check a file:</p>" +
@@ -280,9 +346,10 @@ function calendar() {
   return h;
 }
 function show() {
-  const key = (location.hash || "#housing").slice(1), t = TABS.find(x => x.key === key) || TABS[0];
+  const key = (location.hash || "#overview").slice(1), t = TABS.find(x => x.key === key) || TABS[0];
   document.getElementById("nav").innerHTML = TABS.map(x => '<a href="#' + x.key + '"' + (x === t ? ' aria-current="page"' : "") + ">" + x.tab + "</a>").join("");
   const page = document.getElementById("page");
+  if (t.key === "overview") { page.innerHTML = overview(); return; }
   if (t.key === "proof") { page.innerHTML = proof(); return; }
   if (t.key === "calendar") { page.innerHTML = calendar(); return; }
   const m = D.markets.find(x => x.task === t.key), fs = m ? m.forecasts.slice().sort((a, b) => b.decision_time.localeCompare(a.decision_time) || (b.written || "").localeCompare(a.written || "") || b.file.localeCompare(a.file)) : [];
