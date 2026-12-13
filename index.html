@@ -118,6 +118,10 @@ const cnt = v => v == null ? "–" : Math.round(v).toLocaleString("en-US");
 let D = null, kindShown = "sale";
 const files = f => '<details><summary>Exact definition of the target, file and time stamp</summary><p class="note">' + esc(f.target) + '.</p><p class="note">File: <a href="predictions/' + esc(f.file) + '">' +
   esc(f.file) + '</a> · <a href="predictions/' + esc(f.file) + '.ots">stamp</a> · SHA-256 <span class="mono hash">' + esc(f.sha256) + "</span></p></details>";
+// the baseline of a row: named in the forecast file ("baseline"); files written before 2026-12-17 name none
+const baselineOf = r => r.baseline || (r.kind === "count" ? "newest_month" : "same_change");
+const BASELINE = {same_change: "the real change of the previous period of the same length repeats.", newest_month: "the number of the newest published month repeats.",
+  kb_outlook_line: "KB Kookmin Bank’s own monthly survey of real-estate agents on the sale price three months ahead (KB publishes an index, no percent), converted to a percent by a straight line fitted to how that index and the following 13-week change went together since 2024."};
 function housingTable(f) {
   const kinds = [...new Set(f.rows.map(r => r.kind))], k = kinds.includes(kindShown) ? kindShown : kinds[0];
   const rows = f.rows.filter(r => r.kind === k), base = addDays(f.label_monday, -7), n = WEEKS[k], pub = (rows[0].result_public || "").slice(0, 10);
@@ -125,12 +129,12 @@ function housingTable(f) {
   const done = rows.some(r => r.outcome != null);
   const say = k === "count" ? "Number of apartment sales in <b>" + month + "</b>. Real number published " + pub + "."
     : "Change of " + (k === "kbsale13" ? "KB Kookmin Bank’s weekly apartment sale" : "the " + (k.startsWith("sale") ? "sale" : "jeonse")) + " price index from Monday " + base + " to Monday <b>" + addDays(base, 7 * n) + "</b>. Real change published " + pub + ".";
-  const head = ["Area", k === "count" ? "Newest published month<br>(real)" : "Previous " + (n > 1 ? n + " weeks" : "week") + ", up to " + base + "<br>(real)",
-    "Forecast"].concat(done ? ["Real", "Forecast error²", "“Same as previous” error²"] : []);
+  const head = ["Area", "Baseline", "Forecast"].concat(done ? ["Real", "Forecast error²", "Baseline error²"] : []);
+  const bl = baselineOf(rows[0]), blsay = "<b>Baseline</b> (a simple outside forecast of the same number, for comparison): " + (bl === "same_change" ? "the real change of the previous " + (n > 1 ? n + " weeks" : "week") + ", up to Monday " + base + ", repeats." : BASELINE[bl]);
   const body = rows.map(r => [esc(r.area), k === "count" ? cnt(r.reference) : pct(r.reference, 2), {f: k === "count" ? cnt(r.forecast) : pct(r.forecast, 3)}].concat(
     done ? [k === "count" ? cnt(r.outcome) : pct(r.outcome, 2), e(r.model_error), e(r.reference_error)] : []));
   return '<div class="pick">' + kinds.map(x => '<button data-kind="' + x + '" aria-pressed="' + (x === k) + '">' + KIND[x] + "</button>").join("") + "</div>" +
-    '<p class="note">' + say + "</p>" + table(head, body);
+    '<p class="note">' + say + '</p><p class="note">' + blsay + "</p>" + table(head, body);
 }
 // what one market forecast is about: which number, of which period, and when the result is known
 const aboutBlock = f => !f.about || !f.about.subject ? "" : '<p class="about">This forecast is about<br><b>' + esc(f.about.subject) + "</b>" +
@@ -192,8 +196,8 @@ function listTable(m, f) {
   const say = (money ? "Gross in US and Canadian theaters over the weekend <b>" + f.period.from + " to " + f.period.to + "</b>." : "Views in the week <b>" + f.period.from + " to " + f.period.to + "</b>.") +
     " Real numbers published " + (rows[0].result_public || "") + "." + (money && k === "opening" ? " Scored: the opening films that reach the weekend’s top 20." : "") +
     (!money ? " A title that leaves its list counts as the 10th-place views of that list." : "");
-  const head = [money ? "Film" : "Title", money ? "Last weekend<br>(real)" : "Last week<br>(real)", "Forecast<br>(middle)", "Forecast<br>5% to 95%", "Simple rule<br>(middle)"].concat(
-    done ? ["Real", "Forecast error", "Simple-rule error"] : []);
+  const head = [money ? "Film" : "Title", money ? "Last weekend<br>(real)" : "Last week<br>(real)", "Forecast<br>(middle)", "Forecast<br>5% to 95%", "Baseline<br>(middle)"].concat(
+    done ? ["Real", "Forecast error", "Baseline error"] : []);
   const body = rows.map(r => [esc(r.contract), big(r.last, money), {f: big(r.forecast[2], money)}, big(r.forecast[0], money) + " – " + big(r.forecast[4], money), big(r.reference[2], money)].concat(
     done ? [r.outcome == null ? "not scored" : big(r.outcome, money) + (r.on_list === false ? " (left the list)" : ""), e(r.model_error), e(r.reference_error)] : []));
   return '<div class="pick">' + kinds.map(x => '<button data-kind="' + esc(x) + '" aria-pressed="' + (x === k) + '">' + (LISTKIND[x] || esc(x)) + "</button>").join("") + "</div>" +
@@ -203,11 +207,11 @@ const one = (m, f) => (m.list ? listTable(m, f) : m.against === "reference" ? ho
 function score(m) {
   if (m.against === "reference") {
     if (!m.score.by_kind.length) return "";
-    if (m.list) return "<h2>Error so far</h2><p class=\"note\"><b>Lower is better.</b> Simple rule = last period’s number times the usual week-to-week change of past periods.</p>" +
-      table(["Group", "Weeks", "Forecasts", "Forecast error", "Simple-rule error"], m.score.by_kind.map(k => [LISTKIND[k.kind] || esc(k.kind), k.weeks, k.forecasts, e(k.model_error), e(k.reference_error)])) +
+    if (m.list) return "<h2>Error so far</h2><p class=\"note\"><b>Lower is better.</b> Baseline = a simple rule: last period’s number times the usual week-to-week change of past periods.</p>" +
+      table(["Group", "Weeks", "Forecasts", "Forecast error", "Baseline error"], m.score.by_kind.map(k => [LISTKIND[k.kind] || esc(k.kind), k.weeks, k.forecasts, e(k.model_error), e(k.reference_error)])) +
       '<details><summary>How the error is computed</summary><p class="note">Each forecast is five numbers q, one per level p = 5%, 25%, 50%, 75%, 95%. Against the real number y, on log10 of both: the mean over the five levels of (y − q) × p if y ≥ q, else (q − y) × (1 − p).</p></details>';
-    return "<h2>Error so far</h2><p class=\"note\"><b>Lower is better.</b> “Same as previous” = forecasting that the previous period repeats.</p>" +
-      table(["Target", "Weeks", "Forecasts", "Forecast error²", "“Same as previous” error²"], m.score.by_kind.map(k => [KIND[k.kind] || k.kind, k.weeks, k.forecasts, e(k.model_error), e(k.reference_error)])) +
+    return "<h2>Error so far</h2><p class=\"note\"><b>Lower is better.</b> Baseline = a simple outside forecast of the same number: for the Board’s indexes and the sales count, that the previous period repeats; for the KB index, KB’s own survey of agents converted to a percent.</p>" +
+      table(["Target", "Weeks", "Forecasts", "Forecast error²", "Baseline error²"], m.score.by_kind.map(k => [KIND[k.kind] || k.kind, k.weeks, k.forecasts, e(k.model_error), e(k.reference_error)])) +
       '<details><summary>How the error is computed</summary><p class="note">Error² = (x − real)², averaged over forecasts, with the changes in percentage points; for the number of sales it is taken on log10(number + 1).</p></details>';
   }
   if (!m.score || !m.score.contracts) return "";
@@ -227,7 +231,7 @@ function overHousing(m, fs) {
   const cell = (r, count) => r.forecast == null ? "–" : {f: count ? cnt(r.forecast) : pct(r.forecast, 2)}, real = (r, count) => r.outcome == null ? "not yet known" : count ? cnt(r.outcome) : pct(r.outcome, 2);
   let h = '<p class="say">The newest forecast, made on ' + made(f) + ", says that apartment sale prices in Seoul will change by <b>" + pct(s4.forecast, 2) + "</b> over the 4 weeks to Monday " + addDays(base, 28) +
     " and by <b>" + pct(s12.forecast, 2) + "</b> over the 12 weeks to Monday " + addDays(base, 84) + ", and that <b>" + cnt(n.forecast) + "</b> apartments will be sold in Seoul in " + month + ".</p>";
-  h += '<p class="note">Newest forecast, change of the sale price index from Monday ' + base + ":</p>" + table(["Area", "Previous 4 weeks<br>(real)", "Next 4 weeks<br>(forecast)", "Next 4 weeks<br>(real)", "Next 12 weeks<br>(forecast)", "Next 12 weeks<br>(real)"],
+  h += '<p class="note">Newest forecast, change of the sale price index from Monday ' + base + ":</p>" + table(["Area", "Baseline: previous<br>4 weeks repeat", "Next 4 weeks<br>(forecast)", "Next 4 weeks<br>(real)", "Next 12 weeks<br>(forecast)", "Next 12 weeks<br>(real)"],
     AREAS.map(a => { const x = get(f, a, "sale4"), y = get(f, a, "sale12"); return [esc(a), pct(x.reference, 2), cell(x), real(x), cell(y), real(y)]; }));
   if (fs.length > 1) h += '<p class="note">Seoul as a whole, the latest forecasts:</p>' + table(["Forecast made", "4 weeks<br>(forecast)", "4 weeks<br>(real)", "12 weeks<br>(forecast)", "12 weeks<br>(real)", "Sales in the month<br>(forecast)", "Sales in the month<br>(real)"],
     fs.slice(0, 5).map(g => { const x = get(g, AREAS[0], "sale4"), y = get(g, AREAS[0], "sale12"), z = get(g, AREAS[0], "count"); return [made(g), cell(x), real(x), cell(y), real(y), cell(z, 1), real(z, 1)]; }));
@@ -261,7 +265,7 @@ function overScore(m) {
   if (!m || !m.score) return "";
   if (m.against === "reference") { const k = m.score.by_kind || []; if (!k.length) return "";
     const pick = k.filter(x => m.list || ["sale4", "sale12", "count"].includes(x.kind));
-    return '<p class="note">Error so far (lower is better): ' + pick.map(x => (LISTKIND[x.kind] || KIND[x.kind] || esc(x.kind)) + " — forecast " + e(x.model_error) + ", " + (m.list ? "simple rule " : "“same as previous” ") + e(x.reference_error) +
+    return '<p class="note">Error so far (lower is better): ' + pick.map(x => (LISTKIND[x.kind] || KIND[x.kind] || esc(x.kind)) + " — forecast " + e(x.model_error) + ", " + "baseline " + e(x.reference_error) +
       " (" + x.forecasts + " forecasts)").join("; ") + ".</p>"; }
   if (!m.score.contracts) return "";
   return '<p class="note">Error so far (lower is better): forecast ' + e(m.score.model_error) + ", market " + e(m.score.market_error) + " over " + m.score.contracts + " contracts. Profit at the real bid and ask: " +
