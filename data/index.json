@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11T07:12:52Z",
+ "built": "2026-12-14T04:45:12Z",
  "markets": [
   {
    "task": "housing",
@@ -2127,6 +2127,123 @@
     "weeks": 0,
     "contracts": 0,
     "by_kind": []
+   }
+  },
+  {
+   "task": "claims",
+   "name": "US weekly jobless claims (Kalshi)",
+   "forecasts": [
+    {
+     "file": "2026-12-14_us-jobless-claims.json",
+     "sha256": "c61a62dd8c38a79565c1c391d6909c363937433075d5fcdfac08497480981c2b",
+     "decision_time": "2026-12-14T04:00:00Z",
+     "written": "2026-12-14T04:45:09Z",
+     "target": "For each listed contract of Kalshi (kalshi.com), series KXJOBLESSCLAIMS: the probability that it resolves Yes under the rules quoted in its row. The result of a contract is 1 if Kalshi settles it Yes and 0 if No. market_bid and market_ask are the best bid and best ask for Yes at the decision time; market_mid is their average. Error of a number x against the result y: (x - y)^2",
+     "about": {
+      "subject": "Seasonally adjusted initial jobless claims in the US for the week ending Dec 12, 2026",
+      "result": "published by the US Department of Labor on Thursday 2026-12-17 13:30 UTC"
+     },
+     "rows": [
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-170000",
+       "contract": "At least 170,000",
+       "market_bid": 0.89,
+       "market_ask": 0.99,
+       "market_mid": 0.94,
+       "forecast": 0.94
+      },
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-175000",
+       "contract": "At least 175,000",
+       "market_bid": 0.88,
+       "market_ask": 0.98,
+       "market_mid": 0.93,
+       "forecast": 0.87
+      },
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-180000",
+       "contract": "At least 180,000",
+       "market_bid": 0.82,
+       "market_ask": 0.87,
+       "market_mid": 0.845,
+       "forecast": 0.75
+      },
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-185000",
+       "contract": "At least 185,000",
+       "market_bid": 0.71,
+       "market_ask": 0.78,
+       "market_mid": 0.745,
+       "forecast": 0.56
+      },
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-190000",
+       "contract": "At least 190,000",
+       "market_bid": 0.53,
+       "market_ask": 0.6,
+       "market_mid": 0.565,
+       "forecast": 0.35
+      },
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-195000",
+       "contract": "At least 195,000",
+       "market_bid": 0.29,
+       "market_ask": 0.38,
+       "market_mid": 0.335,
+       "forecast": 0.18
+      },
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-200000",
+       "contract": "At least 200,000",
+       "market_bid": 0.16,
+       "market_ask": 0.18,
+       "market_mid": 0.17,
+       "forecast": 0.08
+      },
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-205000",
+       "contract": "At least 205,000",
+       "market_bid": 0.06,
+       "market_ask": 0.08,
+       "market_mid": 0.07,
+       "forecast": 0.033
+      },
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-210000",
+       "contract": "At least 210,000",
+       "market_bid": 0.01,
+       "market_ask": 0.06,
+       "market_mid": 0.035,
+       "forecast": 0.013999999999999999
+      },
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-215000",
+       "contract": "At least 215,000",
+       "market_bid": 0.01,
+       "market_ask": 0.04,
+       "market_mid": 0.025,
+       "forecast": 0.006
+      },
+      {
+       "ticker": "KXJOBLESSCLAIMS-26DEC17-220000",
+       "contract": "At least 220,000",
+       "market_bid": 0.0,
+       "market_ask": 0.04,
+       "market_mid": 0.02,
+       "forecast": 0.003
+      }
+     ]
+    }
+   ],
+   "score": {
+    "weeks": 0,
+    "contracts": 0,
+    "model_error": null,
+    "market_error": null,
+    "trades": 0,
+    "won": 0,
+    "lost": 0,
+    "profit": 0
    }
   }
  ]
