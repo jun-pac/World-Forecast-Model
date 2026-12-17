@@ -1,0 +1,89 @@
+{
+ "task": "iran",
+ "series": [
+  "KXUSAIRANAGREEMENT"
+ ],
+ "decision_time": "2026-12-17T04:00:00Z",
+ "decision_time_meaning": "nothing published after this moment was available when the forecast was made",
+ "forecast_written": "2026-12-17T08:08:13Z",
+ "file_written": "2026-12-17T08:08:26Z",
+ "target": "For each listed contract of Kalshi (kalshi.com), series KXUSAIRANAGREEMENT: its mid price in dollars (the average of the best bid and the best ask for Yes) at 2026-12-24T04:00:00Z, 7 days after the decision time. market_bid and market_ask are the best bid and best ask for Yes at the decision time; market_mid is their average. Error of a number x against the result y: (x - y)^2",
+ "forecasts": [
+  {
+   "ticker": "KXUSAIRANAGREEMENT-27",
+   "contract": "Before Jan 1, 2027",
+   "rules": "If the United States has agreed to, signed, or accepted a new Iran-US nuclear deal after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes.",
+   "closes": "2027-01-01T15:00:00Z",
+   "market_bid": 0.005,
+   "market_ask": 0.006,
+   "market_mid": 0.0055,
+   "forecast": 0.005
+  },
+  {
+   "ticker": "KXUSAIRANAGREEMENT-27-27FEB",
+   "contract": "Before Feb 1, 2027",
+   "rules": "If the United States has agreed to, signed, or accepted a new Iran-US nuclear deal after Issuance and before Feb 1, 2027 (ET), then the market resolves to Yes.",
+   "closes": "2027-02-01T15:00:00Z",
+   "market_bid": 0.02,
+   "market_ask": 0.04,
+   "market_mid": 0.03,
+   "forecast": 0.026000000000000002
+  },
+  {
+   "ticker": "KXUSAIRANAGREEMENT-27-27MAR",
+   "contract": "Before Mar 1, 2027",
+   "rules": "If the United States has agreed to, signed, or accepted a new Iran-US nuclear deal after Issuance and before Mar 1, 2027 (ET), then the market resolves to Yes.",
+   "closes": "2027-03-01T15:00:00Z",
+   "market_bid": 0.04,
+   "market_ask": 0.06,
+   "market_mid": 0.05,
+   "forecast": 0.043
+  },
+  {
+   "ticker": "KXUSAIRANAGREEMENT-27-27JUL",
+   "contract": "Before Jul 1, 2027",
+   "rules": "If the United States has agreed to, signed, or accepted a new Iran-US nuclear deal after Issuance and before Jul 1, 2027 (ET), then the market resolves to Yes.",
+   "closes": "2027-07-01T14:00:00Z",
+   "market_bid": 0.06,
+   "market_ask": 0.07,
+   "market_mid": 0.065,
+   "forecast": 0.066
+  },
+  {
+   "ticker": "KXUSAIRANAGREEMENT-27-27OCT",
+   "contract": "Before Oct 1, 2027",
+   "rules": "If the United States has agreed to, signed, or accepted a new Iran-US nuclear deal after Issuance and before Oct 1, 2027 (ET), then the market resolves to Yes.",
+   "closes": "2027-10-01T14:00:00Z",
+   "market_bid": 0.08,
+   "market_ask": 0.1,
+   "market_mid": 0.09,
+   "forecast": 0.09699999999999999
+  },
+  {
+   "ticker": "KXUSAIRANAGREEMENT-27-28",
+   "contract": "Before Jan 1, 2028",
+   "rules": "If the United States has agreed to, signed, or accepted a new Iran-US nuclear deal after Issuance and before Jan 1, 2028 (ET), then the market resolves to Yes.",
+   "closes": "2028-01-01T15:00:00Z",
+   "market_bid": 0.14,
+   "market_ask": 0.15,
+   "market_mid": 0.145,
+   "forecast": 0.135
+  },
+  {
+   "ticker": "KXUSAIRANAGREEMENT-27-29JAN20",
+   "contract": "Before Jan 20, 2029",
+   "rules": "If the United States has agreed to, signed, or accepted a new Iran-US nuclear deal after Issuance and before Jan 20, 2029 (ET), then the market resolves to Yes.",
+   "closes": "2029-01-20T15:00:00Z",
+   "market_bid": 0.27,
+   "market_ask": 0.29,
+   "market_mid": 0.28,
+   "forecast": 0.27
+  }
+ ],
+ "contracts": 7,
+ "contracts_filled_with_the_market_mid": 0,
+ "previous": {
+  "file": "2026-12-10_us-iran-agreement.json",
+  "sha256": "d979d764039b38c9cd4674fb60ab651efc1e15ebbe5d715b83fa97bfbed16e99"
+ }
+}

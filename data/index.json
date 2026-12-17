@@ -1,5 +1,5 @@
 {
- "built": "2026-12-14T04:45:12Z",
+ "built": "2026-12-17T08:08:30Z",
  "markets": [
   {
    "task": "housing",
@@ -2231,6 +2231,91 @@
        "market_ask": 0.04,
        "market_mid": 0.02,
        "forecast": 0.003
+      }
+     ]
+    }
+   ],
+   "score": {
+    "weeks": 0,
+    "contracts": 0,
+    "model_error": null,
+    "market_error": null,
+    "trades": 0,
+    "won": 0,
+    "lost": 0,
+    "profit": 0
+   }
+  },
+  {
+   "task": "iran",
+   "name": "US\u2013Iran agreement (Kalshi), price in 7 days",
+   "forecasts": [
+    {
+     "file": "2026-12-17_us-iran-agreement.json",
+     "sha256": "eace748fb6a900020f6b1f97336638801c21873721a732df9b031061e5449b47",
+     "decision_time": "2026-12-17T04:00:00Z",
+     "written": "2026-12-17T08:08:26Z",
+     "target": "For each listed contract of Kalshi (kalshi.com), series KXUSAIRANAGREEMENT: its mid price in dollars (the average of the best bid and the best ask for Yes) at 2026-12-24T04:00:00Z, 7 days after the decision time. market_bid and market_ask are the best bid and best ask for Yes at the decision time; market_mid is their average. Error of a number x against the result y: (x - y)^2",
+     "about": {
+      "subject": "If the United States has agreed to, signed, or accepted a new Iran-US nuclear deal after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes.",
+      "result": "each contract closes at Friday 2027-01-01 15:00 UTC to Saturday 2029-01-20 15:00 UTC"
+     },
+     "rows": [
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27",
+       "contract": "Before Jan 1, 2027",
+       "market_bid": 0.005,
+       "market_ask": 0.006,
+       "market_mid": 0.0055,
+       "forecast": 0.005
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-27FEB",
+       "contract": "Before Feb 1, 2027",
+       "market_bid": 0.02,
+       "market_ask": 0.04,
+       "market_mid": 0.03,
+       "forecast": 0.026000000000000002
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-27MAR",
+       "contract": "Before Mar 1, 2027",
+       "market_bid": 0.04,
+       "market_ask": 0.06,
+       "market_mid": 0.05,
+       "forecast": 0.043
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-27JUL",
+       "contract": "Before Jul 1, 2027",
+       "market_bid": 0.06,
+       "market_ask": 0.07,
+       "market_mid": 0.065,
+       "forecast": 0.066
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-27OCT",
+       "contract": "Before Oct 1, 2027",
+       "market_bid": 0.08,
+       "market_ask": 0.1,
+       "market_mid": 0.09,
+       "forecast": 0.09699999999999999
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-28",
+       "contract": "Before Jan 1, 2028",
+       "market_bid": 0.14,
+       "market_ask": 0.15,
+       "market_mid": 0.145,
+       "forecast": 0.135
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-29JAN20",
+       "contract": "Before Jan 20, 2029",
+       "market_bid": 0.27,
+       "market_ask": 0.29,
+       "market_mid": 0.28,
+       "forecast": 0.27
       }
      ]
     }
