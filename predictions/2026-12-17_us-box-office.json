@@ -1,0 +1,696 @@
+{
+ "task": "movies",
+ "label": "2026-12-18",
+ "period": {
+  "from": "2026-12-18",
+  "to": "2026-12-20"
+ },
+ "decision_time": "2026-12-17T04:00:00Z",
+ "decision_time_meaning": "nothing published after this moment was available when the forecast was made",
+ "forecast_written": "2026-12-17T08:47:46Z",
+ "file_written": "2026-12-17T08:47:55Z",
+ "target": "The gross of each listed film in US and Canadian theaters over the three days 2026-12-18 (Friday) to 2026-12-20 (Sunday), in US dollars, = the sum of its three daily grosses on Box Office Mojo's daily pages (boxofficemojo.com/date/YYYY-MM-DD/). Films listed: the 20 films with the highest gross of the weekend before (kind \"playing\"; \"last\" is that gross), and every release that Box Office Mojo's release calendar, as fetched at 2026-12-14T03:30:02Z, scheduled to open from the Monday before to the Sunday of this weekend (kind \"opening\"). A playing film is scored if the daily pages give it a gross on all three days; an opening film is scored only if it is among the 20 highest grosses of this weekend. \"forecast\" and \"reference\" each give five numbers: the levels below which the real number is expected to fall with probability 0.05, 0.25, 0.5, 0.75, 0.95. Reference (a fixed simple rule, shown for comparison): last period's number times the pooled ratios (next period / this period) of the past 52 periods; for an opening film, the pooled grosses of past opening films. Error of the five numbers q against the real number y, on log10 of both: the mean over the five levels p of (y - q) x p if y >= q, else (q - y) x (1 - p) (pinball loss); lower is better",
+ "levels": [
+  0.05,
+  0.25,
+  0.5,
+  0.75,
+  0.95
+ ],
+ "forecasts": [
+  {
+   "ticker": "F01",
+   "id": "rl3135209473",
+   "contract": "Zero A.D.: The Birth of Christ",
+   "kind": "playing",
+   "distributor": "Angel",
+   "scheduled": null,
+   "last": 14436128,
+   "result_public": "2026-12-21",
+   "reference": [
+    1545863,
+    4289736,
+    6295198,
+    8743484,
+    16463185
+   ],
+   "forecast": [
+    3350000,
+    4550000,
+    5750000,
+    7050000,
+    8920000
+   ]
+  },
+  {
+   "ticker": "F02",
+   "id": "rl2490269697",
+   "contract": "The Hunger Games: Sunrise on the Reaping",
+   "kind": "playing",
+   "distributor": "Lionsgate",
+   "scheduled": null,
+   "last": 13365048,
+   "result_public": "2026-12-21",
+   "reference": [
+    1431168,
+    3971461,
+    5828129,
+    8094766,
+    15241709
+   ],
+   "forecast": [
+    3100000,
+    4380000,
+    5640000,
+    6960000,
+    8480000
+   ]
+  },
+  {
+   "ticker": "F03",
+   "id": "rl2026930177",
+   "contract": "Focker In-Law",
+   "kind": "playing",
+   "distributor": "Paramount Pictures",
+   "scheduled": null,
+   "last": 6001670,
+   "result_public": "2026-12-21",
+   "reference": [
+    642676,
+    1783413,
+    2617163,
+    3635013,
+    6844398
+   ],
+   "forecast": [
+    1630000,
+    2340000,
+    2980000,
+    3660000,
+    4540000
+   ]
+  },
+  {
+   "ticker": "F04",
+   "id": "rl3186130945",
+   "contract": "Hexed",
+   "kind": "playing",
+   "distributor": "Walt Disney Studios Motion Pictures",
+   "scheduled": null,
+   "last": 4508897,
+   "result_public": "2026-12-21",
+   "reference": [
+    482826,
+    1339831,
+    1966206,
+    2730889,
+    5142016
+   ],
+   "forecast": [
+    1370000,
+    2000000,
+    2580000,
+    3150000,
+    3920000
+   ]
+  },
+  {
+   "ticker": "F05",
+   "id": "rl754089985",
+   "contract": "Ebenezer",
+   "kind": "playing",
+   "distributor": "Paramount Pictures",
+   "scheduled": null,
+   "last": 3620491,
+   "result_public": "2026-12-21",
+   "reference": [
+    387693,
+    1075839,
+    1578796,
+    2192811,
+    4128864
+   ],
+   "forecast": [
+    1190000,
+    1790000,
+    2290000,
+    2810000,
+    3520000
+   ]
+  },
+  {
+   "ticker": "F06",
+   "id": "rl4006379521",
+   "contract": "Violent Night 2",
+   "kind": "playing",
+   "distributor": "Universal Pictures",
+   "scheduled": null,
+   "last": 3553140,
+   "result_public": "2026-12-21",
+   "reference": [
+    380481,
+    1055825,
+    1549427,
+    2152019,
+    4052056
+   ],
+   "forecast": [
+    550000,
+    980000,
+    1370000,
+    1790000,
+    2350000
+   ]
+  },
+  {
+   "ticker": "F07",
+   "id": "rl170295297",
+   "contract": "The Odyssey",
+   "kind": "playing",
+   "distributor": "Universal Pictures",
+   "scheduled": null,
+   "last": 3359600,
+   "result_public": "2026-12-21",
+   "reference": [
+    359756,
+    998315,
+    1465029,
+    2034798,
+    3831340
+   ],
+   "forecast": [
+    18000,
+    67000,
+    158000,
+    309000,
+    604000
+   ]
+  },
+  {
+   "ticker": "F08",
+   "id": "rl1801945345",
+   "contract": "Project Hail Mary",
+   "kind": "playing",
+   "distributor": "N/A",
+   "scheduled": null,
+   "last": 2608864,
+   "result_public": "2026-12-21",
+   "reference": [
+    279365,
+    775231,
+    1137654,
+    1580102,
+    2975189
+   ],
+   "forecast": [
+    16000,
+    57000,
+    137000,
+    274000,
+    531000
+   ]
+  },
+  {
+   "ticker": "F09",
+   "id": "rl2056355841",
+   "contract": "I Play Rocky",
+   "kind": "playing",
+   "distributor": "Amazon MGM Studios",
+   "scheduled": null,
+   "last": 2282371,
+   "result_public": "2026-12-21",
+   "reference": [
+    244403,
+    678213,
+    995279,
+    1382356,
+    2602851
+   ],
+   "forecast": [
+    350000,
+    610000,
+    880000,
+    1180000,
+    1580000
+   ]
+  },
+  {
+   "ticker": "F10",
+   "id": "rl2655682817",
+   "contract": "George Michael: The Faith Tour",
+   "kind": "playing",
+   "distributor": "Bleecker Street Media",
+   "scheduled": null,
+   "last": 2260413,
+   "result_public": "2026-12-21",
+   "reference": [
+    242052,
+    671688,
+    985704,
+    1369057,
+    2577810
+   ],
+   "forecast": [
+    45000,
+    120000,
+    237000,
+    405000,
+    692000
+   ]
+  },
+  {
+   "ticker": "F11",
+   "id": "rl2299756545",
+   "contract": "Spider-Man: Brand New Day",
+   "kind": "playing",
+   "distributor": "Sony Pictures Releasing",
+   "scheduled": null,
+   "last": 1696878,
+   "result_public": "2026-12-21",
+   "reference": [
+    181707,
+    504232,
+    739962,
+    1027743,
+    1935146
+   ],
+   "forecast": [
+    44000,
+    119000,
+    229000,
+    399000,
+    716000
+   ]
+  },
+  {
+   "ticker": "F12",
+   "id": "rl1958641665",
+   "contract": "Behemoth!",
+   "kind": "playing",
+   "distributor": "Walt Disney Studios Motion Pictures",
+   "scheduled": null,
+   "last": 1256511,
+   "result_public": "2026-12-21",
+   "reference": [
+    134551,
+    373376,
+    547930,
+    761027,
+    1432945
+   ],
+   "forecast": [
+    65000,
+    145000,
+    254000,
+    396000,
+    599000
+   ]
+  },
+  {
+   "ticker": "F13",
+   "id": "rl3529146369",
+   "contract": "The Cat in the Hat",
+   "kind": "playing",
+   "distributor": "Warner Bros.",
+   "scheduled": null,
+   "last": 984918,
+   "result_public": "2026-12-21",
+   "reference": [
+    105468,
+    292671,
+    429496,
+    596532,
+    1123216
+   ],
+   "forecast": [
+    130000,
+    250000,
+    380000,
+    530000,
+    730000
+   ]
+  },
+  {
+   "ticker": "F14",
+   "id": "rl2789441793",
+   "contract": "Elsinore",
+   "kind": "playing",
+   "distributor": "Focus Features",
+   "scheduled": null,
+   "last": 699250,
+   "result_public": "2026-12-21",
+   "reference": [
+    74878,
+    207784,
+    304924,
+    423513,
+    797436
+   ],
+   "forecast": [
+    110000,
+    210000,
+    342000,
+    499000,
+    714000
+   ]
+  },
+  {
+   "ticker": "F15",
+   "id": "rl3183378433",
+   "contract": "Club Kid",
+   "kind": "playing",
+   "distributor": "A24",
+   "scheduled": null,
+   "last": 664086,
+   "result_public": "2026-12-21",
+   "reference": [
+    71112,
+    197335,
+    289590,
+    402215,
+    757334
+   ],
+   "forecast": [
+    140000,
+    240000,
+    340000,
+    451000,
+    595000
+   ]
+  },
+  {
+   "ticker": "F16",
+   "id": "rl3834216449",
+   "contract": "Godzilla Minus Zero",
+   "kind": "playing",
+   "distributor": "GKIDS",
+   "scheduled": null,
+   "last": 644695,
+   "result_public": "2026-12-21",
+   "reference": [
+    69036,
+    191573,
+    281134,
+    390470,
+    735220
+   ],
+   "forecast": [
+    39000,
+    89000,
+    159000,
+    249000,
+    388000
+   ]
+  },
+  {
+   "ticker": "F17",
+   "id": "rl1774157825",
+   "contract": "The Debut",
+   "kind": "playing",
+   "distributor": "A24",
+   "scheduled": null,
+   "last": 538867,
+   "result_public": "2026-12-21",
+   "reference": [
+    57703,
+    160126,
+    234985,
+    326374,
+    614532
+   ],
+   "forecast": [
+    189000,
+    292000,
+    404000,
+    572000,
+    980000
+   ]
+  },
+  {
+   "ticker": "F18",
+   "id": "rl2372567297",
+   "contract": "The Holiday",
+   "kind": "playing",
+   "distributor": "Universal Pictures International (UPI)",
+   "scheduled": null,
+   "last": 487168,
+   "result_public": "2026-12-21",
+   "reference": [
+    52167,
+    144763,
+    212441,
+    295062,
+    555574
+   ],
+   "forecast": [
+    18000,
+    54000,
+    111000,
+    197000,
+    339000
+   ]
+  },
+  {
+   "ticker": "F19",
+   "id": "rl4237524993",
+   "contract": "Wild Horse Nine",
+   "kind": "playing",
+   "distributor": "Searchlight Pictures",
+   "scheduled": null,
+   "last": 457770,
+   "result_public": "2026-12-21",
+   "reference": [
+    49019,
+    136028,
+    199621,
+    277256,
+    522048
+   ],
+   "forecast": [
+    78000,
+    151000,
+    222000,
+    296000,
+    385000
+   ]
+  },
+  {
+   "ticker": "F20",
+   "id": "rl1480753409",
+   "contract": "Hershey",
+   "kind": "playing",
+   "distributor": "Angel",
+   "scheduled": null,
+   "last": 450124,
+   "result_public": "2026-12-21",
+   "reference": [
+    48201,
+    133756,
+    196287,
+    272625,
+    513328
+   ],
+   "forecast": [
+    42000,
+    87000,
+    144000,
+    210000,
+    302000
+   ]
+  },
+  {
+   "ticker": "F21",
+   "id": "rl2154660097",
+   "contract": "Crunchyroll Anime Nights Sneak Peek December 2026",
+   "kind": "opening",
+   "distributor": "Sony Pictures Releasing",
+   "scheduled": "scheduled 2026-12-14, limited release",
+   "last": null,
+   "result_public": "2026-12-21",
+   "reference": [
+    168063,
+    710526,
+    2608864,
+    8939505,
+    45349801
+   ],
+   "forecast": [
+    120,
+    1200,
+    5900,
+    21000,
+    93000
+   ]
+  },
+  {
+   "ticker": "F22",
+   "id": "rl3460727041",
+   "contract": "Dune: Part Three",
+   "kind": "opening",
+   "distributor": "Warner Bros.",
+   "scheduled": "scheduled 2026-12-18, wide release",
+   "last": null,
+   "result_public": "2026-12-21",
+   "reference": [
+    168063,
+    710526,
+    2608864,
+    8939505,
+    45349801
+   ],
+   "forecast": [
+    73500000,
+    84000000,
+    92400000,
+    102000000,
+    116000000
+   ]
+  },
+  {
+   "ticker": "F23",
+   "id": "rl844071169",
+   "contract": "La Gradiva",
+   "kind": "opening",
+   "distributor": "1-2 Special",
+   "scheduled": "scheduled 2026-12-18, limited release",
+   "last": null,
+   "result_public": "2026-12-21",
+   "reference": [
+    168063,
+    710526,
+    2608864,
+    8939505,
+    45349801
+   ],
+   "forecast": [
+    7000,
+    16000,
+    28000,
+    49000,
+    95000
+   ]
+  },
+  {
+   "ticker": "F24",
+   "id": "rl1217232897",
+   "contract": "It's a Wonderful Life",
+   "kind": "opening",
+   "distributor": "-",
+   "scheduled": "scheduled 2026-12-18, limited release, 80th Anniversary",
+   "last": null,
+   "result_public": "2026-12-21",
+   "reference": [
+    168063,
+    710526,
+    2608864,
+    8939505,
+    45349801
+   ],
+   "forecast": [
+    490000,
+    860000,
+    1320000,
+    1940000,
+    2950000
+   ]
+  },
+  {
+   "ticker": "F25",
+   "id": "rl2641199361",
+   "contract": "Accident",
+   "kind": "opening",
+   "distributor": "Rialto Distribution",
+   "scheduled": "scheduled 2026-12-18, limited release, 2026 Re-release",
+   "last": null,
+   "result_public": "2026-12-21",
+   "reference": [
+    168063,
+    710526,
+    2608864,
+    8939505,
+    45349801
+   ],
+   "forecast": [
+    3300,
+    8000,
+    14700,
+    26000,
+    53000
+   ]
+  },
+  {
+   "ticker": "F26",
+   "id": "rl2724757761",
+   "contract": "Tutu",
+   "kind": "opening",
+   "distributor": "Freestyle Releasing",
+   "scheduled": "scheduled 2026-12-18, limited release",
+   "last": null,
+   "result_public": "2026-12-21",
+   "reference": [
+    168063,
+    710526,
+    2608864,
+    8939505,
+    45349801
+   ],
+   "forecast": [
+    2800,
+    9000,
+    22000,
+    54000,
+    155000
+   ]
+  },
+  {
+   "ticker": "F27",
+   "id": "rl2371322113",
+   "contract": "Clarissa",
+   "kind": "opening",
+   "distributor": "Neon",
+   "scheduled": "scheduled 2026-12-18, limited release",
+   "last": null,
+   "result_public": "2026-12-21",
+   "reference": [
+    168063,
+    710526,
+    2608864,
+    8939505,
+    45349801
+   ],
+   "forecast": [
+    4200,
+    13000,
+    32000,
+    66000,
+    141000
+   ]
+  },
+  {
+   "ticker": "F28",
+   "id": "rl2479981313",
+   "contract": "Avengers: Doomsday",
+   "kind": "opening",
+   "distributor": "Walt Disney Studios Motion Pictures",
+   "scheduled": "scheduled 2026-12-18, wide release",
+   "last": null,
+   "result_public": "2026-12-21",
+   "reference": [
+    168063,
+    710526,
+    2608864,
+    8939505,
+    45349801
+   ],
+   "forecast": [
+    318000000,
+    365000000,
+    398000000,
+    427000000,
+    460000000
+   ]
+  }
+ ],
+ "lines": 28,
+ "lines_filled_with_the_reference": 0
+}

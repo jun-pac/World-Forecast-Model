@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T08:24:53Z",
+ "built": "2026-12-17T08:47:57Z",
  "markets": [
   {
    "task": "housing",
@@ -3314,6 +3314,650 @@
         810000,
         1030000,
         1360000
+       ]
+      }
+     ]
+    }
+   ],
+   "score": {
+    "weeks": 0,
+    "contracts": 0,
+    "by_kind": []
+   }
+  },
+  {
+   "task": "movies",
+   "name": "US weekend box office (Box Office Mojo)",
+   "against": "reference",
+   "list": true,
+   "forecasts": [
+    {
+     "file": "2026-12-17_us-box-office.json",
+     "sha256": "ae6bec89126f6071e3f58bbe8f2dc5e1f6ad81620ed4b20193becfddd0b00d25",
+     "decision_time": "2026-12-17T04:00:00Z",
+     "written": "2026-12-17T08:47:55Z",
+     "target": "The gross of each listed film in US and Canadian theaters over the three days 2026-12-18 (Friday) to 2026-12-20 (Sunday), in US dollars, = the sum of its three daily grosses on Box Office Mojo's daily pages (boxofficemojo.com/date/YYYY-MM-DD/). Films listed: the 20 films with the highest gross of the weekend before (kind \"playing\"; \"last\" is that gross), and every release that Box Office Mojo's release calendar, as fetched at 2026-12-14T03:30:02Z, scheduled to open from the Monday before to the Sunday of this weekend (kind \"opening\"). A playing film is scored if the daily pages give it a gross on all three days; an opening film is scored only if it is among the 20 highest grosses of this weekend. \"forecast\" and \"reference\" each give five numbers: the levels below which the real number is expected to fall with probability 0.05, 0.25, 0.5, 0.75, 0.95. Reference (a fixed simple rule, shown for comparison): last period's number times the pooled ratios (next period / this period) of the past 52 periods; for an opening film, the pooled grosses of past opening films. Error of the five numbers q against the real number y, on log10 of both: the mean over the five levels p of (y - q) x p if y >= q, else (q - y) x (1 - p) (pinball loss); lower is better",
+     "label": "2026-12-18",
+     "period": {
+      "from": "2026-12-18",
+      "to": "2026-12-20"
+     },
+     "results_known": false,
+     "rows": [
+      {
+       "ticker": "F01",
+       "contract": "Zero A.D.: The Birth of Christ",
+       "kind": "playing",
+       "last": 14436128,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        1545863,
+        4289736,
+        6295198,
+        8743484,
+        16463185
+       ],
+       "forecast": [
+        3350000,
+        4550000,
+        5750000,
+        7050000,
+        8920000
+       ]
+      },
+      {
+       "ticker": "F02",
+       "contract": "The Hunger Games: Sunrise on the Reaping",
+       "kind": "playing",
+       "last": 13365048,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        1431168,
+        3971461,
+        5828129,
+        8094766,
+        15241709
+       ],
+       "forecast": [
+        3100000,
+        4380000,
+        5640000,
+        6960000,
+        8480000
+       ]
+      },
+      {
+       "ticker": "F03",
+       "contract": "Focker In-Law",
+       "kind": "playing",
+       "last": 6001670,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        642676,
+        1783413,
+        2617163,
+        3635013,
+        6844398
+       ],
+       "forecast": [
+        1630000,
+        2340000,
+        2980000,
+        3660000,
+        4540000
+       ]
+      },
+      {
+       "ticker": "F04",
+       "contract": "Hexed",
+       "kind": "playing",
+       "last": 4508897,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        482826,
+        1339831,
+        1966206,
+        2730889,
+        5142016
+       ],
+       "forecast": [
+        1370000,
+        2000000,
+        2580000,
+        3150000,
+        3920000
+       ]
+      },
+      {
+       "ticker": "F05",
+       "contract": "Ebenezer",
+       "kind": "playing",
+       "last": 3620491,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        387693,
+        1075839,
+        1578796,
+        2192811,
+        4128864
+       ],
+       "forecast": [
+        1190000,
+        1790000,
+        2290000,
+        2810000,
+        3520000
+       ]
+      },
+      {
+       "ticker": "F06",
+       "contract": "Violent Night 2",
+       "kind": "playing",
+       "last": 3553140,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        380481,
+        1055825,
+        1549427,
+        2152019,
+        4052056
+       ],
+       "forecast": [
+        550000,
+        980000,
+        1370000,
+        1790000,
+        2350000
+       ]
+      },
+      {
+       "ticker": "F07",
+       "contract": "The Odyssey",
+       "kind": "playing",
+       "last": 3359600,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        359756,
+        998315,
+        1465029,
+        2034798,
+        3831340
+       ],
+       "forecast": [
+        18000,
+        67000,
+        158000,
+        309000,
+        604000
+       ]
+      },
+      {
+       "ticker": "F08",
+       "contract": "Project Hail Mary",
+       "kind": "playing",
+       "last": 2608864,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        279365,
+        775231,
+        1137654,
+        1580102,
+        2975189
+       ],
+       "forecast": [
+        16000,
+        57000,
+        137000,
+        274000,
+        531000
+       ]
+      },
+      {
+       "ticker": "F09",
+       "contract": "I Play Rocky",
+       "kind": "playing",
+       "last": 2282371,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        244403,
+        678213,
+        995279,
+        1382356,
+        2602851
+       ],
+       "forecast": [
+        350000,
+        610000,
+        880000,
+        1180000,
+        1580000
+       ]
+      },
+      {
+       "ticker": "F10",
+       "contract": "George Michael: The Faith Tour",
+       "kind": "playing",
+       "last": 2260413,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        242052,
+        671688,
+        985704,
+        1369057,
+        2577810
+       ],
+       "forecast": [
+        45000,
+        120000,
+        237000,
+        405000,
+        692000
+       ]
+      },
+      {
+       "ticker": "F11",
+       "contract": "Spider-Man: Brand New Day",
+       "kind": "playing",
+       "last": 1696878,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        181707,
+        504232,
+        739962,
+        1027743,
+        1935146
+       ],
+       "forecast": [
+        44000,
+        119000,
+        229000,
+        399000,
+        716000
+       ]
+      },
+      {
+       "ticker": "F12",
+       "contract": "Behemoth!",
+       "kind": "playing",
+       "last": 1256511,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        134551,
+        373376,
+        547930,
+        761027,
+        1432945
+       ],
+       "forecast": [
+        65000,
+        145000,
+        254000,
+        396000,
+        599000
+       ]
+      },
+      {
+       "ticker": "F13",
+       "contract": "The Cat in the Hat",
+       "kind": "playing",
+       "last": 984918,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        105468,
+        292671,
+        429496,
+        596532,
+        1123216
+       ],
+       "forecast": [
+        130000,
+        250000,
+        380000,
+        530000,
+        730000
+       ]
+      },
+      {
+       "ticker": "F14",
+       "contract": "Elsinore",
+       "kind": "playing",
+       "last": 699250,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        74878,
+        207784,
+        304924,
+        423513,
+        797436
+       ],
+       "forecast": [
+        110000,
+        210000,
+        342000,
+        499000,
+        714000
+       ]
+      },
+      {
+       "ticker": "F15",
+       "contract": "Club Kid",
+       "kind": "playing",
+       "last": 664086,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        71112,
+        197335,
+        289590,
+        402215,
+        757334
+       ],
+       "forecast": [
+        140000,
+        240000,
+        340000,
+        451000,
+        595000
+       ]
+      },
+      {
+       "ticker": "F16",
+       "contract": "Godzilla Minus Zero",
+       "kind": "playing",
+       "last": 644695,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        69036,
+        191573,
+        281134,
+        390470,
+        735220
+       ],
+       "forecast": [
+        39000,
+        89000,
+        159000,
+        249000,
+        388000
+       ]
+      },
+      {
+       "ticker": "F17",
+       "contract": "The Debut",
+       "kind": "playing",
+       "last": 538867,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        57703,
+        160126,
+        234985,
+        326374,
+        614532
+       ],
+       "forecast": [
+        189000,
+        292000,
+        404000,
+        572000,
+        980000
+       ]
+      },
+      {
+       "ticker": "F18",
+       "contract": "The Holiday",
+       "kind": "playing",
+       "last": 487168,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        52167,
+        144763,
+        212441,
+        295062,
+        555574
+       ],
+       "forecast": [
+        18000,
+        54000,
+        111000,
+        197000,
+        339000
+       ]
+      },
+      {
+       "ticker": "F19",
+       "contract": "Wild Horse Nine",
+       "kind": "playing",
+       "last": 457770,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        49019,
+        136028,
+        199621,
+        277256,
+        522048
+       ],
+       "forecast": [
+        78000,
+        151000,
+        222000,
+        296000,
+        385000
+       ]
+      },
+      {
+       "ticker": "F20",
+       "contract": "Hershey",
+       "kind": "playing",
+       "last": 450124,
+       "scheduled": null,
+       "result_public": "2026-12-21",
+       "reference": [
+        48201,
+        133756,
+        196287,
+        272625,
+        513328
+       ],
+       "forecast": [
+        42000,
+        87000,
+        144000,
+        210000,
+        302000
+       ]
+      },
+      {
+       "ticker": "F21",
+       "contract": "Crunchyroll Anime Nights Sneak Peek December 2026",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2026-12-14, limited release",
+       "result_public": "2026-12-21",
+       "reference": [
+        168063,
+        710526,
+        2608864,
+        8939505,
+        45349801
+       ],
+       "forecast": [
+        120,
+        1200,
+        5900,
+        21000,
+        93000
+       ]
+      },
+      {
+       "ticker": "F22",
+       "contract": "Dune: Part Three",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2026-12-18, wide release",
+       "result_public": "2026-12-21",
+       "reference": [
+        168063,
+        710526,
+        2608864,
+        8939505,
+        45349801
+       ],
+       "forecast": [
+        73500000,
+        84000000,
+        92400000,
+        102000000,
+        116000000
+       ]
+      },
+      {
+       "ticker": "F23",
+       "contract": "La Gradiva",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2026-12-18, limited release",
+       "result_public": "2026-12-21",
+       "reference": [
+        168063,
+        710526,
+        2608864,
+        8939505,
+        45349801
+       ],
+       "forecast": [
+        7000,
+        16000,
+        28000,
+        49000,
+        95000
+       ]
+      },
+      {
+       "ticker": "F24",
+       "contract": "It's a Wonderful Life",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2026-12-18, limited release, 80th Anniversary",
+       "result_public": "2026-12-21",
+       "reference": [
+        168063,
+        710526,
+        2608864,
+        8939505,
+        45349801
+       ],
+       "forecast": [
+        490000,
+        860000,
+        1320000,
+        1940000,
+        2950000
+       ]
+      },
+      {
+       "ticker": "F25",
+       "contract": "Accident",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2026-12-18, limited release, 2026 Re-release",
+       "result_public": "2026-12-21",
+       "reference": [
+        168063,
+        710526,
+        2608864,
+        8939505,
+        45349801
+       ],
+       "forecast": [
+        3300,
+        8000,
+        14700,
+        26000,
+        53000
+       ]
+      },
+      {
+       "ticker": "F26",
+       "contract": "Tutu",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2026-12-18, limited release",
+       "result_public": "2026-12-21",
+       "reference": [
+        168063,
+        710526,
+        2608864,
+        8939505,
+        45349801
+       ],
+       "forecast": [
+        2800,
+        9000,
+        22000,
+        54000,
+        155000
+       ]
+      },
+      {
+       "ticker": "F27",
+       "contract": "Clarissa",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2026-12-18, limited release",
+       "result_public": "2026-12-21",
+       "reference": [
+        168063,
+        710526,
+        2608864,
+        8939505,
+        45349801
+       ],
+       "forecast": [
+        4200,
+        13000,
+        32000,
+        66000,
+        141000
+       ]
+      },
+      {
+       "ticker": "F28",
+       "contract": "Avengers: Doomsday",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2026-12-18, wide release",
+       "result_public": "2026-12-21",
+       "reference": [
+        168063,
+        710526,
+        2608864,
+        8939505,
+        45349801
+       ],
+       "forecast": [
+        318000000,
+        365000000,
+        398000000,
+        427000000,
+        460000000
        ]
       }
      ]
