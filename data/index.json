@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T08:08:30Z",
+ "built": "2026-12-17T08:09:06Z",
  "markets": [
   {
    "task": "housing",
@@ -21,7 +21,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.05,
-       "forecast": -0.06
+       "forecast": -0.06,
+       "outcome": -0.1,
+       "model_error": 0.0016000000000000007,
+       "reference_error": 0.0025000000000000005
       },
       {
        "ticker": "S1_01",
@@ -30,7 +33,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.05,
-       "forecast": 0.052
+       "forecast": 0.052,
+       "outcome": 0.07,
+       "model_error": 0.00032400000000000034,
+       "reference_error": 0.0004000000000000002
       },
       {
        "ticker": "S1_02",
@@ -39,7 +45,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.04,
-       "forecast": 0.033
+       "forecast": 0.033,
+       "outcome": -0.04,
+       "model_error": 0.005329000000000001,
+       "reference_error": 0.0064
       },
       {
        "ticker": "S1_03",
@@ -48,7 +57,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.04,
-       "forecast": -0.041
+       "forecast": -0.041,
+       "outcome": -0.08,
+       "model_error": 0.001521,
+       "reference_error": 0.0016
       },
       {
        "ticker": "S1_04",
@@ -57,7 +69,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.06,
-       "forecast": -0.067
+       "forecast": -0.067,
+       "outcome": -0.07,
+       "model_error": 9.000000000000015e-06,
+       "reference_error": 0.00010000000000000018
       },
       {
        "ticker": "S1_05",
@@ -66,7 +81,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.0,
-       "forecast": -0.008
+       "forecast": -0.008,
+       "outcome": -0.04,
+       "model_error": 0.001024,
+       "reference_error": 0.0016
       },
       {
        "ticker": "S1_06",
@@ -75,7 +93,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.03,
-       "forecast": 0.064
+       "forecast": 0.064,
+       "outcome": 0.02,
+       "model_error": 0.0019359999999999998,
+       "reference_error": 9.999999999999996e-05
       },
       {
        "ticker": "S1_07",
@@ -84,7 +105,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.11,
-       "forecast": 0.114
+       "forecast": 0.114,
+       "outcome": 0.06,
+       "model_error": 0.0029160000000000006,
+       "reference_error": 0.0025000000000000005
       },
       {
        "ticker": "S1_08",
@@ -93,7 +117,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.05,
-       "forecast": 0.084
+       "forecast": 0.084,
+       "outcome": 0.04,
+       "model_error": 0.0019360000000000004,
+       "reference_error": 0.00010000000000000005
       },
       {
        "ticker": "S1_09",
@@ -102,7 +129,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.08,
-       "forecast": 0.085
+       "forecast": 0.085,
+       "outcome": 0.03,
+       "model_error": 0.0030250000000000008,
+       "reference_error": 0.0025000000000000005
       },
       {
        "ticker": "S1_10",
@@ -111,7 +141,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.18,
-       "forecast": 0.155
+       "forecast": 0.155,
+       "outcome": 0.08,
+       "model_error": 0.005625,
+       "reference_error": 0.009999999999999998
       },
       {
        "ticker": "S1_11",
@@ -120,7 +153,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.2,
-       "forecast": 0.183
+       "forecast": 0.183,
+       "outcome": 0.09,
+       "model_error": 0.008649,
+       "reference_error": 0.012100000000000003
       },
       {
        "ticker": "S1_12",
@@ -129,7 +165,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.05,
-       "forecast": 0.05
+       "forecast": 0.05,
+       "outcome": 0.01,
+       "model_error": 0.0016,
+       "reference_error": 0.0016
       },
       {
        "ticker": "S1_13",
@@ -138,7 +177,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.11,
-       "forecast": 0.111
+       "forecast": 0.111,
+       "outcome": 0.04,
+       "model_error": 0.005041000000000001,
+       "reference_error": 0.004900000000000001
       },
       {
        "ticker": "S1_14",
@@ -147,7 +189,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.04,
-       "forecast": -0.043
+       "forecast": -0.043,
+       "outcome": -0.06,
+       "model_error": 0.00028900000000000003,
+       "reference_error": 0.00039999999999999986
       },
       {
        "ticker": "S1_15",
@@ -156,7 +201,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.03,
-       "forecast": 0.022
+       "forecast": 0.022,
+       "outcome": 0.01,
+       "model_error": 0.00014399999999999998,
+       "reference_error": 0.00039999999999999986
       },
       {
        "ticker": "S1_16",
@@ -165,7 +213,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.04,
-       "forecast": 0.066
+       "forecast": 0.066,
+       "outcome": 0.02,
+       "model_error": 0.002116,
+       "reference_error": 0.0004
       },
       {
        "ticker": "S1_17",
@@ -174,7 +225,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.09,
-       "forecast": 0.095
+       "forecast": 0.095,
+       "outcome": 0.08,
+       "model_error": 0.000225,
+       "reference_error": 9.99999999999999e-05
       },
       {
        "ticker": "S1_18",
@@ -183,7 +237,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.1,
-       "forecast": 0.115
+       "forecast": 0.115,
+       "outcome": 0.02,
+       "model_error": 0.009025,
+       "reference_error": 0.0064
       },
       {
        "ticker": "S1_19",
@@ -192,7 +249,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.0,
-       "forecast": -0.009
+       "forecast": -0.009,
+       "outcome": 0.0,
+       "model_error": 8.099999999999999e-05,
+       "reference_error": 0.0
       },
       {
        "ticker": "S1_20",
@@ -201,7 +261,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.07,
-       "forecast": -0.069
+       "forecast": -0.069,
+       "outcome": -0.08,
+       "model_error": 0.0001209999999999999,
+       "reference_error": 9.99999999999999e-05
       },
       {
        "ticker": "S1_21",
@@ -210,7 +273,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.1,
-       "forecast": 0.094
+       "forecast": 0.094,
+       "outcome": 0.07,
+       "model_error": 0.0005759999999999997,
+       "reference_error": 0.0009
       },
       {
        "ticker": "S1_22",
@@ -219,7 +285,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.23,
-       "forecast": -0.252
+       "forecast": -0.252,
+       "outcome": -0.27,
+       "model_error": 0.00032400000000000056,
+       "reference_error": 0.0016000000000000007
       },
       {
        "ticker": "S1_23",
@@ -228,7 +297,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.38,
-       "forecast": -0.372
+       "forecast": -0.372,
+       "outcome": -0.45,
+       "model_error": 0.006084000000000002,
+       "reference_error": 0.004900000000000001
       },
       {
        "ticker": "S1_24",
@@ -237,7 +309,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.58,
-       "forecast": -0.564
+       "forecast": -0.564,
+       "outcome": -0.76,
+       "model_error": 0.038416000000000027,
+       "reference_error": 0.03240000000000002
       },
       {
        "ticker": "S1_25",
@@ -246,7 +321,10 @@
        "kind": "sale",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.09,
-       "forecast": -0.091
+       "forecast": -0.091,
+       "outcome": -0.13,
+       "model_error": 0.0015210000000000004,
+       "reference_error": 0.0016000000000000007
       },
       {
        "ticker": "J1_00",
@@ -255,7 +333,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.1,
-       "forecast": 0.092
+       "forecast": 0.092,
+       "outcome": 0.06,
+       "model_error": 0.001024,
+       "reference_error": 0.0016000000000000007
       },
       {
        "ticker": "J1_01",
@@ -264,7 +345,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.05,
-       "forecast": 0.06
+       "forecast": 0.06,
+       "outcome": 0.03,
+       "model_error": 0.0009,
+       "reference_error": 0.0004000000000000002
       },
       {
        "ticker": "J1_02",
@@ -273,7 +357,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.11,
-       "forecast": 0.093
+       "forecast": 0.093,
+       "outcome": 0.13,
+       "model_error": 0.0013690000000000004,
+       "reference_error": 0.0004000000000000002
       },
       {
        "ticker": "J1_03",
@@ -282,7 +369,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.0,
-       "forecast": -0.005
+       "forecast": -0.005,
+       "outcome": -0.01,
+       "model_error": 2.5e-05,
+       "reference_error": 0.0001
       },
       {
        "ticker": "J1_04",
@@ -291,7 +381,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.08,
-       "forecast": -0.064
+       "forecast": -0.064,
+       "outcome": -0.05,
+       "model_error": 0.00019599999999999997,
+       "reference_error": 0.0009
       },
       {
        "ticker": "J1_05",
@@ -300,7 +393,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.11,
-       "forecast": 0.096
+       "forecast": 0.096,
+       "outcome": 0.08,
+       "model_error": 0.000256,
+       "reference_error": 0.0009
       },
       {
        "ticker": "J1_06",
@@ -309,7 +405,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.09,
-       "forecast": 0.091
+       "forecast": 0.091,
+       "outcome": 0.05,
+       "model_error": 0.0016809999999999996,
+       "reference_error": 0.0015999999999999994
       },
       {
        "ticker": "J1_07",
@@ -318,7 +417,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.07,
-       "forecast": 0.083
+       "forecast": 0.083,
+       "outcome": 0.13,
+       "model_error": 0.002209,
+       "reference_error": 0.0036
       },
       {
        "ticker": "J1_08",
@@ -327,7 +429,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.2,
-       "forecast": 0.201
+       "forecast": 0.201,
+       "outcome": 0.06,
+       "model_error": 0.019881000000000003,
+       "reference_error": 0.019600000000000003
       },
       {
        "ticker": "J1_09",
@@ -336,7 +441,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.05,
-       "forecast": 0.098
+       "forecast": 0.098,
+       "outcome": 0.02,
+       "model_error": 0.006084,
+       "reference_error": 0.0009000000000000002
       },
       {
        "ticker": "J1_10",
@@ -345,7 +453,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.3,
-       "forecast": 0.251
+       "forecast": 0.251,
+       "outcome": 0.12,
+       "model_error": 0.017161000000000003,
+       "reference_error": 0.0324
       },
       {
        "ticker": "J1_11",
@@ -354,7 +465,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.22,
-       "forecast": 0.208
+       "forecast": 0.208,
+       "outcome": 0.23,
+       "model_error": 0.00048400000000000087,
+       "reference_error": 0.00010000000000000018
       },
       {
        "ticker": "J1_12",
@@ -363,7 +477,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.03,
-       "forecast": 0.037
+       "forecast": 0.037,
+       "outcome": 0.06,
+       "model_error": 0.000529,
+       "reference_error": 0.0009
       },
       {
        "ticker": "J1_13",
@@ -372,7 +489,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.1,
-       "forecast": 0.102
+       "forecast": 0.102,
+       "outcome": 0.06,
+       "model_error": 0.0017639999999999997,
+       "reference_error": 0.0016000000000000007
       },
       {
        "ticker": "J1_14",
@@ -381,7 +501,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.19,
-       "forecast": 0.17
+       "forecast": 0.17,
+       "outcome": 0.14,
+       "model_error": 0.0009,
+       "reference_error": 0.0024999999999999988
       },
       {
        "ticker": "J1_15",
@@ -390,7 +513,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.11,
-       "forecast": 0.108
+       "forecast": 0.108,
+       "outcome": 0.09,
+       "model_error": 0.00032400000000000007,
+       "reference_error": 0.0004000000000000002
       },
       {
        "ticker": "J1_16",
@@ -399,7 +525,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.07,
-       "forecast": 0.083
+       "forecast": 0.083,
+       "outcome": 0.02,
+       "model_error": 0.003969,
+       "reference_error": 0.0025000000000000005
       },
       {
        "ticker": "J1_17",
@@ -408,7 +537,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.17,
-       "forecast": 0.126
+       "forecast": 0.126,
+       "outcome": 0.09,
+       "model_error": 0.0012960000000000003,
+       "reference_error": 0.006400000000000003
       },
       {
        "ticker": "J1_18",
@@ -417,7 +549,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.23,
-       "forecast": 0.223
+       "forecast": 0.223,
+       "outcome": 0.23,
+       "model_error": 4.9000000000000087e-05,
+       "reference_error": 0.0
       },
       {
        "ticker": "J1_19",
@@ -426,7 +561,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.02,
-       "forecast": 0.026
+       "forecast": 0.026,
+       "outcome": -0.0,
+       "model_error": 0.000676,
+       "reference_error": 0.0004
       },
       {
        "ticker": "J1_20",
@@ -435,7 +573,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.06,
-       "forecast": -0.055
+       "forecast": -0.055,
+       "outcome": -0.06,
+       "model_error": 2.4999999999999974e-05,
+       "reference_error": 0.0
       },
       {
        "ticker": "J1_21",
@@ -444,7 +585,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.19,
-       "forecast": 0.147
+       "forecast": 0.147,
+       "outcome": 0.09,
+       "model_error": 0.0032489999999999993,
+       "reference_error": 0.010000000000000002
       },
       {
        "ticker": "J1_22",
@@ -453,7 +597,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": -0.11,
-       "forecast": -0.064
+       "forecast": -0.064,
+       "outcome": -0.04,
+       "model_error": 0.000576,
+       "reference_error": 0.004900000000000001
       },
       {
        "ticker": "J1_23",
@@ -462,7 +609,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.13,
-       "forecast": 0.132
+       "forecast": 0.132,
+       "outcome": 0.11,
+       "model_error": 0.00048400000000000027,
+       "reference_error": 0.0004000000000000002
       },
       {
        "ticker": "J1_24",
@@ -471,7 +621,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.14,
-       "forecast": 0.098
+       "forecast": 0.098,
+       "outcome": 0.01,
+       "model_error": 0.007744000000000002,
+       "reference_error": 0.016900000000000002
       },
       {
        "ticker": "J1_25",
@@ -480,7 +633,10 @@
        "kind": "jeonse",
        "result_public": "2026-12-17T05:00:00Z",
        "reference": 0.01,
-       "forecast": 0.036
+       "forecast": 0.036,
+       "outcome": -0.13,
+       "model_error": 0.027556000000000004,
+       "reference_error": 0.019600000000000003
       },
       {
        "ticker": "S4_00",
@@ -2124,9 +2280,24 @@
     }
    ],
    "score": {
-    "weeks": 0,
+    "weeks": 1,
     "contracts": 0,
-    "by_kind": []
+    "by_kind": [
+     {
+      "kind": "sale",
+      "weeks": 1,
+      "forecasts": 26,
+      "model_error": 0.003825269230769232,
+      "reference_error": 0.003676923076923078
+     },
+     {
+      "kind": "jeonse",
+      "weeks": 1,
+      "forecasts": 26,
+      "model_error": 0.003861961538461539,
+      "reference_error": 0.004961538461538462
+     }
+    ]
    }
   },
   {
