@@ -1,0 +1,904 @@
+{
+ "task": "tv",
+ "label": "2026-12-20",
+ "period": {
+  "from": "2026-12-14",
+  "to": "2026-12-20"
+ },
+ "decision_time": "2026-12-16T04:00:00Z",
+ "decision_time_meaning": "nothing published after this moment was available when the forecast was made",
+ "forecast_written": "2026-12-17T08:24:41Z",
+ "file_written": "2026-12-17T08:24:51Z",
+ "target": "The number of views of each listed title in the week 2026-12-14 (Monday) to 2026-12-20 (Sunday) in Netflix's published global weekly top-ten lists (netflix.com/tudum/top10: Films English, Films Non-English, TV English, TV Non-English; views = hours viewed divided by runtime). Titles listed: the 40 titles on the four lists of the week before (\"last\" is that week's views). Titles that will be new on the lists are not forecast. Real number of a title: its published views if it is on its list this week; if it has left the list, the views of the 10th place of its list this week (Netflix publishes no number below the 10th place). Forecast numbers below that 10th-place value are raised to it before scoring. \"forecast\" and \"reference\" each give five numbers: the levels below which the real number is expected to fall with probability 0.05, 0.25, 0.5, 0.75, 0.95. Reference (a fixed simple rule, shown for comparison): last period's number times the pooled ratios (next period / this period) of the past 52 periods. Error of the five numbers q against the real number y, on log10 of both: the mean over the five levels p of (y - q) x p if y >= q, else (q - y) x (1 - p) (pinball loss); lower is better",
+ "levels": [
+  0.05,
+  0.25,
+  0.5,
+  0.75,
+  0.95
+ ],
+ "forecasts": [
+  {
+   "ticker": "F01",
+   "id": "Films (English) | Bad Day",
+   "contract": "Bad Day",
+   "kind": "Films (English)",
+   "last": 23500000,
+   "result_public": "2026-12-22",
+   "reference": [
+    8392857,
+    13917476,
+    18193548,
+    22940476,
+    36229167
+   ],
+   "forecast": [
+    16700000,
+    22800000,
+    28300000,
+    34900000,
+    45200000
+   ]
+  },
+  {
+   "ticker": "F02",
+   "id": "Films (English) | Dr. Seuss' The Grinch",
+   "contract": "Dr. Seuss' The Grinch",
+   "kind": "Films (English)",
+   "last": 17200000,
+   "result_public": "2026-12-22",
+   "reference": [
+    6142857,
+    10186408,
+    13316129,
+    16790476,
+    26516667
+   ],
+   "forecast": [
+    11800000,
+    14800000,
+    17500000,
+    20400000,
+    24900000
+   ]
+  },
+  {
+   "ticker": "F03",
+   "id": "Films (English) | In a Holidaze",
+   "contract": "In a Holidaze",
+   "kind": "Films (English)",
+   "last": 11500000,
+   "result_public": "2026-12-22",
+   "reference": [
+    4107143,
+    6810680,
+    8903226,
+    11226190,
+    17729167
+   ],
+   "forecast": [
+    2910000,
+    4020000,
+    5130000,
+    6480000,
+    8660000
+   ]
+  },
+  {
+   "ticker": "F04",
+   "id": "Films (English) | Steps",
+   "contract": "Steps",
+   "kind": "Films (English)",
+   "last": 5700000,
+   "result_public": "2026-12-22",
+   "reference": [
+    2035714,
+    3375728,
+    4412903,
+    5564286,
+    8787500
+   ],
+   "forecast": [
+    2650000,
+    3480000,
+    4230000,
+    5080000,
+    6330000
+   ]
+  },
+  {
+   "ticker": "F05",
+   "id": "Films (English) | Nobody",
+   "contract": "Nobody",
+   "kind": "Films (English)",
+   "last": 5500000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1964286,
+    3257282,
+    4258065,
+    5369048,
+    8479167
+   ],
+   "forecast": [
+    1490000,
+    2220000,
+    3060000,
+    4090000,
+    5980000
+   ]
+  },
+  {
+   "ticker": "F06",
+   "id": "Films (English) | Gifted",
+   "contract": "Gifted",
+   "kind": "Films (English)",
+   "last": 5000000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1785714,
+    2961165,
+    3870968,
+    4880952,
+    7708333
+   ],
+   "forecast": [
+    1420000,
+    2110000,
+    2940000,
+    3990000,
+    5860000
+   ]
+  },
+  {
+   "ticker": "F07",
+   "id": "Films (English) | Guarding Stars",
+   "contract": "Guarding Stars",
+   "kind": "Films (English)",
+   "last": 4200000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1500000,
+    2487379,
+    3251613,
+    4100000,
+    6475000
+   ],
+   "forecast": [
+    2140000,
+    2740000,
+    3310000,
+    3970000,
+    4980000
+   ]
+  },
+  {
+   "ticker": "F08",
+   "id": "Films (English) | Shrek",
+   "contract": "Shrek",
+   "kind": "Films (English)",
+   "last": 3700000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1321429,
+    2191262,
+    2864516,
+    3611905,
+    5704167
+   ],
+   "forecast": [
+    1750000,
+    2320000,
+    2860000,
+    3490000,
+    4330000
+   ]
+  },
+  {
+   "ticker": "F09",
+   "id": "Films (English) | The Peanuts Movie",
+   "contract": "The Peanuts Movie",
+   "kind": "Films (English)",
+   "last": 3600000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1285714,
+    2132039,
+    2787097,
+    3514286,
+    5550000
+   ],
+   "forecast": [
+    1390000,
+    2030000,
+    2670000,
+    3470000,
+    4890000
+   ]
+  },
+  {
+   "ticker": "F10",
+   "id": "Films (English) | The Super Mario Galaxy Movie",
+   "contract": "The Super Mario Galaxy Movie",
+   "kind": "Films (English)",
+   "last": 3600000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1285714,
+    2132039,
+    2787097,
+    3514286,
+    5550000
+   ],
+   "forecast": [
+    1680000,
+    2190000,
+    2650000,
+    3150000,
+    3890000
+   ]
+  },
+  {
+   "ticker": "F11",
+   "id": "Films (Non-English) | Proxies",
+   "contract": "Proxies",
+   "kind": "Films (Non-English)",
+   "last": 9200000,
+   "result_public": "2026-12-22",
+   "reference": [
+    2849558,
+    4835897,
+    6992000,
+    9450909,
+    14800000
+   ],
+   "forecast": [
+    6140000,
+    9270000,
+    12400000,
+    15900000,
+    21700000
+   ]
+  },
+  {
+   "ticker": "F12",
+   "id": "Films (Non-English) | Scene",
+   "contract": "Scene",
+   "kind": "Films (Non-English)",
+   "last": 5100000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1579646,
+    2680769,
+    3876000,
+    5239091,
+    8204348
+   ],
+   "forecast": [
+    980000,
+    1430000,
+    1880000,
+    2460000,
+    3410000
+   ]
+  },
+  {
+   "ticker": "F13",
+   "id": "Films (Non-English) | Permafrost",
+   "contract": "Permafrost",
+   "kind": "Films (Non-English)",
+   "last": 3000000,
+   "result_public": "2026-12-22",
+   "reference": [
+    929204,
+    1576923,
+    2280000,
+    3081818,
+    4826087
+   ],
+   "forecast": [
+    1460000,
+    2140000,
+    2910000,
+    3860000,
+    5480000
+   ]
+  },
+  {
+   "ticker": "F14",
+   "id": "Films (Non-English) | The Hunchback, Soul of Paris",
+   "contract": "The Hunchback, Soul of Paris",
+   "kind": "Films (Non-English)",
+   "last": 2700000,
+   "result_public": "2026-12-22",
+   "reference": [
+    836283,
+    1419231,
+    2052000,
+    2773636,
+    4343478
+   ],
+   "forecast": [
+    870000,
+    1190000,
+    1530000,
+    1950000,
+    2600000
+   ]
+  },
+  {
+   "ticker": "F15",
+   "id": "Films (Non-English) | Secrets",
+   "contract": "Secrets",
+   "kind": "Films (Non-English)",
+   "last": 2600000,
+   "result_public": "2026-12-22",
+   "reference": [
+    805310,
+    1366667,
+    1976000,
+    2670909,
+    4182609
+   ],
+   "forecast": [
+    570000,
+    810000,
+    1060000,
+    1400000,
+    1980000
+   ]
+  },
+  {
+   "ticker": "F16",
+   "id": "Films (Non-English) | Hope",
+   "contract": "Hope",
+   "kind": "Films (Non-English)",
+   "last": 2100000,
+   "result_public": "2026-12-22",
+   "reference": [
+    650442,
+    1103846,
+    1596000,
+    2157273,
+    3378261
+   ],
+   "forecast": [
+    680000,
+    1150000,
+    1830000,
+    2640000,
+    4130000
+   ]
+  },
+  {
+   "ticker": "F17",
+   "id": "Films (Non-English) | The Christmas Switch",
+   "contract": "The Christmas Switch",
+   "kind": "Films (Non-English)",
+   "last": 2000000,
+   "result_public": "2026-12-22",
+   "reference": [
+    619469,
+    1051282,
+    1520000,
+    2054545,
+    3217391
+   ],
+   "forecast": [
+    1060000,
+    1370000,
+    1650000,
+    1990000,
+    2530000
+   ]
+  },
+  {
+   "ticker": "F18",
+   "id": "Films (Non-English) | Prahaar - The Nikam Story",
+   "contract": "Prahaar - The Nikam Story",
+   "kind": "Films (Non-English)",
+   "last": 1800000,
+   "result_public": "2026-12-22",
+   "reference": [
+    557522,
+    946154,
+    1368000,
+    1849091,
+    2895652
+   ],
+   "forecast": [
+    680000,
+    1170000,
+    1690000,
+    2320000,
+    3410000
+   ]
+  },
+  {
+   "ticker": "F19",
+   "id": "Films (Non-English) | John Doe",
+   "contract": "John Doe",
+   "kind": "Films (Non-English)",
+   "last": 1500000,
+   "result_public": "2026-12-22",
+   "reference": [
+    464602,
+    788462,
+    1140000,
+    1540909,
+    2413043
+   ],
+   "forecast": [
+    450000,
+    820000,
+    1240000,
+    1820000,
+    2840000
+   ]
+  },
+  {
+   "ticker": "F20",
+   "id": "Films (Non-English) | Drishyam: The Conclusion",
+   "contract": "Drishyam: The Conclusion",
+   "kind": "Films (Non-English)",
+   "last": 1500000,
+   "result_public": "2026-12-22",
+   "reference": [
+    464602,
+    788462,
+    1140000,
+    1540909,
+    2413043
+   ],
+   "forecast": [
+    530000,
+    730000,
+    940000,
+    1190000,
+    1580000
+   ]
+  },
+  {
+   "ticker": "F21",
+   "id": "TV (English) | Trinity: Season 1",
+   "contract": "Trinity: Season 1",
+   "kind": "TV (English)",
+   "last": 8500000,
+   "result_public": "2026-12-22",
+   "reference": [
+    3341379,
+    5100000,
+    6375000,
+    8500000,
+    12559701
+   ],
+   "forecast": [
+    2590000,
+    3430000,
+    4180000,
+    5080000,
+    6460000
+   ]
+  },
+  {
+   "ticker": "F22",
+   "id": "TV (English) | Pride and Prejudice: Limited Series",
+   "contract": "Pride and Prejudice: Limited Series",
+   "kind": "TV (English)",
+   "last": 8100000,
+   "result_public": "2026-12-22",
+   "reference": [
+    3184138,
+    4860000,
+    6075000,
+    8100000,
+    11968657
+   ],
+   "forecast": [
+    2830000,
+    3650000,
+    4420000,
+    5320000,
+    6710000
+   ]
+  },
+  {
+   "ticker": "F23",
+   "id": "TV (English) | The Murder of JonBenét Ramsey: Limited Series",
+   "contract": "The Murder of JonBenét Ramsey: Limited Series",
+   "kind": "TV (English)",
+   "last": 7900000,
+   "result_public": "2026-12-22",
+   "reference": [
+    3105517,
+    4740000,
+    5925000,
+    7900000,
+    11673134
+   ],
+   "forecast": [
+    6620000,
+    8640000,
+    10700000,
+    13200000,
+    17500000
+   ]
+  },
+  {
+   "ticker": "F24",
+   "id": "TV (English) | The Hunting Wives: Season 2",
+   "contract": "The Hunting Wives: Season 2",
+   "kind": "TV (English)",
+   "last": 3900000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1533103,
+    2340000,
+    2925000,
+    3900000,
+    5762687
+   ],
+   "forecast": [
+    1720000,
+    2160000,
+    2590000,
+    3070000,
+    3780000
+   ]
+  },
+  {
+   "ticker": "F25",
+   "id": "TV (English) | Selling Sunset: Season 10",
+   "contract": "Selling Sunset: Season 10",
+   "kind": "TV (English)",
+   "last": 3500000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1375862,
+    2100000,
+    2625000,
+    3500000,
+    5171642
+   ],
+   "forecast": [
+    1080000,
+    1510000,
+    1920000,
+    2430000,
+    3200000
+   ]
+  },
+  {
+   "ticker": "F26",
+   "id": "TV (English) | Gabby’s Dollhouse: Makers and Bakers Holiday: Season 1",
+   "contract": "Gabby’s Dollhouse: Makers and Bakers Holiday: Season 1",
+   "kind": "TV (English)",
+   "last": 3100000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1218621,
+    1860000,
+    2325000,
+    3100000,
+    4580597
+   ],
+   "forecast": [
+    1320000,
+    1890000,
+    2480000,
+    3180000,
+    4350000
+   ]
+  },
+  {
+   "ticker": "F27",
+   "id": "TV (English) | The Hunting Wives: Season 1",
+   "contract": "The Hunting Wives: Season 1",
+   "kind": "TV (English)",
+   "last": 3100000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1218621,
+    1860000,
+    2325000,
+    3100000,
+    4580597
+   ],
+   "forecast": [
+    1340000,
+    1720000,
+    2080000,
+    2490000,
+    3090000
+   ]
+  },
+  {
+   "ticker": "F28",
+   "id": "TV (English) | The Body: Season 1",
+   "contract": "The Body: Season 1",
+   "kind": "TV (English)",
+   "last": 2900000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1140000,
+    1740000,
+    2175000,
+    2900000,
+    4285075
+   ],
+   "forecast": [
+    1440000,
+    1840000,
+    2180000,
+    2570000,
+    3160000
+   ]
+  },
+  {
+   "ticker": "F29",
+   "id": "TV (English) | Raw: December 7, 2026",
+   "contract": "Raw: December 7, 2026",
+   "kind": "TV (English)",
+   "last": 2300000,
+   "result_public": "2026-12-22",
+   "reference": [
+    904138,
+    1380000,
+    1725000,
+    2300000,
+    3398507
+   ],
+   "forecast": [
+    100000,
+    200000,
+    300000,
+    440000,
+    650000
+   ]
+  },
+  {
+   "ticker": "F30",
+   "id": "TV (English) | From: Season 1",
+   "contract": "From: Season 1",
+   "kind": "TV (English)",
+   "last": 2200000,
+   "result_public": "2026-12-22",
+   "reference": [
+    864828,
+    1320000,
+    1650000,
+    2200000,
+    3250746
+   ],
+   "forecast": [
+    1040000,
+    1350000,
+    1630000,
+    1950000,
+    2430000
+   ]
+  },
+  {
+   "ticker": "F31",
+   "id": "TV (Non-English) | Grifters: Season 1",
+   "contract": "Grifters: Season 1",
+   "kind": "TV (Non-English)",
+   "last": 6000000,
+   "result_public": "2026-12-22",
+   "reference": [
+    2368421,
+    3600000,
+    4758621,
+    6000000,
+    12461538
+   ],
+   "forecast": [
+    2940000,
+    4370000,
+    5820000,
+    7570000,
+    10600000
+   ]
+  },
+  {
+   "ticker": "F32",
+   "id": "TV (Non-English) | The December Breeze: Season 1",
+   "contract": "The December Breeze: Season 1",
+   "kind": "TV (Non-English)",
+   "last": 3000000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1184211,
+    1800000,
+    2379310,
+    3000000,
+    6230769
+   ],
+   "forecast": [
+    940000,
+    1370000,
+    1820000,
+    2390000,
+    3310000
+   ]
+  },
+  {
+   "ticker": "F33",
+   "id": "TV (Non-English) | The Riot: Season 1",
+   "contract": "The Riot: Season 1",
+   "kind": "TV (Non-English)",
+   "last": 2900000,
+   "result_public": "2026-12-22",
+   "reference": [
+    1144737,
+    1740000,
+    2300000,
+    2900000,
+    6023077
+   ],
+   "forecast": [
+    1310000,
+    1980000,
+    2680000,
+    3560000,
+    4990000
+   ]
+  },
+  {
+   "ticker": "F34",
+   "id": "TV (Non-English) | Gift: Limited Series",
+   "contract": "Gift: Limited Series",
+   "kind": "TV (Non-English)",
+   "last": 2000000,
+   "result_public": "2026-12-22",
+   "reference": [
+    789474,
+    1200000,
+    1586207,
+    2000000,
+    4153846
+   ],
+   "forecast": [
+    1290000,
+    1650000,
+    1970000,
+    2330000,
+    2910000
+   ]
+  },
+  {
+   "ticker": "F35",
+   "id": "TV (Non-English) | O Saathi Re: The Shape of Desire: Season 1",
+   "contract": "O Saathi Re: The Shape of Desire: Season 1",
+   "kind": "TV (Non-English)",
+   "last": 2000000,
+   "result_public": "2026-12-22",
+   "reference": [
+    789474,
+    1200000,
+    1586207,
+    2000000,
+    4153846
+   ],
+   "forecast": [
+    580000,
+    850000,
+    1140000,
+    1490000,
+    2040000
+   ]
+  },
+  {
+   "ticker": "F36",
+   "id": "TV (Non-English) | Tantara: Limited Series",
+   "contract": "Tantara: Limited Series",
+   "kind": "TV (Non-English)",
+   "last": 1900000,
+   "result_public": "2026-12-22",
+   "reference": [
+    750000,
+    1140000,
+    1506897,
+    1900000,
+    3946154
+   ],
+   "forecast": [
+    1520000,
+    2160000,
+    2880000,
+    3820000,
+    5380000
+   ]
+  },
+  {
+   "ticker": "F37",
+   "id": "TV (Non-English) | HONEY TRAP: Season 1",
+   "contract": "HONEY TRAP: Season 1",
+   "kind": "TV (Non-English)",
+   "last": 1700000,
+   "result_public": "2026-12-22",
+   "reference": [
+    671053,
+    1020000,
+    1348276,
+    1700000,
+    3530769
+   ],
+   "forecast": [
+    590000,
+    880000,
+    1190000,
+    1530000,
+    1980000
+   ]
+  },
+  {
+   "ticker": "F38",
+   "id": "TV (Non-English) | Alicia's Law: Season 1",
+   "contract": "Alicia's Law: Season 1",
+   "kind": "TV (Non-English)",
+   "last": 1400000,
+   "result_public": "2026-12-22",
+   "reference": [
+    552632,
+    840000,
+    1110345,
+    1400000,
+    2907692
+   ],
+   "forecast": [
+    700000,
+    940000,
+    1170000,
+    1450000,
+    1860000
+   ]
+  },
+  {
+   "ticker": "F39",
+   "id": "TV (Non-English) | Fool Night: Season 1",
+   "contract": "Fool Night: Season 1",
+   "kind": "TV (Non-English)",
+   "last": 1400000,
+   "result_public": "2026-12-22",
+   "reference": [
+    552632,
+    840000,
+    1110345,
+    1400000,
+    2907692
+   ],
+   "forecast": [
+    530000,
+    730000,
+    940000,
+    1170000,
+    1540000
+   ]
+  },
+  {
+   "ticker": "F40",
+   "id": "TV (Non-English) | Toos: The Van der Valk Kidnapping: Limited Series",
+   "contract": "Toos: The Van der Valk Kidnapping: Limited Series",
+   "kind": "TV (Non-English)",
+   "last": 1300000,
+   "result_public": "2026-12-22",
+   "reference": [
+    513158,
+    780000,
+    1031034,
+    1300000,
+    2700000
+   ],
+   "forecast": [
+    450000,
+    620000,
+    810000,
+    1030000,
+    1360000
+   ]
+  }
+ ],
+ "lines": 40,
+ "lines_filled_with_the_reference": 0
+}
