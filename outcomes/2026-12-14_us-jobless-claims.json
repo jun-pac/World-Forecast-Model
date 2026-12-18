@@ -1,0 +1,73 @@
+{
+ "prediction_file": "2026-12-14_us-jobless-claims.json",
+ "prediction_sha256": "c61a62dd8c38a79565c1c391d6909c363937433075d5fcdfac08497480981c2b",
+ "written": "2026-12-18T09:05:33Z",
+ "results": [
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-170000",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-175000",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-180000",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-185000",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-190000",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-195000",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-200000",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-205000",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-210000",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-215000",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC17-220000",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  }
+ ]
+}

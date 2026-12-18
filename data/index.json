@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T16:41:01Z",
+ "built": "2026-12-18T09:07:07Z",
  "markets": [
   {
    "task": "housing",
@@ -4728,7 +4728,11 @@
        "market_bid": 0.89,
        "market_ask": 0.99,
        "market_mid": 0.94,
-       "forecast": 0.94
+       "forecast": 0.94,
+       "outcome": 1,
+       "model_error": 0.0036000000000000064,
+       "market_error": 0.0036000000000000064,
+       "profit": null
       },
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC17-175000",
@@ -4736,7 +4740,11 @@
        "market_bid": 0.88,
        "market_ask": 0.98,
        "market_mid": 0.93,
-       "forecast": 0.87
+       "forecast": 0.87,
+       "outcome": 1,
+       "model_error": 0.016900000000000002,
+       "market_error": 0.004899999999999993,
+       "profit": -0.12
       },
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC17-180000",
@@ -4744,7 +4752,11 @@
        "market_bid": 0.82,
        "market_ask": 0.87,
        "market_mid": 0.845,
-       "forecast": 0.75
+       "forecast": 0.75,
+       "outcome": 1,
+       "model_error": 0.0625,
+       "market_error": 0.024025000000000008,
+       "profit": -0.18000000000000005
       },
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC17-185000",
@@ -4752,7 +4764,11 @@
        "market_bid": 0.71,
        "market_ask": 0.78,
        "market_mid": 0.745,
-       "forecast": 0.56
+       "forecast": 0.56,
+       "outcome": 0,
+       "model_error": 0.31360000000000005,
+       "market_error": 0.555025,
+       "profit": 0.71
       },
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC17-190000",
@@ -4760,7 +4776,11 @@
        "market_bid": 0.53,
        "market_ask": 0.6,
        "market_mid": 0.565,
-       "forecast": 0.35
+       "forecast": 0.35,
+       "outcome": 0,
+       "model_error": 0.12249999999999998,
+       "market_error": 0.3192249999999999,
+       "profit": 0.53
       },
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC17-195000",
@@ -4768,7 +4788,11 @@
        "market_bid": 0.29,
        "market_ask": 0.38,
        "market_mid": 0.335,
-       "forecast": 0.18
+       "forecast": 0.18,
+       "outcome": 0,
+       "model_error": 0.0324,
+       "market_error": 0.11222500000000002,
+       "profit": 0.29
       },
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC17-200000",
@@ -4776,7 +4800,11 @@
        "market_bid": 0.16,
        "market_ask": 0.18,
        "market_mid": 0.17,
-       "forecast": 0.08
+       "forecast": 0.08,
+       "outcome": 0,
+       "model_error": 0.0064,
+       "market_error": 0.028900000000000006,
+       "profit": 0.16
       },
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC17-205000",
@@ -4784,7 +4812,11 @@
        "market_bid": 0.06,
        "market_ask": 0.08,
        "market_mid": 0.07,
-       "forecast": 0.033
+       "forecast": 0.033,
+       "outcome": 0,
+       "model_error": 0.0010890000000000001,
+       "market_error": 0.004900000000000001,
+       "profit": 0.06
       },
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC17-210000",
@@ -4792,7 +4824,11 @@
        "market_bid": 0.01,
        "market_ask": 0.06,
        "market_mid": 0.035,
-       "forecast": 0.013999999999999999
+       "forecast": 0.013999999999999999,
+       "outcome": 0,
+       "model_error": 0.00019599999999999997,
+       "market_error": 0.0012250000000000002,
+       "profit": null
       },
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC17-215000",
@@ -4800,7 +4836,11 @@
        "market_bid": 0.01,
        "market_ask": 0.04,
        "market_mid": 0.025,
-       "forecast": 0.006
+       "forecast": 0.006,
+       "outcome": 0,
+       "model_error": 3.6e-05,
+       "market_error": 0.0006250000000000001,
+       "profit": 0.01
       },
       {
        "ticker": "KXJOBLESSCLAIMS-26DEC17-220000",
@@ -4808,20 +4848,24 @@
        "market_bid": 0.0,
        "market_ask": 0.04,
        "market_mid": 0.02,
-       "forecast": 0.003
+       "forecast": 0.003,
+       "outcome": 0,
+       "model_error": 9e-06,
+       "market_error": 0.0004,
+       "profit": null
       }
      ]
     }
    ],
    "score": {
-    "weeks": 0,
-    "contracts": 0,
-    "model_error": null,
-    "market_error": null,
-    "trades": 0,
-    "won": 0,
-    "lost": 0,
-    "profit": 0
+    "weeks": 1,
+    "contracts": 11,
+    "model_error": 0.05083909090909091,
+    "market_error": 0.09591363636363635,
+    "trades": 8,
+    "won": 6,
+    "lost": 2,
+    "profit": 1.46
    }
   },
   {
