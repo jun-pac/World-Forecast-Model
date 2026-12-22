@@ -1,0 +1,83 @@
+{
+ "prediction_file": "2026-12-17_us-box-office.json",
+ "prediction_sha256": "ae6bec89126f6071e3f58bbe8f2dc5e1f6ad81620ed4b20193becfddd0b00d25",
+ "written": "2026-12-22T04:40:16Z",
+ "results": [
+  {
+   "ticker": "F01",
+   "outcome": 3301544
+  },
+  {
+   "ticker": "F02",
+   "outcome": 6257681
+  },
+  {
+   "ticker": "F03",
+   "outcome": 2702185
+  },
+  {
+   "ticker": "F04",
+   "outcome": 1792568
+  },
+  {
+   "ticker": "F05",
+   "outcome": 1475086
+  },
+  {
+   "ticker": "F06",
+   "outcome": 761185
+  },
+  {
+   "ticker": "F08",
+   "outcome": 10020
+  },
+  {
+   "ticker": "F09",
+   "outcome": 395104
+  },
+  {
+   "ticker": "F10",
+   "outcome": 72888
+  },
+  {
+   "ticker": "F11",
+   "outcome": 28966
+  },
+  {
+   "ticker": "F12",
+   "outcome": 217824
+  },
+  {
+   "ticker": "F13",
+   "outcome": 175733
+  },
+  {
+   "ticker": "F14",
+   "outcome": 236165
+  },
+  {
+   "ticker": "F15",
+   "outcome": 318377
+  },
+  {
+   "ticker": "F17",
+   "outcome": 258309
+  },
+  {
+   "ticker": "F18",
+   "outcome": 10724
+  },
+  {
+   "ticker": "F19",
+   "outcome": 265912
+  },
+  {
+   "ticker": "F22",
+   "outcome": 78001145
+  },
+  {
+   "ticker": "F28",
+   "outcome": 365317242
+  }
+ ]
+}
