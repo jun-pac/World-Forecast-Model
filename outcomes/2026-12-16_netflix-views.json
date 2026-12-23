@@ -1,0 +1,247 @@
+{
+ "prediction_file": "2026-12-16_netflix-views.json",
+ "prediction_sha256": "d1fe178372b4d99e6fe537ed950895e1a43c83104f69507a570c6a4bb6910b91",
+ "written": "2026-12-23T05:00:15Z",
+ "results": [
+  {
+   "ticker": "F01",
+   "outcome": 24300000.0,
+   "floor": 3800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F02",
+   "outcome": 17500000.0,
+   "floor": 3800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F03",
+   "outcome": 4700000.0,
+   "floor": 3800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F04",
+   "outcome": 4100000.0,
+   "floor": 3800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F05",
+   "outcome": 3800000.0,
+   "floor": 3800000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F06",
+   "outcome": 3900000.0,
+   "floor": 3800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F07",
+   "outcome": 3800000.0,
+   "floor": 3800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F08",
+   "outcome": 3800000.0,
+   "floor": 3800000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F09",
+   "outcome": 3800000.0,
+   "floor": 3800000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F10",
+   "outcome": 3800000.0,
+   "floor": 3800000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F11",
+   "outcome": 22100000.0,
+   "floor": 2000000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F12",
+   "outcome": 2000000.0,
+   "floor": 2000000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F13",
+   "outcome": 4600000.0,
+   "floor": 2000000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F14",
+   "outcome": 2000000.0,
+   "floor": 2000000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F15",
+   "outcome": 2000000.0,
+   "floor": 2000000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F16",
+   "outcome": 2000000.0,
+   "floor": 2000000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F17",
+   "outcome": 2000000.0,
+   "floor": 2000000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F18",
+   "outcome": 2900000.0,
+   "floor": 2000000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F19",
+   "outcome": 2500000.0,
+   "floor": 2000000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F20",
+   "outcome": 2000000.0,
+   "floor": 2000000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F21",
+   "outcome": 3700000.0,
+   "floor": 1800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F22",
+   "outcome": 3400000.0,
+   "floor": 1800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F23",
+   "outcome": 12000000.0,
+   "floor": 1800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F24",
+   "outcome": 2600000.0,
+   "floor": 1800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F25",
+   "outcome": 1800000.0,
+   "floor": 1800000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F26",
+   "outcome": 1800000.0,
+   "floor": 1800000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F27",
+   "outcome": 2100000.0,
+   "floor": 1800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F28",
+   "outcome": 2200000.0,
+   "floor": 1800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F29",
+   "outcome": 1800000.0,
+   "floor": 1800000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F30",
+   "outcome": 3700000.0,
+   "floor": 1800000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F31",
+   "outcome": 7500000.0,
+   "floor": 1100000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F32",
+   "outcome": 1300000.0,
+   "floor": 1100000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F33",
+   "outcome": 1600000.0,
+   "floor": 1100000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F34",
+   "outcome": 1400000.0,
+   "floor": 1100000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F35",
+   "outcome": 1100000.0,
+   "floor": 1100000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F36",
+   "outcome": 3000000.0,
+   "floor": 1100000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F37",
+   "outcome": 1100000.0,
+   "floor": 1100000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F38",
+   "outcome": 1800000.0,
+   "floor": 1100000.0,
+   "on_list": true
+  },
+  {
+   "ticker": "F39",
+   "outcome": 1100000.0,
+   "floor": 1100000.0,
+   "on_list": false
+  },
+  {
+   "ticker": "F40",
+   "outcome": 1100000.0,
+   "floor": 1100000.0,
+   "on_list": false
+  }
+ ]
+}
