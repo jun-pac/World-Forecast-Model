@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T05:00:15Z",
+ "built": "2026-12-24T05:25:34Z",
  "markets": [
   {
    "task": "housing",
@@ -7717,7 +7717,11 @@
        "market_bid": 0.005,
        "market_ask": 0.006,
        "market_mid": 0.0055,
-       "forecast": 0.005
+       "forecast": 0.005,
+       "outcome": 0.0045,
+       "model_error": 2.5000000000000047e-07,
+       "market_error": 1e-06,
+       "profit": null
       },
       {
        "ticker": "KXUSAIRANAGREEMENT-27-27FEB",
@@ -7725,7 +7729,11 @@
        "market_bid": 0.02,
        "market_ask": 0.04,
        "market_mid": 0.03,
-       "forecast": 0.026000000000000002
+       "forecast": 0.026000000000000002,
+       "outcome": 0.025,
+       "model_error": 1.0000000000000019e-06,
+       "market_error": 2.4999999999999974e-05,
+       "profit": null
       },
       {
        "ticker": "KXUSAIRANAGREEMENT-27-27MAR",
@@ -7733,7 +7741,11 @@
        "market_bid": 0.04,
        "market_ask": 0.06,
        "market_mid": 0.05,
-       "forecast": 0.043
+       "forecast": 0.043,
+       "outcome": 0.06,
+       "model_error": 0.00028900000000000003,
+       "market_error": 9.99999999999999e-05,
+       "profit": null
       },
       {
        "ticker": "KXUSAIRANAGREEMENT-27-27JUL",
@@ -7741,7 +7753,11 @@
        "market_bid": 0.06,
        "market_ask": 0.07,
        "market_mid": 0.065,
-       "forecast": 0.066
+       "forecast": 0.066,
+       "outcome": 0.09,
+       "model_error": 0.0005759999999999997,
+       "market_error": 0.0006249999999999997,
+       "profit": null
       },
       {
        "ticker": "KXUSAIRANAGREEMENT-27-27OCT",
@@ -7749,7 +7765,11 @@
        "market_bid": 0.08,
        "market_ask": 0.1,
        "market_mid": 0.09,
-       "forecast": 0.09699999999999999
+       "forecast": 0.09699999999999999,
+       "outcome": 0.135,
+       "model_error": 0.0014440000000000015,
+       "market_error": 0.002025000000000001,
+       "profit": null
       },
       {
        "ticker": "KXUSAIRANAGREEMENT-27-28",
@@ -7757,7 +7777,11 @@
        "market_bid": 0.14,
        "market_ask": 0.15,
        "market_mid": 0.145,
-       "forecast": 0.135
+       "forecast": 0.135,
+       "outcome": 0.18,
+       "model_error": 0.0020249999999999986,
+       "market_error": 0.0012250000000000002,
+       "profit": -0.04999999999999999
       },
       {
        "ticker": "KXUSAIRANAGREEMENT-27-29JAN20",
@@ -7765,20 +7789,93 @@
        "market_bid": 0.27,
        "market_ask": 0.29,
        "market_mid": 0.28,
-       "forecast": 0.27
+       "forecast": 0.27,
+       "outcome": 0.27,
+       "model_error": 0.0,
+       "market_error": 0.00010000000000000018,
+       "profit": null
+      }
+     ]
+    },
+    {
+     "file": "2026-12-24_us-iran-agreement.json",
+     "sha256": "68e7231da00118484884e66bf69be346a21f860984b64a7deb8ed1b8bc729615",
+     "decision_time": "2026-12-24T04:00:00Z",
+     "written": "2026-12-24T05:25:25Z",
+     "target": "For each listed contract of Kalshi (kalshi.com), series KXUSAIRANAGREEMENT: its mid price in dollars (the average of the best bid and the best ask for Yes) at 2026-12-31T04:00:00Z, 7 days after the decision time. market_bid and market_ask are the best bid and best ask for Yes at the decision time; market_mid is their average. Error of a number x against the result y: (x - y)^2",
+     "about": {
+      "subject": "If the United States has agreed to, signed, or accepted a new Iran-US nuclear deal after Issuance and before Jan 1, 2027 (ET), then the market resolves to Yes.",
+      "result": "each contract closes at Friday 2027-01-01 15:00 UTC to Saturday 2029-01-20 15:00 UTC"
+     },
+     "rows": [
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27",
+       "contract": "Before Jan 1, 2027",
+       "market_bid": 0.003,
+       "market_ask": 0.006,
+       "market_mid": 0.0045,
+       "forecast": 0.0015
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-27FEB",
+       "contract": "Before Feb 1, 2027",
+       "market_bid": 0.02,
+       "market_ask": 0.03,
+       "market_mid": 0.025,
+       "forecast": 0.021
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-27MAR",
+       "contract": "Before Mar 1, 2027",
+       "market_bid": 0.05,
+       "market_ask": 0.07,
+       "market_mid": 0.06,
+       "forecast": 0.049
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-27JUL",
+       "contract": "Before Jul 1, 2027",
+       "market_bid": 0.08,
+       "market_ask": 0.1,
+       "market_mid": 0.09,
+       "forecast": 0.091
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-27OCT",
+       "contract": "Before Oct 1, 2027",
+       "market_bid": 0.12,
+       "market_ask": 0.15,
+       "market_mid": 0.135,
+       "forecast": 0.125
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-28",
+       "contract": "Before Jan 1, 2028",
+       "market_bid": 0.17,
+       "market_ask": 0.19,
+       "market_mid": 0.18,
+       "forecast": 0.172
+      },
+      {
+       "ticker": "KXUSAIRANAGREEMENT-27-29JAN20",
+       "contract": "Before Jan 20, 2029",
+       "market_bid": 0.26,
+       "market_ask": 0.28,
+       "market_mid": 0.27,
+       "forecast": 0.266
       }
      ]
     }
    ],
    "score": {
-    "weeks": 0,
-    "contracts": 0,
-    "model_error": null,
-    "market_error": null,
-    "trades": 0,
+    "weeks": 1,
+    "contracts": 7,
+    "model_error": 0.0006193214285714285,
+    "market_error": 0.0005858571428571431,
+    "trades": 1,
     "won": 0,
-    "lost": 0,
-    "profit": 0
+    "lost": 1,
+    "profit": -0.04999999999999999
    }
   },
   {
