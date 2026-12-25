@@ -1,0 +1,112 @@
+{
+ "prediction_file": "2026-12-17_seoul-housing.json",
+ "prediction_sha256": "00753f48b38bd80671cf9b8b64d3561d0cf7c9769daed2a72363a89124168cfe",
+ "written": "2026-12-25T10:41:06Z",
+ "kind": "jeonse",
+ "results": [
+  {
+   "ticker": "J1_00",
+   "outcome": 0.03
+  },
+  {
+   "ticker": "J1_01",
+   "outcome": 0.01
+  },
+  {
+   "ticker": "J1_02",
+   "outcome": 0.09
+  },
+  {
+   "ticker": "J1_03",
+   "outcome": -0.08
+  },
+  {
+   "ticker": "J1_04",
+   "outcome": -0.03
+  },
+  {
+   "ticker": "J1_05",
+   "outcome": -0.03
+  },
+  {
+   "ticker": "J1_06",
+   "outcome": 0.05
+  },
+  {
+   "ticker": "J1_07",
+   "outcome": 0.1
+  },
+  {
+   "ticker": "J1_08",
+   "outcome": 0.1
+  },
+  {
+   "ticker": "J1_09",
+   "outcome": -0.01
+  },
+  {
+   "ticker": "J1_10",
+   "outcome": 0.09
+  },
+  {
+   "ticker": "J1_11",
+   "outcome": 0.13
+  },
+  {
+   "ticker": "J1_12",
+   "outcome": 0.08
+  },
+  {
+   "ticker": "J1_13",
+   "outcome": 0.03
+  },
+  {
+   "ticker": "J1_14",
+   "outcome": 0.09
+  },
+  {
+   "ticker": "J1_15",
+   "outcome": 0.03
+  },
+  {
+   "ticker": "J1_16",
+   "outcome": 0.02
+  },
+  {
+   "ticker": "J1_17",
+   "outcome": 0.04
+  },
+  {
+   "ticker": "J1_18",
+   "outcome": 0.19
+  },
+  {
+   "ticker": "J1_19",
+   "outcome": -0.04
+  },
+  {
+   "ticker": "J1_20",
+   "outcome": -0.17
+  },
+  {
+   "ticker": "J1_21",
+   "outcome": 0.1
+  },
+  {
+   "ticker": "J1_22",
+   "outcome": -0.03
+  },
+  {
+   "ticker": "J1_23",
+   "outcome": 0.32
+  },
+  {
+   "ticker": "J1_24",
+   "outcome": -0.11
+  },
+  {
+   "ticker": "J1_25",
+   "outcome": -0.19
+  }
+ ]
+}
