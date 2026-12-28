@@ -1,0 +1,129 @@
+{
+ "task": "claims",
+ "series": [
+  "KXJOBLESSCLAIMS"
+ ],
+ "decision_time": "2026-12-28T04:00:00Z",
+ "decision_time_meaning": "nothing published after this moment was available when the forecast was made",
+ "forecast_written": "2026-12-28T04:39:09Z",
+ "file_written": "2026-12-28T04:39:28Z",
+ "target": "For each listed contract of Kalshi (kalshi.com), series KXJOBLESSCLAIMS: the probability that it resolves Yes under the rules quoted in its row. The result of a contract is 1 if Kalshi settles it Yes and 0 if No. market_bid and market_ask are the best bid and best ask for Yes at the decision time; market_mid is their average. Error of a number x against the result y: (x - y)^2",
+ "forecasts": [
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-160000",
+   "contract": "At least 160,000",
+   "rules": "If there are at least 160,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.89,
+   "market_ask": 0.99,
+   "market_mid": 0.94,
+   "forecast": 0.97
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-165000",
+   "contract": "At least 165,000",
+   "rules": "If there are at least 165,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.88,
+   "market_ask": 0.98,
+   "market_mid": 0.93,
+   "forecast": 0.92
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-170000",
+   "contract": "At least 170,000",
+   "rules": "If there are at least 170,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.84,
+   "market_ask": 0.94,
+   "market_mid": 0.89,
+   "forecast": 0.83
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-175000",
+   "contract": "At least 175,000",
+   "rules": "If there are at least 175,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.78,
+   "market_ask": 0.88,
+   "market_mid": 0.83,
+   "forecast": 0.68
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-180000",
+   "contract": "At least 180,000",
+   "rules": "If there are at least 180,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.71,
+   "market_ask": 0.76,
+   "market_mid": 0.735,
+   "forecast": 0.48
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-185000",
+   "contract": "At least 185,000",
+   "rules": "If there are at least 185,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.54,
+   "market_ask": 0.56,
+   "market_mid": 0.55,
+   "forecast": 0.29
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-190000",
+   "contract": "At least 190,000",
+   "rules": "If there are at least 190,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.22,
+   "market_ask": 0.55,
+   "market_mid": 0.385,
+   "forecast": 0.15
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-195000",
+   "contract": "At least 195,000",
+   "rules": "If there are at least 195,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.06,
+   "market_ask": 0.12,
+   "market_mid": 0.09,
+   "forecast": 0.068
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-200000",
+   "contract": "At least 200,000",
+   "rules": "If there are at least 200,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.03,
+   "market_ask": 0.04,
+   "market_mid": 0.035,
+   "forecast": 0.028999999999999998
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-205000",
+   "contract": "At least 205,000",
+   "rules": "If there are at least 205,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.01,
+   "market_ask": 0.03,
+   "market_mid": 0.02,
+   "forecast": 0.012
+  },
+  {
+   "ticker": "KXJOBLESSCLAIMS-26DEC31-210000",
+   "contract": "At least 210,000",
+   "rules": "If there are at least 210,000 seasonally adjusted initial jobless claims for the week ending Dec 26, 2026, then the market resolves to Yes.",
+   "closes": "2026-12-31T13:29:00Z",
+   "market_bid": 0.01,
+   "market_ask": 0.02,
+   "market_mid": 0.015,
+   "forecast": 0.005
+  }
+ ],
+ "contracts": 11,
+ "contracts_filled_with_the_market_mid": 0,
+ "previous": {
+  "file": "2026-12-20_us-jobless-claims.json",
+  "sha256": "9038f1218231438250ee2cc41559d5091dd4cc42512c162c5906a46988d093f1"
+ }
+}
