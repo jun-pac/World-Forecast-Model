@@ -1,0 +1,133 @@
+{
+ "prediction_file": "2026-12-22_us-gasoline-price.json",
+ "prediction_sha256": "577e1fa759e8f42d6634ad6522bad887ec4ce49e906e2028b22898f009ff9024",
+ "written": "2026-12-29T06:07:51Z",
+ "results": [
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.1600",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.1800",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.2000",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.2200",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.2400",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.2600",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.2800",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.3000",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.3200",
+   "outcome": 1,
+   "exit_bid": 1,
+   "exit_ask": 1
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.3400",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.3600",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.3800",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.4000",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.4200",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.4400",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.4600",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.4800",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.5000",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.5200",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.5400",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  },
+  {
+   "ticker": "KXAAAGASW-26DEC28-3.5600",
+   "outcome": 0,
+   "exit_bid": 0,
+   "exit_ask": 0
+  }
+ ]
+}
