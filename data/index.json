@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29T06:07:56Z",
+ "built": "2026-12-30T04:25:54Z",
  "markets": [
   {
    "task": "housing",
@@ -8749,7 +8749,7 @@
       "from": "2026-12-21",
       "to": "2026-12-27"
      },
-     "results_known": false,
+     "results_known": true,
      "rows": [
       {
        "ticker": "F01",
@@ -8771,7 +8771,11 @@
         9050000,
         11200000,
         14500000
-       ]
+       ],
+       "outcome": 9600000.0,
+       "on_list": true,
+       "model_error": 0.016473213199415346,
+       "reference_error": 0.08237421095740378
       },
       {
        "ticker": "F02",
@@ -8793,7 +8797,11 @@
         15500000,
         19600000,
         25700000
-       ]
+       ],
+       "outcome": 19900000.0,
+       "on_list": true,
+       "model_error": 0.027470701489511494,
+       "reference_error": 0.02591736586314266
       },
       {
        "ticker": "F03",
@@ -8815,7 +8823,11 @@
         19200000,
         22400000,
         27100000
-       ]
+       ],
+       "outcome": 20700000.0,
+       "on_list": true,
+       "model_error": 0.013161073786345635,
+       "reference_error": 0.05054533325696174
       },
       {
        "ticker": "F04",
@@ -8837,7 +8849,11 @@
         5030000,
         6610000,
         9130000
-       ]
+       ],
+       "outcome": 4900000.0,
+       "on_list": true,
+       "model_error": 0.014357013828492325,
+       "reference_error": 0.02852500358706965
       },
       {
        "ticker": "F05",
@@ -8859,7 +8875,11 @@
         7470000,
         9830000,
         13900000
-       ]
+       ],
+       "outcome": 11000000.0,
+       "on_list": true,
+       "model_error": 0.04391355701121629,
+       "reference_error": 0.15185224570975808
       },
       {
        "ticker": "F06",
@@ -8881,7 +8901,11 @@
         5690000,
         7580000,
         10700000
-       ]
+       ],
+       "outcome": 4200000.0,
+       "on_list": false,
+       "model_error": 0.030378112318863636,
+       "reference_error": 0.005293071881814699
       },
       {
        "ticker": "F07",
@@ -8903,7 +8927,11 @@
         4040000,
         4940000,
         6350000
-       ]
+       ],
+       "outcome": 4200000.0,
+       "on_list": false,
+       "model_error": 0.005319127275228068,
+       "reference_error": 0.004744469280251257
       },
       {
        "ticker": "F08",
@@ -8925,7 +8953,11 @@
         3560000,
         4190000,
         5160000
-       ]
+       ],
+       "outcome": 4200000.0,
+       "on_list": false,
+       "model_error": 0.000894004112293106,
+       "reference_error": 0.001708900653698732
       },
       {
        "ticker": "F09",
@@ -8947,7 +8979,11 @@
         2240000,
         2910000,
         4030000
-       ]
+       ],
+       "outcome": 4200000.0,
+       "on_list": false,
+       "model_error": 0.0,
+       "reference_error": 0.0014917078168798273
       },
       {
        "ticker": "F10",
@@ -8969,7 +9005,11 @@
         3540000,
         4250000,
         5390000
-       ]
+       ],
+       "outcome": 4200000.0,
+       "on_list": false,
+       "model_error": 0.0013403767305089176,
+       "reference_error": 0.001378897905793305
       },
       {
        "ticker": "F11",
@@ -8991,7 +9031,11 @@
         8020000,
         10300000,
         13800000
-       ]
+       ],
+       "outcome": 12600000.0,
+       "on_list": true,
+       "model_error": 0.05299381452073874,
+       "reference_error": 0.034685111444002895
       },
       {
        "ticker": "F12",
@@ -9013,7 +9057,11 @@
         1860000,
         2470000,
         3490000
-       ]
+       ],
+       "outcome": 2100000.0,
+       "on_list": true,
+       "model_error": 0.005729944248539918,
+       "reference_error": 0.05489763769527742
       },
       {
        "ticker": "F13",
@@ -9035,7 +9083,11 @@
         4340000,
         5720000,
         8050000
-       ]
+       ],
+       "outcome": 3500000.0,
+       "on_list": true,
+       "model_error": 0.02707901138203265,
+       "reference_error": 0.022842409974425337
       },
       {
        "ticker": "F14",
@@ -9057,7 +9109,11 @@
         3280000,
         4170000,
         5660000
-       ]
+       ],
+       "outcome": 3700000.0,
+       "on_list": true,
+       "model_error": 0.020048905982198263,
+       "reference_error": 0.03798176644777551
       },
       {
        "ticker": "F15",
@@ -9079,7 +9135,11 @@
         1080000,
         1420000,
         2020000
-       ]
+       ],
+       "outcome": 2100000.0,
+       "on_list": false,
+       "model_error": 0.0,
+       "reference_error": 0.013655893816744888
       },
       {
        "ticker": "F16",
@@ -9101,7 +9161,11 @@
         2110000,
         2980000,
         4520000
-       ]
+       ],
+       "outcome": 2100000.0,
+       "on_list": false,
+       "model_error": 0.011135355924268774,
+       "reference_error": 0.0085311018859378
       },
       {
        "ticker": "F17",
@@ -9123,7 +9187,11 @@
         1010000,
         1350000,
         1920000
-       ]
+       ],
+       "outcome": 2100000.0,
+       "on_list": false,
+       "model_error": 0.0,
+       "reference_error": 0.0075091024313992194
       },
       {
        "ticker": "F18",
@@ -9145,7 +9213,11 @@
         2570000,
         3510000,
         5110000
-       ]
+       ],
+       "outcome": 2100000.0,
+       "on_list": false,
+       "model_error": 0.023787790000340616,
+       "reference_error": 0.0029658589850317637
       },
       {
        "ticker": "F19",
@@ -9167,7 +9239,11 @@
         1960000,
         2560000,
         3540000
-       ]
+       ],
+       "outcome": 3800000.0,
+       "on_list": true,
+       "model_error": 0.07279009656930091,
+       "reference_error": 0.09263847300532316
       },
       {
        "ticker": "F20",
@@ -9189,7 +9265,11 @@
         1120000,
         1560000,
         2270000
-       ]
+       ],
+       "outcome": 2100000.0,
+       "on_list": false,
+       "model_error": 0.00033806562459203025,
+       "reference_error": 0.0019022988387432723
       },
       {
        "ticker": "F21",
@@ -9211,7 +9291,11 @@
         6590000,
         8140000,
         10500000
-       ]
+       ],
+       "outcome": 4600000.0,
+       "on_list": true,
+       "model_error": 0.04103039923919036,
+       "reference_error": 0.08719633970205434
       },
       {
        "ticker": "F22",
@@ -9233,7 +9317,11 @@
         2380000,
         2840000,
         3550000
-       ]
+       ],
+       "outcome": 2400000.0,
+       "on_list": true,
+       "model_error": 0.011393880271552963,
+       "reference_error": 0.021505483431680114
       },
       {
        "ticker": "F23",
@@ -9255,7 +9343,11 @@
         2990000,
         3760000,
         5100000
-       ]
+       ],
+       "outcome": 3300000.0,
+       "on_list": true,
+       "model_error": 0.018951571375339996,
+       "reference_error": 0.022725404098890442
       },
       {
        "ticker": "F24",
@@ -9277,7 +9369,11 @@
         2260000,
         2730000,
         3460000
-       ]
+       ],
+       "outcome": 1800000.0,
+       "on_list": true,
+       "model_error": 0.02379925577038309,
+       "reference_error": 0.04083138452321109
       },
       {
        "ticker": "F25",
@@ -9299,7 +9395,11 @@
         5460000,
         7060000,
         9850000
-       ]
+       ],
+       "outcome": 6600000.0,
+       "on_list": true,
+       "model_error": 0.024742313609720398,
+       "reference_error": 0.1476612594132497
       },
       {
        "ticker": "F26",
@@ -9321,7 +9421,11 @@
         1840000,
         2180000,
         2720000
-       ]
+       ],
+       "outcome": 1700000.0,
+       "on_list": false,
+       "model_error": 0.010878468601002072,
+       "reference_error": 0.01776038487846597
       },
       {
        "ticker": "F27",
@@ -9343,7 +9447,11 @@
         1650000,
         1930000,
         2350000
-       ]
+       ],
+       "outcome": 1700000.0,
+       "on_list": false,
+       "model_error": 0.004161608790409616,
+       "reference_error": 0.007448773161517964
       },
       {
        "ticker": "F28",
@@ -9365,7 +9473,11 @@
         1520000,
         1800000,
         2240000
-       ]
+       ],
+       "outcome": 1700000.0,
+       "on_list": false,
+       "model_error": 0.0024391701558105095,
+       "reference_error": 0.006236572216213718
       },
       {
        "ticker": "F29",
@@ -9387,7 +9499,11 @@
         1730000,
         2010000,
         2450000
-       ]
+       ],
+       "outcome": 1700000.0,
+       "on_list": true,
+       "model_error": 0.005984246607025404,
+       "reference_error": 0.004965205363131126
       },
       {
        "ticker": "F30",
@@ -9409,7 +9525,11 @@
         290000,
         420000,
         650000
-       ]
+       ],
+       "outcome": 1700000.0,
+       "on_list": false,
+       "model_error": 0.0,
+       "reference_error": 0.0022197587333958
       },
       {
        "ticker": "F31",
@@ -9431,7 +9551,11 @@
         3850000,
         4840000,
         6350000
-       ]
+       ],
+       "outcome": 3600000.0,
+       "on_list": true,
+       "model_error": 0.01757861928431763,
+       "reference_error": 0.059494429099727256
       },
       {
        "ticker": "F32",
@@ -9453,7 +9577,11 @@
         3130000,
         3890000,
         5120000
-       ]
+       ],
+       "outcome": 2500000.0,
+       "on_list": true,
+       "model_error": 0.02413967965927337,
+       "reference_error": 0.02045246095442041
       },
       {
        "ticker": "F33",
@@ -9475,7 +9603,11 @@
         3320000,
         4500000,
         6480000
-       ]
+       ],
+       "outcome": 2900000.0,
+       "on_list": true,
+       "model_error": 0.02539135726864105,
+       "reference_error": 0.047236519739807706
       },
       {
        "ticker": "F34",
@@ -9497,7 +9629,11 @@
         2120000,
         2830000,
         4030000
-       ]
+       ],
+       "outcome": 3500000.0,
+       "on_list": true,
+       "model_error": 0.05936580609615415,
+       "reference_error": 0.08783755672240422
       },
       {
        "ticker": "F35",
@@ -9519,7 +9655,11 @@
         1740000,
         2280000,
         3180000
-       ]
+       ],
+       "outcome": 2100000.0,
+       "on_list": true,
+       "model_error": 0.024976923728074932,
+       "reference_error": 0.04615805322283598
       },
       {
        "ticker": "F36",
@@ -9541,7 +9681,11 @@
         1520000,
         1890000,
         2470000
-       ]
+       ],
+       "outcome": 1500000.0,
+       "on_list": true,
+       "model_error": 0.013952303476204471,
+       "reference_error": 0.018155891728889553
       },
       {
        "ticker": "F37",
@@ -9563,7 +9707,11 @@
         930000,
         1200000,
         1610000
-       ]
+       ],
+       "outcome": 1100000.0,
+       "on_list": false,
+       "model_error": 0.003543759953206235,
+       "reference_error": 0.019143572152617812
       },
       {
        "ticker": "F38",
@@ -9585,7 +9733,11 @@
         1290000,
         1550000,
         1970000
-       ]
+       ],
+       "outcome": 1300000.0,
+       "on_list": true,
+       "model_error": 0.01031305026139581,
+       "reference_error": 0.016306865797444933
       },
       {
        "ticker": "F39",
@@ -9607,7 +9759,11 @@
         940000,
         1180000,
         1550000
-       ]
+       ],
+       "outcome": 1100000.0,
+       "on_list": false,
+       "model_error": 0.00301385623751565,
+       "reference_error": 0.007527244147438198
       },
       {
        "ticker": "F40",
@@ -9629,42 +9785,941 @@
         960000,
         1280000,
         1800000
+       ],
+       "outcome": 1100000.0,
+       "on_list": false,
+       "model_error": 0.005429662423932983,
+       "reference_error": 0.00317420338738595
+      }
+     ]
+    },
+    {
+     "file": "2026-12-30_netflix-views.json",
+     "sha256": "4cdff9d7ea5f410e7c71f61cda35c5485759e70eb6203446ca4e386c72a93716",
+     "decision_time": "2026-12-30T04:00:00Z",
+     "written": "2026-12-30T04:25:53Z",
+     "target": "The number of views of each listed title in the week 2026-12-28 (Monday) to 2027-01-03 (Sunday) in Netflix's published global weekly top-ten lists (netflix.com/tudum/top10: Films English, Films Non-English, TV English, TV Non-English; views = hours viewed divided by runtime). Titles listed: the 40 titles on the four lists of the week before (\"last\" is that week's views). Titles that will be new on the lists are not forecast. Real number of a title: its published views if it is on its list this week; if it has left the list, the views of the 10th place of its list this week (Netflix publishes no number below the 10th place). Forecast numbers below that 10th-place value are raised to it before scoring. \"forecast\" and \"reference\" each give five numbers: the levels below which the real number is expected to fall with probability 0.05, 0.25, 0.5, 0.75, 0.95. Reference (a fixed simple rule, shown for comparison): last period's number times the pooled ratios (next period / this period) of the past 52 periods. Error of the five numbers q against the real number y, on log10 of both: the mean over the five levels p of (y - q) x p if y >= q, else (q - y) x (1 - p) (pinball loss); lower is better",
+     "label": "2027-01-03",
+     "period": {
+      "from": "2026-12-28",
+      "to": "2027-01-03"
+     },
+     "results_known": false,
+     "rows": [
+      {
+       "ticker": "F01",
+       "contract": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+       "kind": "Films (English)",
+       "last": 20900000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        7464286,
+        12451064,
+        16255556,
+        20900000,
+        32153846
+       ],
+       "forecast": [
+        9700000,
+        13500000,
+        16800000,
+        20500000,
+        26400000
+       ]
+      },
+      {
+       "ticker": "F02",
+       "contract": "Dr. Seuss' The Grinch",
+       "kind": "Films (English)",
+       "last": 20700000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        7392857,
+        12331915,
+        16100000,
+        20700000,
+        31846154
+       ],
+       "forecast": [
+        3900000,
+        5700000,
+        7500000,
+        9200000,
+        12000000
+       ]
+      },
+      {
+       "ticker": "F03",
+       "contract": "Give Me Some Sugah",
+       "kind": "Films (English)",
+       "last": 19900000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        7107143,
+        11855319,
+        15477778,
+        19900000,
+        30615385
+       ],
+       "forecast": [
+        3500000,
+        5300000,
+        7000000,
+        9100000,
+        12500000
+       ]
+      },
+      {
+       "ticker": "F04",
+       "contract": "Ray Gunn",
+       "kind": "Films (English)",
+       "last": 11000000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        3928571,
+        6553191,
+        8555556,
+        11000000,
+        16923077
+       ],
+       "forecast": [
+        3000000,
+        4400000,
+        5800000,
+        7300000,
+        9800000
+       ]
+      },
+      {
+       "ticker": "F05",
+       "contract": "Bad Day",
+       "kind": "Films (English)",
+       "last": 9600000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        3428571,
+        5719149,
+        7466667,
+        9600000,
+        14769231
+       ],
+       "forecast": [
+        3400000,
+        4600000,
+        5600000,
+        6700000,
+        8200000
+       ]
+      },
+      {
+       "ticker": "F06",
+       "contract": "How the Grinch Stole Christmas",
+       "kind": "Films (English)",
+       "last": 5000000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1785714,
+        2978723,
+        3888889,
+        5000000,
+        7692308
+       ],
+       "forecast": [
+        550000,
+        950000,
+        1500000,
+        2100000,
+        3300000
+       ]
+      },
+      {
+       "ticker": "F07",
+       "contract": "A Deadly Affair: The Pamela Smart Story",
+       "kind": "Films (English)",
+       "last": 4900000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1750000,
+        2919149,
+        3811111,
+        4900000,
+        7538462
+       ],
+       "forecast": [
+        1000000,
+        1500000,
+        2000000,
+        2600000,
+        3700000
+       ]
+      },
+      {
+       "ticker": "F08",
+       "contract": "Superman",
+       "kind": "Films (English)",
+       "last": 4900000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1750000,
+        2919149,
+        3811111,
+        4900000,
+        7538462
+       ],
+       "forecast": [
+        1500000,
+        2500000,
+        3800000,
+        5400000,
+        8500000
+       ]
+      },
+      {
+       "ticker": "F09",
+       "contract": "The Christmas Chronicles",
+       "kind": "Films (English)",
+       "last": 4800000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1714286,
+        2859574,
+        3733333,
+        4800000,
+        7384615
+       ],
+       "forecast": [
+        450000,
+        750000,
+        1150000,
+        1700000,
+        2800000
+       ]
+      },
+      {
+       "ticker": "F10",
+       "contract": "One Last Shot",
+       "kind": "Films (English)",
+       "last": 4200000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1500000,
+        2502128,
+        3266667,
+        4200000,
+        6461538
+       ],
+       "forecast": [
+        1100000,
+        1800000,
+        2500000,
+        3300000,
+        4700000
+       ]
+      },
+      {
+       "ticker": "F11",
+       "contract": "Proxies",
+       "kind": "Films (Non-English)",
+       "last": 12600000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        3902655,
+        6631579,
+        9692308,
+        13104000,
+        20590244
+       ],
+       "forecast": [
+        3500000,
+        5000000,
+        6500000,
+        8000000,
+        10400000
+       ]
+      },
+      {
+       "ticker": "F12",
+       "contract": "Mission: Cross 2",
+       "kind": "Films (Non-English)",
+       "last": 6100000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1889381,
+        3210526,
+        4692308,
+        6344000,
+        9968293
+       ],
+       "forecast": [
+        4900000,
+        7200000,
+        9600000,
+        12200000,
+        16600000
+       ]
+      },
+      {
+       "ticker": "F13",
+       "contract": "Aakasam Lo Oka Tara",
+       "kind": "Films (Non-English)",
+       "last": 4300000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1331858,
+        2263158,
+        3307692,
+        4472000,
+        7026829
+       ],
+       "forecast": [
+        2100000,
+        3200000,
+        4250000,
+        5350000,
+        7400000
+       ]
+      },
+      {
+       "ticker": "F14",
+       "contract": "March of the Jaguars",
+       "kind": "Films (Non-English)",
+       "last": 4300000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1331858,
+        2263158,
+        3307692,
+        4472000,
+        7026829
+       ],
+       "forecast": [
+        1100000,
+        2200000,
+        3500000,
+        5300000,
+        8400000
+       ]
+      },
+      {
+       "ticker": "F15",
+       "contract": "Revenge",
+       "kind": "Films (Non-English)",
+       "last": 4000000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1238938,
+        2105263,
+        3076923,
+        4160000,
+        6536585
+       ],
+       "forecast": [
+        1100000,
+        2100000,
+        3400000,
+        5100000,
+        8000000
+       ]
+      },
+      {
+       "ticker": "F16",
+       "contract": "Udta Teer",
+       "kind": "Films (Non-English)",
+       "last": 3800000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1176991,
+        2000000,
+        2923077,
+        3952000,
+        6209756
+       ],
+       "forecast": [
+        830000,
+        1250000,
+        1680000,
+        2200000,
+        3100000
+       ]
+      },
+      {
+       "ticker": "F17",
+       "contract": "O.M Operation Mole",
+       "kind": "Films (Non-English)",
+       "last": 3700000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1146018,
+        1947368,
+        2846154,
+        3848000,
+        6046341
+       ],
+       "forecast": [
+        780000,
+        1160000,
+        1530000,
+        2000000,
+        2800000
+       ]
+      },
+      {
+       "ticker": "F18",
+       "contract": "Chor Nikal Ke Bhaga 2",
+       "kind": "Films (Non-English)",
+       "last": 3500000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1084071,
+        1842105,
+        2692308,
+        3640000,
+        5719512
+       ],
+       "forecast": [
+        720000,
+        1040000,
+        1390000,
+        1820000,
+        2550000
+       ]
+      },
+      {
+       "ticker": "F19",
+       "contract": "Hail Mary",
+       "kind": "Films (Non-English)",
+       "last": 2600000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        805310,
+        1368421,
+        2000000,
+        2704000,
+        4248780
+       ],
+       "forecast": [
+        1000000,
+        1650000,
+        2450000,
+        3350000,
+        4950000
+       ]
+      },
+      {
+       "ticker": "F20",
+       "contract": "Permafrost",
+       "kind": "Films (Non-English)",
+       "last": 2100000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        650442,
+        1105263,
+        1615385,
+        2184000,
+        3431707
+       ],
+       "forecast": [
+        490000,
+        780000,
+        1050000,
+        1380000,
+        1920000
+       ]
+      },
+      {
+       "ticker": "F21",
+       "contract": "Emily in Paris: Season 6",
+       "kind": "TV (English)",
+       "last": 12700000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        5057522,
+        7620000,
+        9525000,
+        12122727,
+        18626667
+       ],
+       "forecast": [
+        8300000,
+        10600000,
+        12700000,
+        14800000,
+        18100000
+       ]
+      },
+      {
+       "ticker": "F22",
+       "contract": "Raising The Cannons: Season 1",
+       "kind": "TV (English)",
+       "last": 6600000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        2628319,
+        3960000,
+        4950000,
+        6300000,
+        9680000
+       ],
+       "forecast": [
+        2100000,
+        2950000,
+        3800000,
+        4700000,
+        6200000
+       ]
+      },
+      {
+       "ticker": "F23",
+       "contract": "The Murder of JonBen\u00e9t Ramsey: Limited Series",
+       "kind": "TV (English)",
+       "last": 4600000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1831858,
+        2760000,
+        3450000,
+        4390909,
+        6746667
+       ],
+       "forecast": [
+        1650000,
+        2200000,
+        2720000,
+        3270000,
+        4100000
+       ]
+      },
+      {
+       "ticker": "F24",
+       "contract": "From: Season 1",
+       "kind": "TV (English)",
+       "last": 3300000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1314159,
+        1980000,
+        2475000,
+        3150000,
+        4840000
+       ],
+       "forecast": [
+        1550000,
+        2080000,
+        2570000,
+        3050000,
+        3850000
+       ]
+      },
+      {
+       "ticker": "F25",
+       "contract": "Goliath: Season 1",
+       "kind": "TV (English)",
+       "last": 2500000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        995575,
+        1500000,
+        1875000,
+        2386364,
+        3666667
+       ],
+       "forecast": [
+        1150000,
+        1760000,
+        2230000,
+        2780000,
+        3640000
+       ]
+      },
+      {
+       "ticker": "F26",
+       "contract": "Trinity: Season 1",
+       "kind": "TV (English)",
+       "last": 2400000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        955752,
+        1440000,
+        1800000,
+        2290909,
+        3520000
+       ],
+       "forecast": [
+        990000,
+        1340000,
+        1620000,
+        1940000,
+        2370000
+       ]
+      },
+      {
+       "ticker": "F27",
+       "contract": "Raw: December 21, 2026",
+       "kind": "TV (English)",
+       "last": 2100000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        836283,
+        1260000,
+        1575000,
+        2004545,
+        3080000
+       ],
+       "forecast": [
+        90000,
+        170000,
+        270000,
+        400000,
+        650000
+       ]
+      },
+      {
+       "ticker": "F28",
+       "contract": "Unaccustomed Earth: Season 1",
+       "kind": "TV (English)",
+       "last": 2000000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        796460,
+        1200000,
+        1500000,
+        1909091,
+        2933333
+       ],
+       "forecast": [
+        590000,
+        910000,
+        1220000,
+        1550000,
+        2050000
+       ]
+      },
+      {
+       "ticker": "F29",
+       "contract": "Pride and Prejudice: Limited Series",
+       "kind": "TV (English)",
+       "last": 1800000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        716814,
+        1080000,
+        1350000,
+        1718182,
+        2640000
+       ],
+       "forecast": [
+        780000,
+        1030000,
+        1250000,
+        1490000,
+        1850000
+       ]
+      },
+      {
+       "ticker": "F30",
+       "contract": "Danny Go!: Season 3",
+       "kind": "TV (English)",
+       "last": 1700000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        676991,
+        1020000,
+        1275000,
+        1622727,
+        2493333
+       ],
+       "forecast": [
+        1020000,
+        1340000,
+        1590000,
+        1870000,
+        2280000
+       ]
+      },
+      {
+       "ticker": "F31",
+       "contract": "Grifters: Season 1",
+       "kind": "TV (Non-English)",
+       "last": 3600000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1421053,
+        2160000,
+        2880000,
+        3600000,
+        7476923
+       ],
+       "forecast": [
+        1160000,
+        1630000,
+        2030000,
+        2480000,
+        3070000
+       ]
+      },
+      {
+       "ticker": "F32",
+       "contract": "Million Dollar Secret: Mexico: Season 1",
+       "kind": "TV (Non-English)",
+       "last": 3500000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1381579,
+        2100000,
+        2800000,
+        3500000,
+        7269231
+       ],
+       "forecast": [
+        970000,
+        1530000,
+        2050000,
+        2650000,
+        3630000
+       ]
+      },
+      {
+       "ticker": "F33",
+       "contract": "Hide and See!: Limited Series",
+       "kind": "TV (Non-English)",
+       "last": 2900000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        1144737,
+        1740000,
+        2320000,
+        2900000,
+        6023077
+       ],
+       "forecast": [
+        760000,
+        1100000,
+        1420000,
+        1790000,
+        2350000
+       ]
+      },
+      {
+       "ticker": "F34",
+       "contract": "Tantara: Limited Series",
+       "kind": "TV (Non-English)",
+       "last": 2500000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        986842,
+        1500000,
+        2000000,
+        2500000,
+        5192308
+       ],
+       "forecast": [
+        1060000,
+        1490000,
+        1860000,
+        2260000,
+        2940000
+       ]
+      },
+      {
+       "ticker": "F35",
+       "contract": "The Cage: Season 2",
+       "kind": "TV (Non-English)",
+       "last": 2100000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        828947,
+        1260000,
+        1680000,
+        2100000,
+        4361538
+       ],
+       "forecast": [
+        620000,
+        900000,
+        1140000,
+        1410000,
+        1840000
+       ]
+      },
+      {
+       "ticker": "F36",
+       "contract": "Alicia's Law: Season 1",
+       "kind": "TV (Non-English)",
+       "last": 1500000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        592105,
+        900000,
+        1200000,
+        1500000,
+        3115385
+       ],
+       "forecast": [
+        690000,
+        970000,
+        1190000,
+        1440000,
+        1850000
+       ]
+      },
+      {
+       "ticker": "F37",
+       "contract": "Between Lands: Season 2",
+       "kind": "TV (Non-English)",
+       "last": 1400000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        552632,
+        840000,
+        1120000,
+        1400000,
+        2907692
+       ],
+       "forecast": [
+        680000,
+        1040000,
+        1490000,
+        2020000,
+        2930000
+       ]
+      },
+      {
+       "ticker": "F38",
+       "contract": "Gift: Limited Series",
+       "kind": "TV (Non-English)",
+       "last": 1300000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        513158,
+        780000,
+        1040000,
+        1300000,
+        2700000
+       ],
+       "forecast": [
+        820000,
+        1010000,
+        1170000,
+        1360000,
+        1680000
+       ]
+      },
+      {
+       "ticker": "F39",
+       "contract": "Quiztopia: Season 1",
+       "kind": "TV (Non-English)",
+       "last": 1200000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        473684,
+        720000,
+        960000,
+        1200000,
+        2492308
+       ],
+       "forecast": [
+        350000,
+        530000,
+        720000,
+        940000,
+        1240000
+       ]
+      },
+      {
+       "ticker": "F40",
+       "contract": "Beyond Society: Limited Series",
+       "kind": "TV (Non-English)",
+       "last": 1100000,
+       "scheduled": null,
+       "result_public": "2027-01-05",
+       "reference": [
+        434211,
+        660000,
+        880000,
+        1100000,
+        2284615
+       ],
+       "forecast": [
+        250000,
+        410000,
+        580000,
+        790000,
+        1130000
        ]
       }
      ]
     }
    ],
    "score": {
-    "weeks": 1,
+    "weeks": 2,
     "contracts": 0,
     "by_kind": [
      {
       "kind": "Films (English)",
-      "weeks": 1,
-      "forecasts": 10,
-      "model_error": 0.006954458639041658,
-      "reference_error": 0.01935064723887365
+      "weeks": 2,
+      "forecasts": 20,
+      "model_error": 0.01114258830711457,
+      "reference_error": 0.02736688396507551
      },
      {
       "kind": "Films (Non-English)",
-      "weeks": 1,
-      "forecasts": 10,
-      "model_error": 0.021459372046391582,
-      "reference_error": 0.04452072058647476
+      "weeks": 2,
+      "forecasts": 20,
+      "model_error": 0.021424835235796386,
+      "reference_error": 0.03614084301947044
      },
      {
       "kind": "TV (English)",
-      "weeks": 1,
-      "forecasts": 10,
-      "model_error": 0.02682077773657216,
-      "reference_error": 0.0460340635108876
+      "weeks": 2,
+      "forecasts": 20,
+      "model_error": 0.0205794345893078,
+      "reference_error": 0.040944560031534315
      },
      {
       "kind": "TV (Non-English)",
-      "weeks": 1,
-      "forecasts": 10,
-      "model_error": 0.025723132908333012,
-      "reference_error": 0.04134520976766883
+      "weeks": 2,
+      "forecasts": 20,
+      "model_error": 0.02224681737360232,
+      "reference_error": 0.036946944731483015
      }
     ]
    }
