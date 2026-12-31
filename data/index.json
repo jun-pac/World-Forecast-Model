@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T04:29:51Z",
+ "built": "2026-12-31T05:08:06Z",
  "markets": [
   {
    "task": "housing",
@@ -12117,6 +12117,571 @@
        "on_list": null,
        "model_error": 0.019841995509496613,
        "reference_error": 0.3710591482599459
+      }
+     ]
+    },
+    {
+     "file": "2026-12-31_us-box-office.json",
+     "sha256": "3ada0f5ff01f109b1015043827ac680841f7e3300692509cd1c661c46b3596bd",
+     "decision_time": "2026-12-31T04:00:00Z",
+     "written": "2026-12-31T05:08:04Z",
+     "target": "The gross of each listed film in US and Canadian theaters over the three days 2027-01-01 (Friday) to 2027-01-03 (Sunday), in US dollars, = the sum of its three daily grosses on Box Office Mojo's daily pages (boxofficemojo.com/date/YYYY-MM-DD/). Films listed: the 20 films with the highest gross of the weekend before (kind \"playing\"; \"last\" is that gross), and every release that Box Office Mojo's release calendar, as fetched at 2026-12-31T03:30:01Z, scheduled to open from the Monday before to the Sunday of this weekend (kind \"opening\"). A playing film is scored if the daily pages give it a gross on all three days; an opening film is scored only if it is among the 20 highest grosses of this weekend. \"forecast\" and \"reference\" each give five numbers: the levels below which the real number is expected to fall with probability 0.05, 0.25, 0.5, 0.75, 0.95. Reference (a fixed simple rule, shown for comparison): last period's number times the pooled ratios (next period / this period) of the past 52 periods; for an opening film, the pooled grosses of past opening films. Error of the five numbers q against the real number y, on log10 of both: the mean over the five levels p of (y - q) x p if y >= q, else (q - y) x (1 - p) (pinball loss); lower is better",
+     "label": "2027-01-01",
+     "period": {
+      "from": "2027-01-01",
+      "to": "2027-01-03"
+     },
+     "results_known": false,
+     "rows": [
+      {
+       "ticker": "F01",
+       "contract": "Avengers: Doomsday",
+       "kind": "playing",
+       "last": 117622359,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        12142501,
+        34039963,
+        50351362,
+        69166890,
+        130355633
+       ],
+       "forecast": [
+        53200000,
+        60800000,
+        67500000,
+        74300000,
+        83600000
+       ]
+      },
+      {
+       "ticker": "F02",
+       "contract": "Jumanji: Open World",
+       "kind": "playing",
+       "last": 55612087,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        5740999,
+        16094163,
+        23806225,
+        32702244,
+        61632405
+       ],
+       "forecast": [
+        25800000,
+        30400000,
+        34700000,
+        39400000,
+        46200000
+       ]
+      },
+      {
+       "ticker": "F03",
+       "contract": "Dune: Part Three",
+       "kind": "playing",
+       "last": 39300000,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        4057054,
+        11373438,
+        16823405,
+        23110051,
+        43554443
+       ],
+       "forecast": [
+        22400000,
+        25800000,
+        28600000,
+        31800000,
+        35900000
+       ]
+      },
+      {
+       "ticker": "F04",
+       "contract": "Werwulf",
+       "kind": "playing",
+       "last": 20051890,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        2070015,
+        5803026,
+        8583742,
+        11791354,
+        22222619
+       ],
+       "forecast": [
+        7800000,
+        9440000,
+        10800000,
+        12300000,
+        14600000
+       ]
+      },
+      {
+       "ticker": "F05",
+       "contract": "The Angry Birds Movie 3",
+       "kind": "playing",
+       "last": 9650000,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        996198,
+        2792714,
+        4130938,
+        5674606,
+        10694666
+       ],
+       "forecast": [
+        5420000,
+        6830000,
+        7950000,
+        9200000,
+        10900000
+       ]
+      },
+      {
+       "ticker": "F06",
+       "contract": "Mr. Irrelevant",
+       "kind": "playing",
+       "last": 9510000,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        981745,
+        2752198,
+        4071007,
+        5592280,
+        10539510
+       ],
+       "forecast": [
+        4890000,
+        6150000,
+        7120000,
+        8120000,
+        9730000
+       ]
+      },
+      {
+       "ticker": "F07",
+       "contract": "The Debut",
+       "kind": "playing",
+       "last": 8038296,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        829817,
+        2326286,
+        3441005,
+        4726856,
+        8908486
+       ],
+       "forecast": [
+        4470000,
+        5450000,
+        6260000,
+        7200000,
+        8520000
+       ]
+      },
+      {
+       "ticker": "F08",
+       "contract": "The Hunger Games: Sunrise on the Reaping",
+       "kind": "playing",
+       "last": 4665000,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        481582,
+        1350053,
+        1996977,
+        2743216,
+        5170012
+       ],
+       "forecast": [
+        2730000,
+        3300000,
+        3810000,
+        4290000,
+        4910000
+       ]
+      },
+      {
+       "ticker": "F09",
+       "contract": "King",
+       "kind": "playing",
+       "last": 2562000,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        264483,
+        741444,
+        1096732,
+        1506564,
+        2839351
+       ],
+       "forecast": [
+        420000,
+        720000,
+        980000,
+        1290000,
+        1720000
+       ]
+      },
+      {
+       "ticker": "F10",
+       "contract": "Focker In-Law",
+       "kind": "playing",
+       "last": 1852995,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        191290,
+        536258,
+        793224,
+        1089639,
+        2053592
+       ],
+       "forecast": [
+        730000,
+        990000,
+        1180000,
+        1390000,
+        1670000
+       ]
+      },
+      {
+       "ticker": "F11",
+       "contract": "Zero A.D.: The Birth of Christ",
+       "kind": "playing",
+       "last": 1687273,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        174182,
+        488298,
+        722282,
+        992187,
+        1869930
+       ],
+       "forecast": [
+        350000,
+        560000,
+        740000,
+        940000,
+        1210000
+       ]
+      },
+      {
+       "ticker": "F12",
+       "contract": "Hexed",
+       "kind": "playing",
+       "last": 1169726,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        120754,
+        338519,
+        500732,
+        687848,
+        1296355
+       ],
+       "forecast": [
+        780000,
+        1090000,
+        1360000,
+        1640000,
+        2020000
+       ]
+      },
+      {
+       "ticker": "F13",
+       "contract": "Ebenezer",
+       "kind": "playing",
+       "last": 660000,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        68134,
+        191004,
+        282530,
+        388108,
+        731449
+       ],
+       "forecast": [
+        75000,
+        145000,
+        231000,
+        333000,
+        477000
+       ]
+      },
+      {
+       "ticker": "F14",
+       "contract": "Artificial",
+       "kind": "playing",
+       "last": 453502,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        46816,
+        131244,
+        194134,
+        266678,
+        502596
+       ],
+       "forecast": [
+        207000,
+        277000,
+        337000,
+        414000,
+        530000
+       ]
+      },
+      {
+       "ticker": "F15",
+       "contract": "I Play Rocky",
+       "kind": "playing",
+       "last": 301301,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        31104,
+        87197,
+        128980,
+        177178,
+        333919
+       ],
+       "forecast": [
+        94000,
+        139000,
+        174000,
+        213000,
+        264000
+       ]
+      },
+      {
+       "ticker": "F16",
+       "contract": "Violent Night 2",
+       "kind": "playing",
+       "last": 195560,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        20188,
+        56595,
+        83715,
+        114997,
+        216730
+       ],
+       "forecast": [
+        21000,
+        44000,
+        68000,
+        94000,
+        131000
+       ]
+      },
+      {
+       "ticker": "F17",
+       "contract": "Wild Horse Nine",
+       "kind": "playing",
+       "last": 178335,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        18410,
+        51610,
+        76341,
+        104868,
+        197641
+       ],
+       "forecast": [
+        80000,
+        111000,
+        138000,
+        164000,
+        204000
+       ]
+      },
+      {
+       "ticker": "F18",
+       "contract": "Elsinore",
+       "kind": "playing",
+       "last": 133700,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        13802,
+        38693,
+        57234,
+        78621,
+        148174
+       ],
+       "forecast": [
+        59000,
+        86000,
+        108000,
+        132000,
+        168000
+       ]
+      },
+      {
+       "ticker": "F19",
+       "contract": "Club Kid",
+       "kind": "playing",
+       "last": 120030,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        12391,
+        34737,
+        51382,
+        70583,
+        133024
+       ],
+       "forecast": [
+        43000,
+        67000,
+        87000,
+        106000,
+        139000
+       ]
+      },
+      {
+       "ticker": "F20",
+       "contract": "All of a Sudden",
+       "kind": "playing",
+       "last": 83758,
+       "scheduled": null,
+       "result_public": "2027-01-04",
+       "reference": [
+        8647,
+        24240,
+        35855,
+        49253,
+        92825
+       ],
+       "forecast": [
+        36000,
+        54000,
+        73000,
+        95000,
+        146000
+       ]
+      },
+      {
+       "ticker": "F21",
+       "contract": "Goodbye South, Goodbye",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2027-01-01, limited release, 2027 Re-release",
+       "result_public": "2027-01-04",
+       "reference": [
+        168063,
+        714951,
+        2651334,
+        9510000,
+        60152878
+       ],
+       "forecast": [
+        3000,
+        7000,
+        12500,
+        20000,
+        39000
+       ]
+      },
+      {
+       "ticker": "F22",
+       "contract": "A Girl Unknown",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2027-01-01, limited release",
+       "result_public": "2027-01-04",
+       "reference": [
+        168063,
+        714951,
+        2651334,
+        9510000,
+        60152878
+       ],
+       "forecast": [
+        1400,
+        4000,
+        9000,
+        19000,
+        47000
+       ]
+      },
+      {
+       "ticker": "F23",
+       "contract": "Nagi Notes",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2027-01-01, limited release",
+       "result_public": "2027-01-04",
+       "reference": [
+        168063,
+        714951,
+        2651334,
+        9510000,
+        60152878
+       ],
+       "forecast": [
+        2000,
+        5500,
+        12000,
+        23000,
+        58000
+       ]
+      },
+      {
+       "ticker": "F24",
+       "contract": "Pendulum",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2027-01-01, wide release",
+       "result_public": "2027-01-04",
+       "reference": [
+        168063,
+        714951,
+        2651334,
+        9510000,
+        60152878
+       ],
+       "forecast": [
+        740000,
+        1200000,
+        1650000,
+        2220000,
+        3340000
+       ]
+      },
+      {
+       "ticker": "F25",
+       "contract": "A Cop",
+       "kind": "opening",
+       "last": null,
+       "scheduled": "scheduled 2027-01-01, limited release, 2027 Re-release",
+       "result_public": "2027-01-04",
+       "reference": [
+        168063,
+        714951,
+        2651334,
+        9510000,
+        60152878
+       ],
+       "forecast": [
+        3000,
+        7000,
+        13000,
+        22000,
+        45000
+       ]
       }
      ]
     }
